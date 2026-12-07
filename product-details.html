@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>CARTCADE | Product Details</title>
+        <link rel="icon" type="image/svg+xml" href="assets/images/cartcade-favicon.svg">
+        <link rel="stylesheet" href="css/style.css">
+        <link rel="stylesheet" href="css/brand.css">
+        <link rel="stylesheet" href="css/product-details.css">
+        <link rel="stylesheet" href="css/dev-tools.css">
+        <link rel="stylesheet" href="css/arcade-theme.css">
+        <link rel="stylesheet" href="css/site-polish.css">
+        <link rel="stylesheet" href="css/enhancements.css">
+        <link rel="stylesheet" href="css/visual-refinement.css">
+    </head>
+    <body class="shop-detail-page">
+        <header class="site-header">
+            <nav class="navbar">
+                <a href="index.html" class="logo" aria-label="Cartcade home"><span class="logo-cart">CART</span><span class="logo-cade">CADE</span></a>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="products.html" class="active">Shop</a></li>
+                    <li><a href="games.html">Mini-Games</a></li>
+                    <li><a href="rewards.html">Rewards</a></li>
+                </ul>
+                <div class="nav-actions">
+                    <a href="cart.html" class="cart-link" aria-label="Shopping cart">
+<span class="cart-icon"><img class="nav-symbol" src="assets/images/cart-icon.svg" alt="" aria-hidden="true"></span>
+<span class="cart-count"><strong id="cart-count">0</strong></span>
+</a>
+                    <a href="account.html" class="account-link" aria-label="My account">
+<span class="account-icon"><img class="nav-symbol" src="assets/images/user-icon.svg" alt="" aria-hidden="true"></span>
+</a>
+                </div>
+            </nav>
+        </header>
+        <main class="details-main">
+<nav class="product-breadcrumb" aria-label="Breadcrumb">
+    <a href="index.html">Home</a>
+    <span>›</span>
+    <a href="products.html">Shop</a>
+    <span>›</span>
+    <span>Product Details</span>
+</nav>
+<a href="products.html" class="back-link">← Back to Products</a>
+<section id="productDetails" class="details-container" aria-live="polite">
+    <!-- Product information is displayed here using JavaScript. -->
+</section>
+<section id="product-reviews" class="enhancement-panel product-reviews" aria-label="Product reviews"></section>
+<section class="details-bottom-row">
+<div>
+    <p class="section-label">KEEP EXPLORING</p>
+    <h2>Find another favorite.</h2>
+</div>
+<a href="products.html" class="btn btn-secondary">BACK TO PRODUCTS</a>
+</section>
+</main>
+        <footer class="site-footer">
+            <p>© 2026 CARTCADE. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="products.html">Shop</a>
+                <a href="games.html">Mini-Games</a>
+                <a href="rewards.html">Rewards</a>
+                <a href="account.html">My Account</a>
+                <a href="admin.html">Admin Portal</a>
+            </div>
+        </footer>
+                <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+        <script src="js/supabase-config.js"></script>
+        <script src="js/storage.js" defer></script>
+        <script src="js/supabase-auth.js" defer></script>
+        <script src="js/cloud-cart.js" defer></script>
+        <script src="js/cloud-data.js" defer></script>
+        <script src="js/products-data.js" defer></script>
+        <script src="js/product-details.js" defer></script>
+        <script src="js/dev-tools.js"></script>
+        <script src="js/site-header.js" defer></script>
+</body>
+</html>

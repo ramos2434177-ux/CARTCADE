@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Create account | CARTCADE</title>
+        <link rel="icon" type="image/svg+xml" href="assets/images/cartcade-favicon.svg">
+        <link rel="stylesheet" href="css/auth.css">
+        <link rel="stylesheet" href="css/brand.css">
+        <link rel="stylesheet" href="css/dev-tools.css">
+        <link rel="stylesheet" href="css/arcade-theme.css">
+        <link rel="stylesheet" href="css/site-polish.css">
+        <link rel="stylesheet" href="css/visual-refinement.css">
+    </head>
+    <body class="auth-page register-page">
+        <!-- Top bar: logo + page title on the left, help link on the right -->
+        <header class="site-header">
+            <div class="navbar">
+                <div class="auth-brand">
+<a href="index.html" class="logo" aria-label="Cartcade home"><span class="logo-cart">CART</span><span class="logo-cade">CADE</span></a>
+</div>
+            </div>
+        </header>
+        <section class="auth-layout auth-register">
+            <!-- Left card: welcome text -->
+            <div class="welcome-panel">
+                <p class="section-label">YOUR ONLINE SHOPPING PLAYGROUND</p>
+                <h1>JOIN.<br>THE<br>FUN.</h1>
+                <p class="welcome-copy">
+                Create your account and get ready to shop, play, and earn rewards.
+            </p>
+                <p class="panel-footer">
+<span class="footer-line"></span>
+                YOUR NEXT LEVEL STARTS HERE
+            </p>
+            </div>
+            <!-- Right card: register form -->
+            <div class="form-panel">
+                <div class="form-heading">
+                    <p class="auth-kicker">JOIN THE ARCADE</p>
+                    <h2>Create account</h2>
+                    <p>Set up your account to shop, play, and keep your rewards together.</p>
+                </div>
+                <form id="registerForm" data-auth-form="register">
+<div class="field">
+<label for="username">Username</label>
+<input id="username" name="username" type="text" placeholder="Choose a username" autocomplete="username" required minlength="3">
+</div>
+<div class="field">
+<label for="email">Email address</label>
+<input id="email" name="email" type="email" placeholder="you@example.com" required autocomplete="email">
+</div>
+<div class="field">
+<label for="password">Password</label>
+<div class="password-wrap">
+<input id="password" name="password" type="password" placeholder="At least 8 characters" autocomplete="new-password" required minlength="8">
+<button class="password-toggle" type="button" data-target="password" aria-label="Show password">SHOW</button>
+</div>
+</div>
+<div class="field">
+<label for="confirm">Confirm password</label>
+<div class="password-wrap">
+<input id="confirm" name="confirm" type="password" placeholder="Enter password again" autocomplete="new-password" required minlength="8">
+<button class="password-toggle" type="button" data-target="confirm" aria-label="Show confirmation password">SHOW</button>
+</div>
+</div>
+<p id="form-message" class="form-message" hidden></p>
+<button class="btn btn-secondary submit-button" type="submit">CREATE ACCOUNT</button>
+</form>
+                <p class="form-note">
+                Already have an account? <a href="login.html">Log in</a>
+</p>
+            </div>
+        </section>
+        <!-- Scripts (storage.js must load first) -->
+                <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+        <script src="js/supabase-config.js"></script>
+        <script src="js/storage.js"></script>
+        <script src="js/supabase-auth.js"></script>
+        <script src="js/cloud-cart.js"></script>
+        <script src="js/cloud-data.js"></script>
+        <script src="js/auth.js"></script>
+        <!-- ================= FOOTER ================= -->
+        <footer class="site-footer">
+            <p>© 2026 CARTCADE. All rights reserved.</p>
+        </footer>
+        <script src="js/dev-tools.js"></script>
+        <script src="js/site-header.js" defer></script>
+</body>
+</html>

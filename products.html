@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>CARTCADE | Products</title>
+        <link rel="icon" type="image/svg+xml" href="assets/images/cartcade-favicon.svg">
+        <link rel="stylesheet" href="css/style.css">
+        <link rel="stylesheet" href="css/brand.css">
+        <link rel="stylesheet" href="css/products.css">
+        <link rel="stylesheet" href="css/dev-tools.css">
+        <link rel="stylesheet" href="css/arcade-theme.css">
+        <link rel="stylesheet" href="css/site-polish.css">
+        <link rel="stylesheet" href="css/enhancements.css">
+        <link rel="stylesheet" href="css/visual-refinement.css">
+    </head>
+    <body class="shop-catalog-page">
+        <header class="site-header">
+            <nav class="navbar">
+                <a href="index.html" class="logo" aria-label="Cartcade home"><span class="logo-cart">CART</span><span class="logo-cade">CADE</span></a>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="products.html" class="active">Shop</a></li>
+                    <li><a href="games.html">Mini-Games</a></li>
+                    <li><a href="rewards.html">Rewards</a></li>
+                </ul>
+                <div class="nav-actions">
+                    <a href="cart.html" class="cart-link" aria-label="Shopping cart">
+<span class="cart-icon"><img class="nav-symbol" src="assets/images/cart-icon.svg" alt="" aria-hidden="true"></span>
+<span class="cart-count"><strong id="cart-count">0</strong></span>
+</a>
+                    <a href="account.html" class="account-link" aria-label="My account">
+<span class="account-icon"><img class="nav-symbol" src="assets/images/user-icon.svg" alt="" aria-hidden="true"></span>
+</a>
+                </div>
+            </nav>
+        </header>
+        <main class="shop-main">
+            <section class="page-heading">
+                <p class="section-label">THE CARTCADE SHOP</p>
+                <h1>Explore Our Products</h1>
+                <p>Find something you like, add it to your cart, and enjoy shopping at Cartcade.</p>
+            </section>
+            <section class="filters" aria-label="Search and filter products">
+                <div class="search-wrap">
+<label for="searchInput" class="visually-hidden">Search products</label>
+<span class="search-icon" aria-hidden="true"></span>
+<input type="search" id="searchInput" placeholder="Search for products..." autocomplete="off">
+</div>
+                <div class="category-wrap">
+<label for="categoryFilter">Category</label>
+<select id="categoryFilter">
+<option value="all">All Categories</option>
+<option value="clothing">Clothing</option>
+<option value="electronics">Electronics</option>
+<option value="accessories">Accessories</option>
+<option value="gaming">Gaming</option>
+<option value="home &amp; living">Home &amp; Living</option>
+</select>
+</div>
+                <div class="category-wrap">
+<label for="sortFilter">Sort by</label>
+<select id="sortFilter"><option value="featured">Featured</option><option value="price-low">Price: Low to High</option><option value="price-high">Price: High to Low</option><option value="name">Name: A to Z</option><option value="newest">Newest</option><option value="stock">Most Available</option></select>
+</div>
+                <div class="category-wrap">
+<label for="availabilityFilter">Availability</label>
+<select id="availabilityFilter"><option value="all">All Products</option><option value="in-stock">In Stock Only</option></select>
+</div>
+            </section>
+            <div class="products-heading-row">
+<div>
+    <p class="section-label">SHOP COLLECTION</p>
+    <h2>Available Products</h2>
+</div>
+<span id="productCount" aria-live="polite">24 PRODUCTS</span>
+</div>
+            <section id="productGrid" class="product-grid" aria-label="Product list">
+                <!-- Product cards are created using the shared product data. -->
+            </section>
+            <section id="noProducts" class="no-products" hidden>
+<span class="search-icon" aria-hidden="true"></span>
+<h2>No products found.</h2>
+<p>Try another search or select a different category.</p>
+<button type="button" id="clearFiltersButton">Clear Filters</button>
+</section>
+            <section class="shop-bottom-note">
+<div>
+    <p class="section-label">SHOP • PLAY • EARN</p>
+    <h2>Play a game and earn Shop Coins.</h2>
+    <p>Try Coin Catcher and collect virtual rewards for the Cartcade prototype.</p>
+</div>
+<a href="games.html" class="btn btn-secondary">VISIT MINI-GAMES</a>
+</section>
+        </main>
+        <footer class="site-footer">
+            <p>© 2026 CARTCADE. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="products.html">Shop</a>
+                <a href="games.html">Mini-Games</a>
+                <a href="rewards.html">Rewards</a>
+                <a href="account.html">My Account</a>
+                <a href="admin.html">Admin Portal</a>
+            </div>
+        </footer>
+        <div class="cart-toast" id="cart-toast" role="status" aria-live="polite"></div>
+                <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+        <script src="js/supabase-config.js"></script>
+        <script src="js/storage.js" defer></script>
+        <script src="js/supabase-auth.js" defer></script>
+        <script src="js/cloud-cart.js" defer></script>
+        <script src="js/cloud-data.js" defer></script>
+        <script src="js/products-data.js" defer></script>
+        <script src="js/site.js" defer></script>
+        <script src="js/products.js" defer></script>
+        <script src="js/dev-tools.js"></script>
+        <script src="js/site-header.js" defer></script>
+</body>
+</html>

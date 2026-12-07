@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>CARTCADE | My Account</title>
+        <link rel="icon" type="image/svg+xml" href="assets/images/cartcade-favicon.svg">
+        <link rel="stylesheet" href="css/style.css">
+        <link rel="stylesheet" href="css/brand.css">
+        <link rel="stylesheet" href="css/arcade-theme.css">
+        <link rel="stylesheet" href="css/site-polish.css">
+        <link rel="stylesheet" href="css/enhancements.css">
+        <link rel="stylesheet" href="css/visual-refinement.css">
+    </head>
+    <body>
+        <header class="site-header">
+            <nav class="navbar">
+                <a href="index.html" class="logo"><span class="logo-cart">CART</span><span class="logo-cade">CADE</span></a>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="products.html">Shop</a></li>
+                    <li><a href="games.html">Mini-Games</a></li>
+                    <li><a href="rewards.html">Rewards</a></li>
+                </ul>
+                <div class="nav-actions">
+                    <a href="cart.html" class="cart-link"><span class="cart-icon"><img class="nav-symbol" src="assets/images/cart-icon.svg" alt="" aria-hidden="true"></span><span class="cart-count"><strong>0</strong></span></a>
+                    <a href="account.html" class="account-link" aria-label="My account"><span class="account-icon"><img class="nav-symbol" src="assets/images/user-icon.svg" alt="" aria-hidden="true"></span></a>
+                </div>
+            </nav>
+        </header>
+        <main class="account-main">
+            <section class="page-heading">
+                <p class="section-label">CUSTOMER DASHBOARD</p>
+                <h1>MY ACCOUNT</h1>
+                <p>Manage your profile, orders, saved products, and Cartcade progress.</p>
+            </section>
+            <section class="account-welcome">
+                <div>
+                    <p class="section-label">WELCOME BACK</p>
+                    <h2 id="account-name">Cartcade Customer</h2>
+                    <p id="account-email"></p>
+                </div>
+                <div class="account-actions">
+                    <a href="products.html" class="btn btn-primary">CONTINUE SHOPPING</a>
+                    <button type="button" id="logout-button" class="wishlist-button">LOG OUT</button>
+                </div>
+            </section>
+            <section class="account-stat-grid">
+                <article class="enhancement-panel"><span>SHOP COINS</span><strong id="account-coins">0</strong><a href="rewards.html">View Rewards</a></article>
+                <article class="enhancement-panel"><span>MY ORDERS</span><strong id="account-orders">0</strong><a href="#account-order-list">Order History</a></article>
+                <article class="enhancement-panel"><span>WISHLIST</span><strong id="account-wishlist-count">0</strong><a href="#account-wishlist">Saved Products</a></article>
+                <article class="enhancement-panel"><span>AVAILABLE VOUCHERS</span><strong id="account-vouchers">0</strong><a href="rewards.html">View Vouchers</a></article>
+                <article class="enhancement-panel"><span>BADGES UNLOCKED</span><strong id="account-achievements">0</strong><a href="rewards.html">View Achievements</a></article>
+            </section>
+            <section class="enhancement-panel profile-panel">
+                <div class="section-heading">
+                    <div>
+                        <p class="section-label">PROFILE DETAILS</p>
+                        <h2>Account Information</h2>
+                    </div>
+                </div>
+                <form id="profile-form" class="profile-form">
+                    <label for="profile-username">Username</label>
+                    <input id="profile-username" required minlength="3">
+                    <label for="profile-email">Email</label>
+                    <input id="profile-email" type="email" disabled>
+                    <button type="submit" class="btn btn-primary">SAVE PROFILE</button>
+                    <p id="profile-message" role="status"></p>
+                </form>
+            </section>
+            <section class="enhancement-panel" id="account-wishlist">
+                <div class="section-heading">
+                    <div>
+                        <p class="section-label">SAVED FOR LATER</p>
+                        <h2>My Wishlist</h2>
+                    </div>
+                    <a href="products.html">Browse products →</a>
+                </div>
+                <div id="account-wishlist-grid" class="product-grid"></div>
+            </section>
+            <section class="enhancement-panel">
+                <div class="section-heading">
+                    <div>
+                        <p class="section-label">MY MILESTONES</p>
+                        <h2>Unlocked Achievements</h2>
+                    </div>
+                    <a href="rewards.html">Open Rewards →</a>
+                </div>
+                <div id="account-achievement-preview" class="achievement-grid"></div>
+            </section>
+            <section class="enhancement-panel">
+                <div class="section-heading">
+                    <div>
+                        <p class="section-label">SAVED DISCOUNTS</p>
+                        <h2>My Vouchers</h2>
+                    </div>
+                    <a href="rewards.html">Redeem more →</a>
+                </div>
+                <div id="account-voucher-list" class="account-orders-list"></div>
+            </section>
+            <section class="enhancement-panel" id="account-order-list">
+                <div class="section-heading">
+                    <div>
+                        <p class="section-label">PURCHASES</p>
+                        <h2>Order History</h2>
+                    </div>
+                </div>
+                <div id="account-orders-list" class="account-orders-list"></div>
+            </section>
+            <p class="prototype-note">Cartcade is a frontend school-project prototype. Profile, wishlist, and order records are stored in this browser only and are not synced across devices.</p>
+        </main>
+        <footer class="site-footer">
+            <p>© 2026 CARTCADE. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="products.html">Shop</a>
+                <a href="games.html">Mini-Games</a>
+                <a href="rewards.html">Rewards</a>
+                <a href="account.html">My Account</a>
+                <a href="admin.html">Admin Portal</a>
+            </div>
+        </footer>
+                <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+        <script src="js/supabase-config.js"></script>
+        <script src="js/storage.js" defer></script>
+        <script src="js/supabase-auth.js" defer></script>
+        <script src="js/cloud-cart.js" defer></script>
+        <script src="js/cloud-data.js" defer></script>
+        <script src="js/products-data.js" defer></script>
+        <script src="js/account.js" defer></script>
+        <script src="js/site-header.js" defer></script>
+</body>
+</html>

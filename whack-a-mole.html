@@ -1,0 +1,292 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cartcade - Carcaz's Whack-a-Mole</title>
+        <link rel="icon" type="image/svg+xml" href="Carcaz Whack-a-Mole/With countdown(3..2..1)/carcaz-whacked.svg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&amp;family=Press+Start+2P&amp;family=VT323&amp;display=swap" rel="stylesheet">
+<!-- Shared arcade styles (top bar, HUD, overlay) come from the Coin Catcher stylesheet. -->
+<link rel="stylesheet" href="css/coin-catcher.css">
+<link rel="stylesheet" href="Carcaz Whack-a-Mole/With countdown(3..2..1)/whack-a-mole.css">
+        <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+        <script src="js/supabase-config.js"></script>
+        <script src="js/storage.js" defer></script>
+        <script src="js/supabase-auth.js" defer></script>
+        <script src="js/cloud-cart.js" defer></script>
+        <script src="js/cloud-data.js" defer></script>
+<script src="js/game-navigation.js" defer></script>
+<script src="js/game-audio.js" defer></script>
+<script src="js/game-pause.js" defer></script>
+<script src="Carcaz Whack-a-Mole/With countdown(3..2..1)/whack-a-mole.js" defer></script>
+<link rel="stylesheet" href="css/dev-tools.css">
+<link rel="stylesheet" href="css/arcade-theme.css">
+<link rel="stylesheet" href="css/site-polish.css">
+<link rel="stylesheet" href="css/game-audio.css">
+<link rel="stylesheet" href="css/game-navigation.css">
+<link rel="stylesheet" href="css/visual-refinement.css">
+</head>
+    <body data-game-audio-track="whack" class="coin-catcher-page whack-a-mole-page">
+<!-- SHARED ART: defined once, reused in the marquee and the start screen -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" focusable="false">
+<defs>
+<radialgradient id="wam-glow">
+<stop offset="0" stop-color="#FFF0A8" stop-opacity="0.95"></stop>
+<stop offset="0.45" stop-color="#FFC857" stop-opacity="0.45"></stop>
+<stop offset="1" stop-color="#FFC857" stop-opacity="0"></stop>
+</radialgradient>
+<!-- "+1" in pixel letters -->
+<g id="wam-plus1">
+<rect x="48" y="22" width="2" height="2"></rect>
+<rect x="46" y="24" width="2" height="2"></rect>
+<rect x="48" y="24" width="2" height="2"></rect>
+<rect x="50" y="24" width="2" height="2"></rect>
+<rect x="48" y="26" width="2" height="2"></rect>
+<rect x="56" y="20" width="2" height="2"></rect>
+<rect x="54" y="22" width="2" height="2"></rect>
+<rect x="56" y="22" width="2" height="2"></rect>
+<rect x="56" y="24" width="2" height="2"></rect>
+<rect x="56" y="26" width="2" height="2"></rect>
+<rect x="54" y="28" width="2" height="2"></rect>
+<rect x="56" y="28" width="2" height="2"></rect>
+<rect x="58" y="28" width="2" height="2"></rect>
+</g>
+<!-- Carcaz getting whacked -->
+<g id="whack-art">
+<g transform="translate(25 0)">
+<!-- HOLE -->
+<g fill="#4524a1">
+<rect x="19" y="44" width="26" height="1"></rect>
+<rect x="15" y="45" width="34" height="1"></rect>
+<rect x="13" y="46" width="38" height="1"></rect>
+<rect x="12" y="47" width="40" height="2"></rect>
+<rect x="13" y="49" width="38" height="1"></rect>
+<rect x="15" y="50" width="34" height="1"></rect>
+<rect x="19" y="51" width="26" height="1"></rect>
+</g>
+<g fill="#635477">
+<rect x="19" y="52" width="26" height="1"></rect>
+<rect x="15" y="51" width="4" height="1"></rect>
+<rect x="45" y="51" width="4" height="1"></rect>
+</g>
+<g fill="#0D0610">
+<rect x="20" y="45" width="24" height="1"></rect>
+<rect x="16" y="46" width="32" height="1"></rect>
+<rect x="14" y="47" width="36" height="2"></rect>
+<rect x="16" y="49" width="32" height="1"></rect>
+<rect x="20" y="50" width="24" height="1"></rect>
+</g>
+<!-- IMPACT GLOW -->
+<circle cx="31" cy="41" r="14" fill="url(#wam-glow)"></circle>
+<!-- CARCAZ, squashed flat -->
+<g transform="translate(32 48) scale(1.25 0.8) translate(-7.5 -12)">
+<g transform="translate(1 1)">
+<g fill="#541f91">
+<rect x="2" y="-1" width="1" height="1"></rect>
+<rect x="10" y="-1" width="1" height="1"></rect>
+<rect x="1" y="0" width="3" height="1"></rect>
+<rect x="9" y="0" width="3" height="1"></rect>
+<rect x="2" y="1" width="9" height="1"></rect>
+<rect x="1" y="2" width="11" height="1"></rect>
+<rect x="0" y="3" width="13" height="1"></rect>
+<rect x="-1" y="4" width="15" height="5"></rect>
+<rect x="0" y="9" width="5" height="1"></rect>
+<rect x="8" y="9" width="5" height="1"></rect>
+<rect x="2" y="10" width="2" height="1"></rect>
+<rect x="9" y="10" width="2" height="1"></rect>
+</g>
+<g fill="#a855f7">
+<rect x="2" y="0" width="1" height="1"></rect>
+<rect x="10" y="0" width="1" height="1"></rect>
+<rect x="3" y="1" width="1" height="1"></rect>
+<rect x="9" y="1" width="1" height="1"></rect>
+</g>
+<rect x="2" y="2" width="9" height="1" fill="#c084fc"></rect>
+<g fill="#a855f7">
+<rect x="1" y="3" width="11" height="1"></rect>
+<rect x="0" y="4" width="13" height="3"></rect>
+</g>
+<g fill="#7e2fd0">
+<rect x="0" y="7" width="1" height="1"></rect>
+<rect x="2" y="7" width="9" height="1"></rect>
+<rect x="12" y="7" width="1" height="1"></rect>
+<rect x="0" y="8" width="1" height="1"></rect>
+<rect x="2" y="8" width="1" height="1"></rect>
+<rect x="10" y="8" width="1" height="1"></rect>
+<rect x="12" y="8" width="1" height="1"></rect>
+<rect x="2" y="9" width="2" height="1"></rect>
+<rect x="9" y="9" width="2" height="1"></rect>
+</g>
+<g fill="#382a45">
+<rect x="2" y="4" width="1" height="1"></rect>
+<rect x="4" y="4" width="1" height="1"></rect>
+<rect x="3" y="5" width="1" height="1"></rect>
+<rect x="2" y="6" width="1" height="1"></rect>
+<rect x="4" y="6" width="1" height="1"></rect>
+<rect x="8" y="4" width="1" height="1"></rect>
+<rect x="10" y="4" width="1" height="1"></rect>
+<rect x="9" y="5" width="1" height="1"></rect>
+<rect x="8" y="6" width="1" height="1"></rect>
+<rect x="10" y="6" width="1" height="1"></rect>
+</g>
+</g>
+</g>
+<!-- FRONT OF THE HOLE -->
+<g fill="#4524a1">
+<rect x="13" y="49" width="38" height="1"></rect>
+<rect x="15" y="50" width="34" height="1"></rect>
+<rect x="19" y="51" width="26" height="1"></rect>
+</g>
+<g fill="#0D0610">
+<rect x="16" y="49" width="32" height="1"></rect>
+<rect x="20" y="50" width="24" height="1"></rect>
+</g>
+<!-- HAMMER -->
+<g transform="translate(31 31) rotate(-165) translate(-16 -7.5)">
+<rect x="13" y="14" width="6" height="18" fill="#382a45"></rect>
+<rect x="14" y="14" width="4" height="16" fill="#b8793b"></rect>
+<rect x="16" y="14" width="2" height="16" fill="#8a5426"></rect>
+<rect x="14" y="25" width="4" height="5" fill="#713d63"></rect>
+<rect x="3" y="1" width="26" height="13" fill="#382a45"></rect>
+<rect x="4" y="2" width="24" height="11" fill="#9a8fb5"></rect>
+<rect x="4" y="2" width="24" height="2" fill="#c9c4dc"></rect>
+<rect x="4" y="11" width="24" height="2" fill="#635477"></rect>
+<rect x="14" y="2" width="4" height="11" fill="#ffc857"></rect>
+<rect x="14" y="2" width="4" height="2" fill="#fff0a8"></rect>
+</g>
+<!-- MOTION STREAKS -->
+<g fill="#9a8fb5" fill-opacity="0.55">
+<rect x="45" y="6" width="1" height="5"></rect>
+<rect x="48" y="10" width="1" height="5"></rect>
+<rect x="42" y="3" width="1" height="4"></rect>
+</g>
+<!-- SPARKS -->
+<g fill="#FFC857">
+<rect x="43" y="39" width="3" height="3"></rect>
+<rect x="30" y="52" width="3" height="3"></rect>
+<rect x="17" y="39" width="3" height="3"></rect>
+<rect x="30" y="26" width="3" height="3"></rect>
+</g>
+<g fill="#FFF0A8">
+<rect x="39" y="48" width="2" height="2"></rect>
+<rect x="21" y="48" width="2" height="2"></rect>
+<rect x="21" y="30" width="2" height="2"></rect>
+<rect x="39" y="30" width="2" height="2"></rect>
+</g>
+<!-- +1 (shadow, then gold) -->
+<use href="#wam-plus1" x="1" y="1" fill="#170D1C"></use>
+<use href="#wam-plus1" fill="#FFC857"></use>
+</g>
+</g>
+</defs>
+</svg>
+<!-- NAVIGATION -->
+<header class="top-bar cartcade-game-nav">
+<a href="games.html" class="cartcade-nav-link cartcade-nav-menu"><span aria-hidden="true">←</span> GAME MENU</a>
+<div class="game-logo cartcade-nav-brand">
+    <div class="logo-text-group">
+<span class="game-logo-cart">CART</span><span class="game-logo-cade">CADE</span>
+<small>CARCAZ'S WHACK-A-MOLE</small>
+</div>
+</div>
+<div class="cartcade-nav-actions">
+    <div class="cartcade-nav-coins" aria-label="Current Shop Coins">
+<span class="cartcade-nav-coin-mark" aria-hidden="true">C</span>
+<span class="cartcade-nav-coin-label">SHOP COINS</span>
+<strong data-shop-coin-balance="">0</strong>
+</div>
+    <a href="rewards.html" class="cartcade-nav-link cartcade-nav-rewards">★ REWARDS</a>
+</div>
+</header>
+<!-- ARCADE CABINET -->
+<div class="arcade-stage">
+    <div class="arcade-cabinet">
+        <!-- Marquee sign with blinking bulbs -->
+        <header class="cabinet-marquee" aria-hidden="true">
+<span class="marquee-title">
+<svg class="marquee-whack-art" viewbox="34 2 54 54" shape-rendering="crispEdges" focusable="false">
+<use href="#whack-art"></use>
+</svg>
+<span>CARCAZ'S WHACK-A-MOLE</span>
+</span>
+</header>
+        <!-- Screen: score display and the playfield -->
+        <div class="cabinet-screen">
+            <!-- GAME INFORMATION -->
+            <section class="game-hud">
+                <div class="hud-card">
+<span class="hud-label">TIME</span>
+<span class="hud-value" id="timerDisplay">30</span>
+</div>
+                <div class="hud-card">
+<span class="hud-label">CARCAZS WHACKED</span>
+<span class="hud-value" id="scoreDisplay">0</span>
+</div>
+                <div class="hud-card">
+<span class="hud-label">SHOP COINS</span>
+<span class="hud-value" id="rewardDisplay">0</span>
+</div>
+            </section>
+            <div class="playfield">
+                <main class="hole-board" id="holeBoard" aria-label="Whack-a-Mole board"></main>
+                <!-- 3-2-1 countdown shown over the board before the round starts -->
+                <div class="countdown" id="countdown" hidden aria-live="assertive"></div>
+            </div>
+        </div>
+        <footer class="cabinet-panel">
+<div class="coin-slot-box" aria-hidden="true">
+<span class="insert-coin">INSERT COIN</span>
+<span class="coin-slot"></span>
+</div>
+<div class="best-box">
+<span class="best-label">BEST</span>
+<span class="best-value" id="bestDisplay">0</span>
+</div>
+<!-- The text is filled in by the JS from POINTS_PER_COIN. -->
+<span class="panel-note" id="panelNote" aria-hidden="true"></span>
+</footer>
+    </div>
+</div>
+<div class="hammer" id="hammer" aria-hidden="true">
+    <div class="hammer-art">
+<canvas id="hammerCanvas"></canvas>
+</div>
+</div>
+<section class="game-overlay" id="gameOverlay">
+    <div class="overlay-content">
+<div class="overlay-pig" aria-hidden="true">
+<svg class="overlay-whack-art" viewbox="34 2 54 54" shape-rendering="crispEdges" focusable="false">
+<use href="#whack-art"></use>
+</svg>
+</div>
+<span class="overlay-label">
+                WHACK-A-CHALLENGE
+            </span>
+<h1 id="overlayTitle">
+                CARCAZ'S WHACK-A-MOLE
+            </h1>
+<p id="overlayMessage">
+                Carcaz and his clones are popping out of the holes! Whack each one before it hides. But watch out for Piggy: hitting Piggy costs you 1 point!
+            </p>
+<div class="game-instructions" id="gameInstructions">
+<strong>CONTROLS</strong>
+<span><kbd>Click</kbd> or <kbd>Tap</kbd> a Hole</span>
+<span> Whack Carcaz (+1 point) and Don't hit Piggy! (-1 point)</span>
+</div>
+<div class="overlay-buttons">
+<button id="startButton" class="pixel-button">▶ START GAME</button>
+<div class="overlay-button-row">
+<a href="games.html" class="menu-button">MAIN MENU</a>
+<a href="rewards.html" class="menu-button">REWARDS</a>
+</div>
+</div>
+<div class="overlay-footer">
+                HAVE FUN, WHACKER!
+            </div>
+</div>
+</section>
+<script src="js/dev-tools.js"></script>
+</body>
+</html>

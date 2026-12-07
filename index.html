@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>CARTCADE | Shop, Play, Get Rewarded</title>
+        <link rel="icon" type="image/svg+xml" href="assets/images/cartcade-favicon.svg">
+        <link rel="stylesheet" href="css/style.css">
+        <link rel="stylesheet" href="css/brand.css">
+        <link rel="stylesheet" href="css/dev-tools.css">
+        <link rel="stylesheet" href="css/arcade-theme.css">
+        <link rel="stylesheet" href="css/site-polish.css">
+        <link rel="stylesheet" href="css/enhancements.css">
+        <link rel="stylesheet" href="css/visual-refinement.css">
+    </head>
+    <body class="home-page">
+        <!-- ================= HEADER / NAVIGATION ================= -->
+        <header class="site-header">
+            <nav class="navbar">
+                <!-- Website logo / name -->
+                <a href="index.html" class="logo" aria-label="Cartcade home"><span class="logo-cart">CART</span><span class="logo-cade">CADE</span></a>
+                <!-- Navigation links -->
+                <ul class="nav-links">
+                    <li><a href="index.html" class="active">Home</a></li>
+                    <li><a href="products.html">Shop</a></li>
+                    <li><a href="games.html">Mini-Games</a></li>
+                    <li><a href="rewards.html">Rewards</a></li>
+                </ul>
+                <!-- Cart and account links -->
+                <div class="nav-actions">
+                    <a href="cart.html" class="cart-link">
+<span class="cart-icon"><img class="nav-symbol" src="assets/images/cart-icon.svg" alt="" aria-hidden="true"></span>
+<span class="cart-count"><strong>0</strong></span>
+</a>
+                    <a href="account.html" class="account-link">
+<span class="account-icon"><img class="nav-symbol" src="assets/images/user-icon.svg" alt="" aria-hidden="true"></span>
+</a>
+                </div>
+            </nav>
+        </header>
+        <!-- ================= MAIN CONTENT ================= -->
+        <main>
+            <!-- ================= HERO SECTION ================= -->
+            <section class="hero">
+                <div class="hero-content">
+                    <p class="hero-tagline">Your online shopping playground</p>
+                    <h1>Shop. Play.<br>
+                    Get Rewarded.
+                </h1>
+                    <p>
+                    Discover products, enjoy interactive mini-games,
+                    and collect virtual rewards along the way.
+                </p>
+                    <div class="hero-actions">
+<a href="products.html" class="btn btn-primary">Explore Products</a>
+<a href="games.html" class="hero-secondary-link">Explore Mini-Games <span aria-hidden="true">→</span></a>
+</div>
+                </div>
+                <aside class="hero-showcase" aria-label="Cartcade shopping and arcade highlights">
+<div class="showcase-topline"><span>PLAYER ONE</span><span class="showcase-live-dot">LIVE DEMO</span></div>
+<div class="showcase-screen">
+    <div class="showcase-brand" aria-label="Cartcade">
+        <img src="assets/images/cartcade-logo-mark.svg" alt="" aria-hidden="true">
+        <p class="showcase-screen-title"><span>CART</span><strong>CADE</strong></p>
+    </div>
+    <p class="showcase-screen-subtitle">SHOP • PLAY • EARN</p>
+    <div class="showcase-pixels" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+</div>
+<div class="showcase-bottomline">
+    <div><span>DISCOVER</span><strong>New finds</strong></div>
+    <div><span>PLAY</span><strong>Mini-games</strong></div>
+    <div><span>EARN</span><strong>Shop Coins</strong></div>
+</div>
+<span class="showcase-sticker showcase-sticker-one">+ COINS</span>
+<span class="showcase-sticker showcase-sticker-two">ARCADE READY</span>
+</aside>
+            </section>
+            <!-- ================= FEATURE CARDS ================= -->
+            <section class="feature-section">
+                <!-- Shopping feature -->
+                <article class="feature-card shop-feature">
+                    <div class="feature-content">
+<h2>Featured Deals</h2>
+<p>Browse products and discover your next favorite find.</p>
+<a href="products.html" class="btn btn-secondary">
+                        Shop Now
+                    </a>
+</div>
+                </article>
+                <!-- Mini-game feature -->
+                <article class="feature-card game-feature">
+                    <div class="feature-content">
+<h2>Play &amp; Earn</h2>
+<p>Try a mini-game and earn virtual coins.</p>
+<a href="games.html" class="btn btn-secondary">
+                        Play Now
+                    </a>
+</div>
+                </article>
+            </section>
+            <section class="flash-sale-strip" aria-label="Flash sale">
+                <div>
+                    <p class="section-label">LIMITED-TIME PICKS</p>
+                    <h2>FLASH SALE</h2>
+                    <p>Selected featured products have special sample prices. The timer resets for this local demo.</p>
+                </div>
+                <div class="sale-timer-wrap"><span>SALE ENDS IN</span><strong id="flash-sale-countdown">24:00:00</strong><a href="products.html" class="btn btn-primary">SHOP THE DEALS</a></div>
+            </section>
+            <!-- ================= POPULAR PRODUCTS ================= -->
+            <section class="products-section">
+                <div class="section-heading">
+                    <div>
+                        <p class="section-label">Discover</p>
+                        <h2>Featured Products</h2>
+                    </div>
+                    <a href="products.html" class="view-all-link">
+                    View All Products →
+                </a>
+                </div>
+                <!-- Popular products are loaded from the same data used by the Shop page. -->
+                <div class="product-grid" id="popular-product-grid" aria-label="Popular products">
+                    <p>Loading popular products...</p>
+                </div>
+            </section>
+            <section class="products-section extra-product-section">
+                <div class="section-heading">
+                    <div>
+                        <p class="section-label">YOUR HISTORY</p>
+                        <h2>Recently Viewed</h2>
+                    </div>
+                    <a href="account.html" class="view-all-link">View My Account →</a>
+                </div>
+                <div class="product-grid" id="recently-viewed-grid">
+                    <p>Products you visit will appear here.</p>
+                </div>
+            </section>
+            <section class="products-section extra-product-section">
+                <div class="section-heading">
+                    <div>
+                        <p class="section-label">PICKED FOR YOU</p>
+                        <h2>Recommended Products</h2>
+                    </div>
+                    <a href="products.html" class="view-all-link">Explore Shop →</a>
+                </div>
+                <div class="product-grid" id="recommended-product-grid"></div>
+            </section>
+            <!-- ================= REWARDS PREVIEW ================= -->
+            <section class="rewards-section">
+                <div class="rewards-content">
+                    <div>
+                        <p class="section-label">Your Progress</p>
+                        <h2>Collect Rewards as You Play</h2>
+                        <p>Earn virtual coins through mini-games and check your rewards.</p>
+                    </div>
+                    <div class="rewards-actions">
+<span class="coin-balance">SHOP COINS: <strong data-shop-coin-balance="">0</strong></span>
+<a href="rewards.html" class="btn btn-primary">
+                        View Rewards
+                    </a>
+</div>
+                </div>
+            </section>
+        </main>
+        <!-- ================= FOOTER ================= -->
+        <footer class="site-footer">
+            <p>© 2026 CARTCADE. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="products.html">Shop</a>
+                <a href="games.html">Mini-Games</a>
+                <a href="rewards.html">Rewards</a>
+                <a href="account.html">My Account</a>
+                <a href="admin.html">Admin Portal</a>
+            </div>
+        </footer>
+                <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+        <script src="js/supabase-config.js"></script>
+        <script src="js/storage.js" defer></script>
+        <script src="js/supabase-auth.js" defer></script>
+        <script src="js/cloud-cart.js" defer></script>
+        <script src="js/cloud-data.js" defer></script>
+        <script src="js/site.js" defer></script>
+        <script src="js/products-data.js" defer></script>
+        <script src="js/home-products.js" defer></script>
+        <script src="js/dev-tools.js"></script>
+        <script src="js/site-header.js" defer></script>
+</body>
+</html>

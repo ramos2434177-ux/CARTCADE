@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>CARTCADE | Rewards</title>
+        <link rel="icon" type="image/svg+xml" href="assets/images/cartcade-favicon.svg">
+        <link rel="stylesheet" href="css/style.css">
+        <link rel="stylesheet" href="css/rewards.css">
+                <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+        <script src="js/supabase-config.js"></script>
+        <script src="js/storage.js" defer></script>
+        <script src="js/supabase-auth.js" defer></script>
+        <script src="js/cloud-cart.js" defer></script>
+        <script src="js/cloud-data.js" defer></script>
+        <script src="js/rewards.js" defer></script>
+        <link rel="stylesheet" href="css/brand.css">
+        <link rel="stylesheet" href="css/dev-tools.css">
+        <link rel="stylesheet" href="css/arcade-theme.css">
+        <link rel="stylesheet" href="css/site-polish.css">
+        <link rel="stylesheet" href="css/enhancements.css">
+        <link rel="stylesheet" href="css/visual-refinement.css">
+    </head>
+    <body>
+        <!-- Shared Cartcade navigation -->
+        <header class="site-header">
+            <nav class="navbar">
+                <a href="index.html" class="logo" aria-label="Cartcade home"><span class="logo-cart">CART</span><span class="logo-cade">CADE</span></a>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="products.html">Shop</a></li>
+                    <li><a href="games.html">Mini-Games</a></li>
+                    <li><a href="rewards.html" class="active">Rewards</a></li>
+                </ul>
+                <div class="nav-actions">
+                    <a href="cart.html" class="cart-link" aria-label="Shopping cart">
+<span class="cart-icon"><img class="nav-symbol" src="assets/images/cart-icon.svg" alt="" aria-hidden="true"></span>
+<span class="cart-count"><strong>0</strong></span>
+</a>
+                    <a href="account.html" class="account-link" aria-label="My account">
+<span class="account-icon"><img class="nav-symbol" src="assets/images/user-icon.svg" alt="" aria-hidden="true"></span>
+</a>
+                </div>
+            </nav>
+        </header>
+        <main class="rewards-page">
+            <section class="rewards-heading">
+                <p class="section-label">YOUR CARTCADE ACCOUNT</p>
+                <h1>My Rewards</h1>
+                <p>Check your Shop Coin balance, redeem vouchers, and review your earning and spending history.</p>
+            </section>
+            <section class="balance-card">
+                <div class="balance-info">
+                    <p class="balance-label">YOUR SHOP COIN BALANCE</p>
+                    <h2 id="coinBalance">0</h2>
+                    <p class="balance-caption">VIRTUAL SHOP COINS</p>
+                    <p class="balance-note">Signed-in coins are saved to your Cartcade account. Guest coins and vouchers stay in this browser.</p>
+                </div>
+                <div class="coin-art" aria-label="Shop Coin illustration">
+                    <img src="assets/images/shop-coin.svg" alt="Shop Coin token" class="shop-coin-art">
+                </div>
+            </section>
+            <section class="enhancement-panel progression-panel">
+                <div class="section-heading">
+                    <div>
+                        <p class="section-label">YOUR ARCADE JOURNEY</p>
+                        <h2>Player Level &amp; XP</h2>
+                    </div>
+                    <strong id="player-level-name">BRONZE</strong>
+                </div>
+                <div class="xp-meta"><span id="player-xp-total">0 XP</span><span id="player-xp-next">100 XP TO SILVER</span></div>
+                <div class="xp-track"><span id="player-xp-fill"></span></div>
+                <p class="review-note">Earn XP by exploring products, adding items to your cart, playing games, placing orders, and redeeming vouchers.</p>
+            </section>
+            <section class="enhancement-panel">
+                <div class="section-heading">
+                    <div>
+                        <p class="section-label">YOUR MILESTONES</p>
+                        <h2>Achievements &amp; Badges</h2>
+                    </div>
+                </div>
+                <div id="achievement-grid" class="achievement-grid"></div>
+            </section>
+            <section class="enhancement-panel">
+                <div class="section-heading">
+                    <div>
+                        <p class="section-label">DAILY CHALLENGES</p>
+                        <h2>Daily Missions</h2>
+                    </div>
+                    <span id="mission-reset-label"></span>
+                </div>
+                <div id="daily-mission-list" class="daily-mission-list"></div>
+            </section>
+            <section class="voucher-catalog" aria-labelledby="voucherCatalogTitle">
+                <div class="voucher-catalog-heading">
+                    <div>
+                        <p class="section-label">USE YOUR SHOP COINS</p>
+                        <h2 id="voucherCatalogTitle">Redeem a Voucher</h2>
+                        <p>Exchange your virtual coins for sample discount vouchers.</p>
+                    </div>
+                </div>
+                <div class="voucher-grid">
+                    <article class="redeem-card">
+<span class="redeem-tag">BASIC REWARD</span>
+<h3>5% OFF</h3>
+<p>Sample discount voucher for the Cartcade prototype.</p>
+<button type="button" class="redeem-button" data-discount="5" data-cost="50">REDEEM · 50 COINS</button>
+</article>
+                    <article class="redeem-card">
+<span class="redeem-tag">SPECIAL REWARD</span>
+<h3>10% OFF</h3>
+<p>Sample discount voucher for the Cartcade prototype.</p>
+<button type="button" class="redeem-button" data-discount="10" data-cost="100">REDEEM · 100 COINS</button>
+</article>
+                </div>
+                <p id="redemptionMessage" class="redemption-message" role="status" aria-live="polite"></p>
+                <div class="owned-vouchers-section">
+                    <div class="owned-vouchers-heading">
+<h3>My Vouchers</h3>
+<span class="history-count" id="voucherCount">0 VOUCHERS</span>
+</div>
+                    <div id="voucherList" class="owned-voucher-list">
+                        <p class="empty-vouchers">You have not redeemed a voucher yet.</p>
+                    </div>
+                </div>
+            </section>
+            <section class="reward-info-grid">
+                <article class="info-card info-card-earn">
+<span class="info-number">01</span>
+<div class="info-icon">★</div>
+<h2>HOW TO EARN</h2>
+<p>Play any available mini-game to earn Shop Coins. Each game has its own scoring and reward rules.</p>
+<a href="games.html" class="reward-link">CHOOSE A GAME →</a>
+</article>
+                <article class="info-card">
+<span class="info-number">02</span>
+<div class="info-icon">!</div>
+<h2>PROTOTYPE NOTE</h2>
+<p>Shop Coins are virtual rewards for this prototype. They are not real money or a real payment balance.</p>
+<a href="index.html" class="reward-link">BACK TO HOME →</a>
+</article>
+            </section>
+            <section class="history-section">
+                <div class="history-heading">
+<div>
+    <p class="section-label">YOUR ACTIVITY</p>
+    <h2>Reward History</h2>
+</div>
+<span class="history-count" id="historyCount">0 RECORDS</span>
+</div>
+                <div class="history-box">
+                    <div class="history-columns">
+<span>ACTIVITY</span>
+<span>DATE</span>
+<span>COINS</span>
+</div>
+                    <div id="historyList">
+                        <div class="empty-history">
+<span>★</span>
+<p>NO REWARDS YET</p>
+<small>Play any available mini-game to collect your first Shop Coins.</small>
+</div>
+                    </div>
+                </div>
+            </section>
+            <section class="rewards-bottom rewards-play-cta">
+<div>
+    <p class="section-label">KEEP PLAYING</p>
+    <h2>Ready for another round?</h2>
+    <p>Return to the mini-games page and choose your next activity.</p>
+</div>
+<a href="games.html" class="btn btn-primary">VIEW MINI-GAMES</a>
+</section>
+        </main>
+        <footer class="site-footer">
+            <p>© 2026 CARTCADE. All rights reserved.</p>
+            <div class="footer-links">
+                <a href="index.html">Home</a>
+                <a href="products.html">Shop</a>
+                <a href="games.html">Mini-Games</a>
+                <a href="rewards.html">Rewards</a>
+                <a href="account.html">My Account</a>
+                <a href="admin.html">Admin Portal</a>
+            </div>
+        </footer>
+        <script src="js/dev-tools.js"></script>
+        <script src="js/site-header.js" defer></script>
+</body>
+</html>

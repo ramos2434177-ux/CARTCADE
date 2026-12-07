@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Cartcade - Piggy's Coin Catcher</title>
+        <link rel="icon" type="image/svg+xml" href="assets/images/piggy-peeking-logo.svg">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+        <link href="https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&amp;family=Press+Start+2P&amp;family=VT323&amp;display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="css/coin-catcher.css">
+                <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+        <script src="js/supabase-config.js"></script>
+        <script src="js/storage.js" defer></script>
+        <script src="js/supabase-auth.js" defer></script>
+        <script src="js/cloud-cart.js" defer></script>
+        <script src="js/cloud-data.js" defer></script>
+        <script src="js/game-navigation.js" defer></script>
+        <script src="js/game-audio.js" defer></script>
+        <script src="js/game-pause.js" defer></script>
+        <script src="js/games.js" defer></script>
+        <link rel="stylesheet" href="css/dev-tools.css">
+        <link rel="stylesheet" href="css/arcade-theme.css">
+        <link rel="stylesheet" href="css/site-polish.css">
+        <link rel="stylesheet" href="css/game-audio.css">
+        <link rel="stylesheet" href="css/game-navigation.css">
+        <link rel="stylesheet" href="css/visual-refinement.css">
+    </head>
+    <body data-game-audio-track="piggy" class="coin-catcher-page">
+<!-- FULL-SCREEN GAME -->
+<canvas id="gameCanvas"></canvas>
+<!-- NAVIGATION -->
+<header class="top-bar cartcade-game-nav">
+<a href="games.html" class="cartcade-nav-link cartcade-nav-menu"><span aria-hidden="true">←</span> GAME MENU</a>
+<div class="game-logo cartcade-nav-brand">
+<svg class="header-logo-svg" viewbox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cartcade Logo">
+<g shape-rendering="crispEdges">
+<!-- Floating Coin -->
+<rect x="14" y="2" width="4" height="6" fill="#FFC857"></rect>
+<rect x="15" y="3" width="2" height="4" fill="#FFF0A8"></rect>
+<rect x="13" y="4" width="6" height="2" fill="#FFC857"></rect>
+<!-- Ears -->
+<rect x="7" y="8" width="5" height="6" fill="#713D63"></rect>
+<rect x="20" y="8" width="5" height="6" fill="#713D63"></rect>
+<rect x="8" y="9" width="3" height="4" fill="#F18AB1"></rect>
+<rect x="21" y="9" width="3" height="4" fill="#F18AB1"></rect>
+<!-- Head -->
+<rect x="6" y="12" width="20" height="13" fill="#713D63"></rect>
+<rect x="7" y="13" width="18" height="11" fill="#F18AB1"></rect>
+<rect x="9" y="13" width="14" height="2" fill="#F8B1CB"></rect>
+<rect x="7" y="20" width="18" height="3" fill="#DB6F9B"></rect>
+<!-- Eyes -->
+<rect x="10" y="16" width="2" height="2" fill="#382A45"></rect>
+<rect x="20" y="16" width="2" height="2" fill="#382A45"></rect>
+<!-- Cheeks -->
+<rect x="8" y="18" width="3" height="2" fill="#F8B1CB"></rect>
+<rect x="21" y="18" width="3" height="2" fill="#F8B1CB"></rect>
+<!-- Snout -->
+<rect x="13" y="17" width="6" height="5" fill="#F7B0CC"></rect>
+<rect x="14" y="18" width="1" height="2" fill="#9F4D73"></rect>
+<rect x="17" y="18" width="1" height="2" fill="#9F4D73"></rect>
+<!-- Ledge -->
+<rect x="0" y="22" width="32" height="10" fill="#42385E"></rect>
+<rect x="0" y="22" width="32" height="3" fill="#635477"></rect>
+<rect x="0" y="22" width="32" height="1" fill="#FFC857"></rect>
+</g>
+</svg>
+<div class="logo-text-group">
+<span class="game-logo-cart">CART</span><span class="game-logo-cade">CADE</span>
+<small>PIGGY'S COIN CATCHER</small>
+</div>
+</div>
+<div class="cartcade-nav-actions">
+    <div class="cartcade-nav-coins" aria-label="Current Shop Coins">
+<span class="cartcade-nav-coin-mark" aria-hidden="true">C</span>
+<span class="cartcade-nav-coin-label">SHOP COINS</span>
+<strong data-shop-coin-balance="">0</strong>
+</div>
+    <a href="rewards.html" class="cartcade-nav-link cartcade-nav-rewards">★ REWARDS</a>
+</div>
+</header>
+<!-- GAME INFORMATION -->
+<section class="game-hud">
+    <div class="hud-card">
+<span class="hud-label">TIME</span>
+<span class="hud-value" id="timerDisplay">20</span>
+</div>
+    <div class="hud-card">
+<span class="hud-label">SCORE</span>
+<span class="hud-value" id="scoreDisplay">0</span>
+</div>
+    <div class="hud-card">
+<span class="hud-label">SHOP COINS</span>
+<span class="hud-value" id="rewardDisplay">0</span>
+</div>
+</section>
+<!-- Mobile movement controls. Hidden on larger screens. -->
+<div class="touch-controls" aria-label="Touch movement controls">
+<button type="button" id="moveLeftButton" aria-label="Move left">←</button>
+<button type="button" id="moveRightButton" aria-label="Move right">→</button>
+</div>
+<!-- START AND GAME OVER SCREEN -->
+<section class="game-overlay" id="gameOverlay">
+    <div class="overlay-content">
+<div class="overlay-pig" aria-hidden="true">
+<svg class="overlay-logo-svg" viewbox="0 0 32 32" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Cartcade Logo">
+<g shape-rendering="crispEdges">
+<rect x="14" y="2" width="4" height="6" fill="#FFC857"></rect>
+<rect x="15" y="3" width="2" height="4" fill="#FFF0A8"></rect>
+<rect x="13" y="4" width="6" height="2" fill="#FFC857"></rect>
+<rect x="7" y="8" width="5" height="6" fill="#713D63"></rect>
+<rect x="20" y="8" width="5" height="6" fill="#713D63"></rect>
+<rect x="8" y="9" width="3" height="4" fill="#F18AB1"></rect>
+<rect x="21" y="9" width="3" height="4" fill="#F18AB1"></rect>
+<rect x="6" y="12" width="20" height="13" fill="#713D63"></rect>
+<rect x="7" y="13" width="18" height="11" fill="#F18AB1"></rect>
+<rect x="9" y="13" width="14" height="2" fill="#F8B1CB"></rect>
+<rect x="7" y="20" width="18" height="3" fill="#DB6F9B"></rect>
+<rect x="10" y="16" width="2" height="2" fill="#382A45"></rect>
+<rect x="20" y="16" width="2" height="2" fill="#382A45"></rect>
+<rect x="8" y="18" width="3" height="2" fill="#F8B1CB"></rect>
+<rect x="21" y="18" width="3" height="2" fill="#F8B1CB"></rect>
+<rect x="13" y="17" width="6" height="5" fill="#F7B0CC"></rect>
+<rect x="14" y="18" width="1" height="2" fill="#9F4D73"></rect>
+<rect x="17" y="18" width="1" height="2" fill="#9F4D73"></rect>
+<rect x="0" y="22" width="32" height="10" fill="#42385E"></rect>
+<rect x="0" y="22" width="32" height="3" fill="#635477"></rect>
+<rect x="0" y="22" width="32" height="1" fill="#FFC857"></rect>
+</g>
+</svg>
+</div>
+<span class="overlay-label">
+                PIGGY'S LITTLE ARCADE
+            </span>
+<h1 id="overlayTitle">
+                PIGGY'S COIN CATCHER
+            </h1>
+<p id="overlayMessage">
+                Help Piggy collect falling coins! Avoid hammers and collect 5 points to earn 1 Shop Coin.
+            </p>
+<div class="game-instructions" id="gameInstructions">
+<strong>CONTROLS</strong>
+<span><kbd>←</kbd> / <kbd>A</kbd> Move Left</span>
+<span><kbd>→</kbd> / <kbd>D</kbd> Move Right</span>
+<span>Mobile: Hold the on-screen arrows</span>
+</div>
+<div class="overlay-buttons">
+<button id="startButton" class="pixel-button">▶ START GAME</button>
+<div class="overlay-button-row">
+<a href="games.html" class="menu-button">MAIN MENU</a>
+<a href="rewards.html" class="menu-button">REWARDS</a>
+</div>
+</div>
+<div class="overlay-footer">
+                GOOD LUCK, PLAYER!
+            </div>
+</div>
+</section>
+<script src="js/dev-tools.js"></script>
+</body>
+</html>

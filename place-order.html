@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>CARTCADE | Place Your Order</title>
+        <link rel="icon" type="image/svg+xml" href="assets/images/cartcade-favicon.svg">
+        <link rel="stylesheet" href="css/place_order.css">
+        <link rel="stylesheet" href="css/brand.css">
+        <link rel="stylesheet" href="css/dev-tools.css">
+        <link rel="stylesheet" href="css/arcade-theme.css">
+        <link rel="stylesheet" href="css/site-polish.css">
+        <link rel="stylesheet" href="css/visual-refinement.css">
+    </head>
+    <body>
+        <!-- ================= HEADER / NAVIGATION ================= -->
+        <header class="site-header">
+            <nav class="navbar">
+                <!-- Website Logo / Name -->
+                <a href="index.html" class="logo" aria-label="Cartcade home"><span class="logo-cart">CART</span><span class="logo-cade">CADE</span></a>
+                <!-- Navigation Links -->
+                <div class="nav-links">
+<a href="index.html">Home</a>
+<a href="products.html">Shop</a>
+<a href="games.html">Mini-Games</a>
+<a href="rewards.html">Rewards</a>
+</div>
+                <!-- Navigation Actions -->
+                <div class="nav-actions">
+                    <a href="cart.html" class="cart-link">
+<span class="cart-icon"><img class="nav-symbol" src="assets/images/cart-icon.svg" alt="" aria-hidden="true"></span>
+<span class="cart-count" id="cart-count">0</span>
+</a>
+                    <a href="account.html" class="account-link">
+<span class="account-icon"><img class="nav-symbol" src="assets/images/user-icon.svg" alt="" aria-hidden="true"></span>
+</a>
+                </div>
+            </nav>
+        </header>
+        <!-- ================= MAIN CONTENT ================= -->
+        <main>
+            <h1>Place Your Order</h1>
+            <p class="page-description">
+            Please provide your shipping information and review your order before placing it.
+        </p>
+            <div class="order-layout">
+                <!-- ================= SHIPPING INFORMATION ================= -->
+                <section id="customer-section">
+                    <h2>Shipping Information</h2>
+                    <form id="place-order-form">
+                        <!-- Customer Name -->
+                        <div class="form-group">
+<label for="customer-name">Full Name</label>
+<input type="text" id="customer-name" name="customer-name" placeholder="Enter your full name" required>
+</div>
+                        <!-- Contact Number -->
+                        <div class="form-group">
+<label for="contact-number">Contact Number</label>
+<input type="tel" id="contact-number" name="contact-number" placeholder="09XXXXXXXXX" required>
+</div>
+                        <!-- Email -->
+                        <div class="form-group">
+<label for="email">Email Address</label>
+<input type="email" id="email" name="email" placeholder="@email.com" required>
+</div>
+                        <!-- Shipping Address -->
+                        <div class="form-group">
+<label for="address">Complete Shipping Address</label>
+<textarea id="address" name="address" rows="4" placeholder="House number, street, barangay, city, province, and postal code" required></textarea>
+</div>
+                        <!-- Delivery Notes -->
+                        <div class="form-group">
+<label for="delivery-notes">Delivery Notes (Optional)</label>
+<textarea id="delivery-notes" name="delivery-notes" rows="3" placeholder="Add any special instructions for delivery"></textarea>
+</div>
+                        <!-- ================= PAYMENT METHOD ================= -->
+                        <div class="payment-section">
+                            <h2>Payment Method</h2>
+                            <p class="payment-note">
+                            Choose your preferred payment method.
+                        </p>
+                            <div class="payment-option">
+<input type="radio" id="cod" name="payment-method" value="cod" checked required>
+<label for="cod">
+<strong>Cash on Delivery</strong>
+<span>Pay when your order arrives.</span>
+</label>
+</div>
+                            <div class="payment-option">
+<input type="radio" id="virtual-payment" name="payment-method" value="virtual-payment">
+<label for="virtual-payment">
+<strong>Virtual Payment</strong>
+<span>Simulate a payment using GCash, Maya, or Bank Transfer.</span>
+</label>
+</div>
+                            <div id="virtual-payment-details" class="virtual-payment-details" hidden>
+<label for="virtual-payment-provider">Choose a simulated payment channel</label>
+<select id="virtual-payment-provider" name="virtual-payment-provider">
+<option value="GCash">GCash</option>
+<option value="Maya">Maya</option>
+<option value="Bank Transfer">Bank Transfer</option>
+</select>
+<p>This is a demonstration only. No account details are required and no real money will be charged.</p>
+</div>
+                        </div>
+                    </form>
+                </section>
+                <!-- ================= ORDER SUMMARY ================= -->
+                <aside id="order-summary">
+                    <h2>Order Summary</h2>
+                    <!-- Products will be displayed here using JavaScript -->
+                    <div class="order-items" id="order-items">
+                        <!-- Cart products are inserted dynamically -->
+                    </div>
+                    <!-- Empty Order Message -->
+                    <p id="empty-order-message" class="empty-order-message">
+                    Your cart is empty.
+                    <a href="products.html">Continue Shopping</a>
+</p>
+                    <!-- ================= SUMMARY DETAILS ================= -->
+                    <div class="summary-details">
+                        <p>
+<span>
+                            Items (<span id="order-total-items">0</span>)
+                        </span>
+<span id="order-subtotal">₱0.00</span>
+</p>
+                        <p>
+                        Shipping Fee
+                        <span id="order-shipping">₱0.00</span>
+</p>
+                        <p class="discount">
+                        Voucher Discount
+                        <span id="order-discount">-₱0.00</span>
+</p>
+                        <div class="summary-total">
+<span>Total</span>
+<strong id="order-total">₱0.00</strong>
+</div>
+                    </div>
+                    <!-- ================= ORDER ACTIONS ================= -->
+                    <div class="order-actions">
+<a href="cart.html" class="back-to-cart-btn">
+                        Return to Cart
+                    </a>
+<button type="submit" form="place-order-form" id="place-order-btn">
+                        Place Order
+                    </button>
+</div>
+                    <!-- Order Reminder -->
+                    <p class="order-reminder">
+                    Please make sure that your shipping information is correct before placing your order.
+                </p>
+                </aside>
+            </div>
+        </main>
+        <!-- ================= FOOTER ================= -->
+        <footer class="site-footer">
+            <p>© 2026 CARTCADE. All rights reserved.</p>
+        </footer>
+                <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+        <script src="js/supabase-config.js"></script>
+        <script src="js/storage.js"></script>
+        <script src="js/supabase-auth.js"></script>
+        <script src="js/cloud-cart.js"></script>
+        <script src="js/cloud-data.js"></script>
+        <script src="js/products-data.js"></script>
+        <script src="js/place-order.js"></script>
+        <script src="js/dev-tools.js"></script>
+        <script src="js/site-header.js" defer></script>
+</body>
+</html>

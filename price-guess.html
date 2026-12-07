@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <meta name="theme-color" content="#160B2B">
+        <title>Price Guess Challenge | CARTCADE</title>
+        <link rel="icon" type="image/svg+xml" href="assets/images/price-guess-logo.svg">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+        <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&amp;family=VT323&amp;family=Pixelify+Sans:wght@400;500;600;700&amp;family=Poppins:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="css/arcade-theme.css">
+        <link rel="stylesheet" href="css/site-polish.css">
+        <link rel="stylesheet" href="css/price-guess.css">
+        <link rel="stylesheet" href="css/game-navigation.css">
+        <link rel="stylesheet" href="css/game-audio.css">
+                <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+        <script src="js/supabase-config.js"></script>
+        <script src="js/storage.js" defer></script>
+        <script src="js/supabase-auth.js" defer></script>
+        <script src="js/cloud-cart.js" defer></script>
+        <script src="js/cloud-data.js" defer></script>
+        <script src="js/products-data.js" defer></script>
+        <script src="js/game-audio.js" defer></script>
+        <script src="js/game-pause.js" defer></script>
+        <script src="js/price-guess.js" defer></script>
+        <link rel="stylesheet" href="css/visual-refinement.css">
+    </head>
+    <body class="price-guess-page" data-game-audio-track="priceguess">
+        <header class="topbar cartcade-game-nav">
+<a href="games.html" class="cartcade-nav-link cartcade-nav-menu"><span aria-hidden="true">←</span> GAME MENU</a>
+<div class="game-logo cartcade-nav-brand">
+<img class="header-logo-svg" src="assets/images/price-guess-logo.svg" alt="">
+<div class="logo-text-group">
+<span class="game-logo-cart">CART</span><span class="game-logo-cade">CADE</span>
+<small>PRICE GUESS CHALLENGE</small>
+</div>
+</div>
+<div class="cartcade-nav-actions">
+    <div class="cartcade-nav-coins" aria-label="Current Shop Coins">
+<span class="cartcade-nav-coin-mark" aria-hidden="true">C</span>
+<span class="cartcade-nav-coin-label">SHOP COINS</span>
+<strong id="coinBalance" data-shop-coin-balance="">0</strong>
+</div>
+    <a href="rewards.html" class="cartcade-nav-link cartcade-nav-rewards">★ REWARDS</a>
+</div>
+</header>
+        <main class="game-container">
+            <section class="stats" aria-label="Game statistics">
+                <div class="stat-box">
+<span class="hud-label">SCORE</span>
+<span id="score" class="hud-value">0</span>
+</div>
+                <div class="stat-box">
+<span class="hud-label">ROUND</span>
+<span id="round" class="hud-value">1 / 10</span>
+</div>
+                <div class="stat-box">
+<span class="hud-label">COMBO</span>
+<span id="combo" class="hud-value">0</span>
+</div>
+                <div class="stat-box timer-stat">
+<span class="hud-label">TIME LEFT</span>
+<span id="timer" class="hud-value">75</span>
+</div>
+            </section>
+            <section class="game-board" aria-label="Price Guess game">
+                <div id="startScreen" class="screen">
+<img class="start-emblem" src="assets/images/price-guess-logo.svg" alt="">
+<p class="screen-tag">CARTCADE ARCADE • GAME 05</p>
+<h1>PRICE GUESS</h1>
+<p class="screen-intro">How well do you know the prices in our shop?</p>
+<div class="mode-summary">
+    <div><span>ROUNDS</span><strong>10</strong></div>
+    <div><span>TIME LIMIT</span><strong>75 SEC</strong></div>
+    <div><span>DIFFICULTY</span><strong>MEDIUM</strong></div>
+    <div><span>REWARD</span><strong>UP TO 25 COINS</strong></div>
+</div>
+<div class="instructions">
+    <h3>HOW TO PLAY</h3>
+    <p>Guess the current selling price of products from the Cartcade Shop.</p>
+    <p>The closer your guess, the more points you earn. Build a combo with accurate guesses.</p>
+    <p>Use up to 2 price hints, but each hint reduces that round's points.</p>
+    <p>Watch for Flash Deal and Precision rounds. Accurate guesses can also earn extra time.</p>
+    <p>Press ESC during a round to pause the game.</p>
+</div>
+<button type="button" id="startGameButton" class="main-btn">START GAME</button>
+<div class="start-links">
+<a href="games.html" class="menu-btn">MAIN MENU</a>
+<a href="rewards.html" class="menu-btn">REWARDS</a>
+</div>
+</div>
+                <div id="playScreen" class="screen hidden">
+                    <div class="round-heading">
+<p class="round-label">MYSTERY PRODUCT</p>
+<span id="roundEventTag" class="event-tag hidden"></span>
+</div>
+                    <div class="progress-track" role="progressbar" aria-label="Round progress" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0">
+                        <div id="roundProgress" class="progress-fill"></div>
+                    </div>
+                    <div class="product-card">
+                        <div class="product-image-frame">
+<img id="productImage" src="assets/images/product-fallback.svg" alt="Product preview" loading="eager">
+<span id="saleBadge" class="sale-badge hidden">SHOP SALE</span>
+</div>
+                        <div class="product-info">
+<span id="productCategory" class="product-category">PRODUCT</span>
+<h2 id="productName">Mystery Product</h2>
+<p id="productDescription" class="product-description">Guess its current selling price.</p>
+<div class="mystery-price"><span>SELLING PRICE</span><strong>₱ ???</strong></div>
+</div>
+                    </div>
+                    <div class="guess-area">
+                        <div class="guess-heading">
+<label for="priceInput">YOUR PRICE GUESS</label>
+<span id="hintsRemaining" class="hint-count">HINTS: 2</span>
+</div>
+                        <div class="price-input">
+<span aria-hidden="true">₱</span>
+<input type="number" id="priceInput" placeholder="Enter your price" min="1" max="1000000" step="1" inputmode="numeric" autocomplete="off">
+</div>
+                        <p id="hintText" class="hint-text" aria-live="polite">Enter your guess in Philippine pesos.</p>
+                        <div class="guess-actions">
+<button type="button" id="hintButton" class="secondary-btn">USE PRICE HINT</button>
+<button type="button" id="skipButton" class="secondary-btn">SKIP PRODUCT</button>
+<button type="button" id="submitGuessButton" class="main-btn">SUBMIT GUESS</button>
+</div>
+                    </div>
+                    <div id="feedback" class="feedback" role="status" aria-live="polite"></div>
+                </div>
+                <div id="resultScreen" class="screen hidden">
+<p class="screen-tag">CARTCADE ARCADE • GAME 05</p>
+<h1 id="resultTitle">ROUND COMPLETE</h1>
+<p id="resultMessage" class="result-message" role="status" aria-live="polite"></p>
+<div class="result-box">
+    <div class="result-score-block">
+<span>FINAL SCORE</span>
+<strong id="finalScore">0</strong>
+</div>
+    <div class="result-stats-grid">
+        <div><span>ACCURATE GUESSES</span><strong id="correctGuesses">0 / 10</strong></div>
+        <div><span>BEST COMBO</span><strong id="bestCombo">0</strong></div>
+        <div><span>HINTS USED</span><strong id="hintsUsed">0 / 2</strong></div>
+    </div>
+    <div class="coin-reward-row">
+        <div><span>SHOP COINS EARNED</span><strong id="coinsEarned">0</strong></div>
+        <div><span>TOTAL SHOP COINS</span><strong id="totalBalance">0</strong></div>
+    </div>
+</div>
+<section class="answer-review" aria-label="Round answer review">
+    <div class="review-heading">
+        <h2>PRICE REVIEW</h2>
+        <p>See how close your guesses were.</p>
+    </div>
+    <div id="answerReviewList" class="answer-review-list"></div>
+</section>
+<button type="button" id="playAgainButton" class="main-btn">PLAY AGAIN</button>
+<div class="start-links">
+<a href="games.html" class="menu-btn">MAIN MENU</a>
+<a href="rewards.html" class="menu-btn">REWARDS</a>
+</div>
+</div>
+            </section>
+        </main>
+        <footer class="price-guess-footer">
+    CARTCADE © 2026 | PRICE GUESS CHALLENGE
+</footer>
+    </body>
+</html>

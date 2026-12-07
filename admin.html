@@ -1,0 +1,314 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Cartcade Admin Dashboard</title>
+        <link rel="icon" type="image/svg+xml" href="assets/images/cartcade-favicon.svg">
+        <link rel="stylesheet" href="css/arcade-theme.css">
+        <link rel="stylesheet" href="css/admin.css">
+        <link rel="stylesheet" href="css/enhancements.css">
+        <link rel="stylesheet" href="css/visual-refinement.css">
+    </head>
+    <body class="admin-page">
+        <header class="admin-header">
+<a class="admin-brand" href="admin.html" aria-label="Cartcade Admin Dashboard">
+<span class="brand-cart">CART</span><span class="brand-cade">CADE</span>
+<small>ADMIN PANEL</small>
+</a>
+<nav class="admin-top-links" aria-label="Admin navigation">
+    <a href="#overview">Overview</a>
+    <a href="#products">Products</a>
+    <a href="#orders">Orders</a>
+</nav>
+<div class="admin-header-actions">
+<a class="admin-store-link" href="index.html">VIEW STOREFRONT</a>
+<button id="admin-logout" class="admin-logout" type="button" hidden>LOG OUT</button>
+</div>
+</header>
+        <main class="admin-main">
+            <section id="admin-login-screen" class="admin-login-screen">
+                <div class="admin-login-card">
+<p class="admin-eyebrow">CARTCADE MANAGEMENT</p>
+<h1>ADMIN ACCESS</h1>
+<p class="admin-muted">The Admin Dashboard is available only to accounts assigned the administrator role.</p>
+<p id="admin-login-message" class="admin-form-message" role="alert">Please sign in with your Cartcade administrator account.</p>
+<a class="admin-primary-button admin-auth-link" href="login.html?next=admin.html">SIGN IN TO CARTCADE</a>
+<a class="admin-back-link" href="index.html">← Back to Cartcade Store</a>
+</div>
+            </section>
+            <div id="admin-dashboard" class="admin-dashboard" hidden>
+                <section id="overview" class="admin-section admin-overview-section">
+                    <div class="admin-section-heading">
+<div>
+    <p class="admin-eyebrow">STORE CONTROL CENTER</p>
+    <h1>Dashboard Overview</h1>
+    <p class="admin-muted">A snapshot of your Cartcade products, orders, and recorded sales.</p>
+</div>
+<span class="admin-demo-chip">SIMULATED STORE DATA</span>
+</div>
+                    <div class="admin-stat-grid">
+                        <article class="admin-stat-card">
+<span class="admin-stat-label">TOTAL PRODUCTS</span>
+<strong id="stat-products">0</strong>
+<small>Products in the catalog</small>
+</article>
+                        <article class="admin-stat-card">
+<span class="admin-stat-label">TOTAL ORDERS</span>
+<strong id="stat-orders">0</strong>
+<small>Recorded customer orders</small>
+</article>
+                        <article class="admin-stat-card admin-stat-highlight">
+<span class="admin-stat-label">PAID SALES</span>
+<strong id="stat-sales">₱0.00</strong>
+<small>Orders marked as paid</small>
+</article>
+                        <article class="admin-stat-card">
+<span class="admin-stat-label">LOW STOCK</span>
+<strong id="stat-low-stock">0</strong>
+<small>Products with 5 or fewer items</small>
+</article>
+                    </div>
+                    <section class="admin-panel admin-analytics-panel">
+                        <div class="admin-panel-heading">
+                            <div>
+                                <p class="admin-eyebrow">STORE PERFORMANCE</p>
+                                <h2>Sales &amp; Customer Analytics</h2>
+                            </div>
+                        </div>
+                        <div class="admin-analytics-grid">
+                            <article>
+                                <h3>BEST-SELLING PRODUCTS</h3>
+                                <div id="admin-best-sellers" class="admin-analytics-list"></div>
+                            </article>
+                            <article>
+                                <h3>LOW STOCK ALERTS</h3>
+                                <div id="admin-low-stock-list" class="admin-analytics-list"></div>
+                            </article>
+                            <article>
+                                <h3>CUSTOMER OVERVIEW</h3>
+                                <div id="admin-customer-overview" class="admin-analytics-list"></div>
+                            </article>
+                            <article>
+                                <h3>RECENT ACTIVITY</h3>
+                                <div id="admin-activity-log" class="admin-analytics-list"></div>
+                            </article>
+                            <article>
+                                <h3>ORDER STATUS SUMMARY</h3>
+                                <div id="admin-order-status-summary" class="admin-analytics-list"></div>
+                            </article>
+                            <article>
+                                <h3>MONTH-TO-DATE PAID SALES</h3>
+                                <div id="admin-month-sales" class="admin-analytics-list"></div>
+                            </article>
+                        </div>
+                    </section>
+                    <section class="admin-panel admin-recent-panel">
+                        <div class="admin-panel-heading">
+<div>
+    <p class="admin-eyebrow">LATEST ACTIVITY</p>
+    <h2>Recent Orders</h2>
+</div>
+<a href="#orders" class="admin-text-link">VIEW ALL ORDERS →</a>
+</div>
+                        <div class="admin-table-wrap">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>ORDER</th>
+                                        <th>CUSTOMER</th>
+                                        <th>DATE</th>
+                                        <th>TOTAL</th>
+                                        <th>PAYMENT</th>
+                                        <th></th>
+                                    </tr>
+                                </thead>
+                                <tbody id="recent-orders-body"></tbody>
+                            </table>
+                        </div>
+                        <p id="recent-orders-empty" class="admin-empty-state" hidden>No orders have been placed yet.</p>
+                    </section>
+                </section>
+                <section id="products" class="admin-section">
+                    <div class="admin-section-heading admin-section-heading-row">
+<div>
+    <p class="admin-eyebrow">CATALOG AND INVENTORY</p>
+    <h1>Product Management</h1>
+    <p class="admin-muted">Add products, update product information, and adjust available stock.</p>
+</div>
+<button id="add-product-button" class="admin-primary-button" type="button">＋ ADD PRODUCT</button>
+</div>
+                    <section class="admin-panel">
+                        <div class="admin-toolbar">
+<div>
+<h2>Store Products</h2>
+<span id="product-total-label" class="admin-muted admin-small">0 products</span>
+</div>
+<label class="admin-search-wrap">
+<span class="sr-only">Search products</span>
+<input id="product-search" type="search" placeholder="Search products...">
+</label>
+</div>
+                        <div class="admin-table-wrap">
+                            <table class="admin-table admin-product-table">
+                                <thead>
+                                    <tr>
+                                        <th>PRODUCT</th>
+                                        <th>CATEGORY</th>
+                                        <th>PRICE</th>
+                                        <th>AVAILABLE STOCK</th>
+                                        <th>STATUS</th>
+                                        <th>ACTIONS</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="products-table-body"></tbody>
+                            </table>
+                        </div>
+                        <p id="products-empty" class="admin-empty-state" hidden>No products match your search.</p>
+                    </section>
+                </section>
+                <section id="orders" class="admin-section">
+                    <div class="admin-section-heading">
+                        <div>
+                            <p class="admin-eyebrow">CUSTOMER PURCHASES</p>
+                            <h1>Order Management</h1>
+                            <p class="admin-muted">Review customer details and update simulated payment and delivery statuses.</p>
+                        </div>
+                    </div>
+                    <section class="admin-panel">
+                        <div class="admin-toolbar">
+<div>
+<h2>All Customer Orders</h2>
+<span id="order-total-label" class="admin-muted admin-small">0 orders</span>
+</div>
+<label class="admin-search-wrap">
+<span class="sr-only">Search orders</span>
+<input id="order-search" type="search" placeholder="Search order or customer...">
+</label>
+</div>
+                        <div class="admin-table-wrap">
+                            <table class="admin-table">
+                                <thead>
+                                    <tr>
+                                        <th>ORDER</th>
+                                        <th>CUSTOMER</th>
+                                        <th>DATE</th>
+                                        <th>TOTAL</th>
+                                        <th>PAYMENT STATUS</th>
+                                        <th>DELIVERY STATUS</th>
+                                        <th></th>
+                                    </tr>
+                                </thead>
+                                <tbody id="orders-table-body"></tbody>
+                            </table>
+                        </div>
+                        <p id="orders-empty" class="admin-empty-state" hidden>No customer orders have been recorded yet.</p>
+                    </section>
+                </section>
+                <footer class="admin-footer">
+<span>© 2026 CARTCADE ADMIN</span>
+<span>Prototype dashboard · Data is saved in this browser</span>
+</footer>
+            </div>
+        </main>
+        <div id="product-modal" class="admin-modal" hidden>
+            <div class="admin-modal-backdrop" data-close-product-modal=""></div>
+            <section class="admin-modal-card" role="dialog" aria-modal="true" aria-labelledby="product-modal-title">
+                <div class="admin-modal-heading">
+<div>
+    <p class="admin-eyebrow">CATALOG EDITOR</p>
+    <h2 id="product-modal-title">Add Product</h2>
+</div>
+<button type="button" class="admin-modal-close" data-close-product-modal="" aria-label="Close product form">×</button>
+</div>
+                <form id="product-form" class="admin-product-form">
+<input id="product-id" type="hidden">
+<label for="product-name">Product Name</label>
+<input id="product-name" type="text" maxlength="80" required>
+<div class="admin-form-grid">
+    <div>
+<label for="product-category">Category</label>
+<input id="product-category" type="text" maxlength="40" placeholder="e.g. Electronics" required>
+</div>
+    <div>
+<label for="product-badge">Product Badge</label>
+<input id="product-badge" type="text" maxlength="32" placeholder="e.g. NEW ARRIVAL">
+</div>
+    <div>
+<label for="product-price">Price (₱)</label>
+<input id="product-price" type="number" min="0.01" step="0.01" required>
+</div>
+    <div>
+<label for="product-stock">Available Stock</label>
+<input id="product-stock" type="number" min="0" step="1" required>
+</div>
+</div>
+<label for="product-description">Description</label>
+<textarea id="product-description" rows="3" maxlength="300" required></textarea>
+<label for="product-image">Image URL or Relative Path</label>
+<input id="product-image" type="text" placeholder="assets/images/product-fallback.svg">
+<label for="product-alt">Image Description</label>
+<input id="product-alt" type="text" maxlength="120" placeholder="Product image description">
+<label for="product-features">Product Features <span class="admin-muted">(one per line)</span></label>
+<textarea id="product-features" rows="3" placeholder="Comfortable design
+Everyday use"></textarea>
+<p id="product-form-message" class="admin-form-message" role="alert" hidden></p>
+<div class="admin-modal-actions">
+<button type="button" class="admin-secondary-button" data-close-product-modal="">CANCEL</button>
+<button type="submit" class="admin-primary-button">SAVE PRODUCT</button>
+</div>
+</form>
+            </section>
+        </div>
+        <div id="order-modal" class="admin-modal" hidden>
+            <div class="admin-modal-backdrop" data-close-order-modal=""></div>
+            <section class="admin-modal-card admin-order-modal-card" role="dialog" aria-modal="true" aria-labelledby="order-modal-title">
+                <div class="admin-modal-heading">
+<div>
+    <p class="admin-eyebrow">CUSTOMER ORDER</p>
+    <h2 id="order-modal-title">Order Details</h2>
+</div>
+<button type="button" class="admin-modal-close" data-close-order-modal="" aria-label="Close order details">×</button>
+</div>
+                <div id="order-modal-content"></div>
+                <form id="order-status-form" class="admin-status-form">
+<input id="status-order-id" type="hidden">
+<div>
+<label for="order-payment-status">Payment Status</label>
+<select id="order-payment-status">
+<option>Pending</option>
+<option>Paid</option>
+<option>Failed</option>
+<option>Refunded</option>
+</select>
+</div>
+<div>
+<label for="order-delivery-status">Delivery Status</label>
+<select id="order-delivery-status">
+<option>Processing</option>
+<option>Packed</option>
+<option>Shipped</option>
+<option>Out for Delivery</option>
+<option>Delivered</option>
+<option>Cancelled</option>
+</select>
+</div>
+<p class="admin-status-note">These are simulated statuses for the project. Cancelling an order restores its items to stock. No real payment or shipping provider is connected.</p>
+<div class="admin-modal-actions">
+<button type="button" class="admin-secondary-button" data-close-order-modal="">CLOSE</button>
+<button type="submit" class="admin-primary-button">SAVE ORDER STATUS</button>
+</div>
+</form>
+            </section>
+        </div>
+        <div id="admin-toast" class="admin-toast" role="status" aria-live="polite"></div>
+                <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+        <script src="js/supabase-config.js"></script>
+        <script src="js/storage.js" defer></script>
+        <script src="js/supabase-auth.js" defer></script>
+        <script src="js/cloud-cart.js" defer></script>
+        <script src="js/cloud-data.js" defer></script>
+        <script src="js/products-data.js" defer></script>
+        <script src="js/admin.js" defer></script>
+    </body>
+</html>

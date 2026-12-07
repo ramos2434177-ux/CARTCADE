@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>CARTCADE | Order Confirmation &amp; Tracking</title>
+        <link rel="icon" type="image/svg+xml" href="assets/images/cartcade-favicon.svg">
+        <link rel="stylesheet" href="css/style.css">
+        <link rel="stylesheet" href="css/brand.css">
+        <link rel="stylesheet" href="css/arcade-theme.css">
+        <link rel="stylesheet" href="css/site-polish.css">
+        <link rel="stylesheet" href="css/order-confirmation.css">
+        <link rel="stylesheet" href="css/visual-refinement.css">
+    </head>
+    <body>
+        <header class="site-header">
+            <nav class="navbar">
+                <a href="index.html" class="logo" aria-label="Cartcade home"><span class="logo-cart">CART</span><span class="logo-cade">CADE</span></a>
+                <div class="nav-links">
+<a href="index.html">Home</a>
+<a href="products.html">Shop</a>
+<a href="games.html">Mini-Games</a>
+<a href="rewards.html">Rewards</a>
+</div>
+                <div class="nav-actions">
+                    <a href="cart.html" class="cart-link"><span class="cart-icon"><img class="nav-symbol" src="assets/images/cart-icon.svg" alt="" aria-hidden="true"></span><span class="cart-count">0</span></a>
+                    <a href="account.html" class="account-link"><span class="account-icon"><img class="nav-symbol" src="assets/images/user-icon.svg" alt="" aria-hidden="true"></span></a>
+                </div>
+            </nav>
+        </header>
+        <main class="confirmation-main">
+            <section id="order-not-found" class="tracking-lookup-panel" hidden>
+<span class="confirmation-eyebrow">ORDER TRACKING</span>
+<h1>Find Your Order</h1>
+<p>Enter your order number and the email address used at checkout to view the latest simulated order status.</p>
+<form id="order-lookup-form" class="order-lookup-form">
+<label for="lookup-order-number">Order Number</label>
+<input id="lookup-order-number" type="text" placeholder="CC-123456789" required>
+<label for="lookup-email">Email Address</label>
+<input id="lookup-email" type="email" placeholder="you@example.com" required>
+<p id="lookup-error" class="lookup-error" role="alert" hidden></p>
+<button type="submit" class="confirmation-primary-button">FIND ORDER</button>
+</form>
+<a class="confirmation-text-link" href="products.html">Continue Shopping</a>
+</section>
+            <section id="order-confirmation-content" hidden>
+                <div class="confirmation-heading">
+<span class="confirmation-check">✓</span>
+<span class="confirmation-eyebrow">ORDER CONFIRMATION</span>
+<h1>Thank You for Your Order!</h1>
+<p>Your order has been saved to Cartcade. All payment and delivery activity on this website is simulated.</p>
+</div>
+                <section class="confirmation-order-card">
+                    <div class="confirmation-order-top">
+<div>
+<span class="section-kicker">ORDER NUMBER</span>
+<h2 id="confirmed-order-number">—</h2>
+</div>
+<span id="confirmation-delivery-badge" class="status-badge">PROCESSING</span>
+</div>
+                    <div class="confirmation-meta-grid">
+                        <div><span>Order Date</span><strong id="confirmed-order-date">—</strong></div>
+                        <div><span>Tracking Code</span><strong id="confirmed-tracking-code">—</strong></div>
+                        <div><span>Payment Method</span><strong id="confirmed-payment-method">—</strong></div>
+                        <div><span>Payment Status</span><strong id="confirmed-payment-status">—</strong></div>
+                    </div>
+                    <p id="payment-simulation-note" class="simulation-note"></p>
+                </section>
+                <div class="confirmation-columns">
+                    <section class="tracking-card">
+                        <div class="section-heading-row">
+<div>
+<span class="section-kicker">DELIVERY UPDATES</span>
+<h2>Track Your Order</h2>
+</div>
+<span class="tracking-icon">▣</span>
+</div>
+                        <p class="tracking-refresh-note">The latest status is saved by the admin. Refresh this page to see new updates.</p>
+                        <ol id="delivery-timeline" class="delivery-timeline"></ol>
+                        <div id="cancelled-order-notice" class="cancelled-order-notice" hidden>This order was cancelled. The product stock has been returned to the store inventory.</div>
+                    </section>
+                    <section class="order-details-card">
+<span class="section-kicker">PURCHASE SUMMARY</span>
+<h2>Items Ordered</h2>
+<div id="confirmed-order-items" class="confirmed-order-items"></div>
+<div class="confirmed-total-lines">
+    <p><span>Subtotal</span><strong id="confirmed-subtotal">₱0.00</strong></p>
+    <p><span>Shipping</span><strong id="confirmed-shipping">₱0.00</strong></p>
+    <p><span id="confirmed-discount-label">Voucher Discount</span><strong id="confirmed-discount">-₱0.00</strong></p>
+    <p class="confirmed-grand-total"><span>Total Paid / Due</span><strong id="confirmed-total">₱0.00</strong></p>
+</div>
+<div class="customer-delivery-details">
+    <h3>Delivery Details</h3>
+    <p id="confirmed-customer-name">—</p>
+    <p id="confirmed-customer-contact">—</p>
+    <p id="confirmed-customer-address">—</p>
+</div>
+</section>
+                </div>
+                <section class="payment-history-card">
+<span class="section-kicker">PAYMENT RECORD</span>
+<h2>Payment Activity</h2>
+<div id="payment-history-list"></div>
+<p class="simulation-disclaimer">Cartcade does not collect real payments. Virtual payment references and payment statuses are for demonstration purposes only.</p>
+</section>
+                <section class="track-another-panel">
+                    <div>
+                        <h2>Track Another Order</h2>
+                        <p>Use the order number and checkout email to look up another order saved in this browser.</p>
+                    </div>
+                    <form id="inline-order-lookup-form" class="inline-order-lookup-form">
+<input id="inline-lookup-order-number" type="text" placeholder="Order number" aria-label="Order number" required>
+<input id="inline-lookup-email" type="email" placeholder="Email address" aria-label="Email address" required>
+<button type="submit" class="confirmation-secondary-button">LOOK UP</button>
+<p id="inline-lookup-error" class="lookup-error" role="alert" hidden></p>
+</form>
+                </section>
+                <div class="confirmation-actions">
+<a href="products.html" class="confirmation-primary-button">CONTINUE SHOPPING</a>
+<a href="cart.html" class="confirmation-secondary-button">VIEW CART</a>
+</div>
+            </section>
+        </main>
+        <footer class="site-footer">
+            <p>© 2026 CARTCADE. All rights reserved.</p>
+            <p class="footer-simulation-text">School project demonstration. No real payment or delivery service is connected.</p>
+        </footer>
+                <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+        <script src="js/supabase-config.js"></script>
+        <script src="js/storage.js"></script>
+        <script src="js/supabase-auth.js"></script>
+        <script src="js/cloud-cart.js"></script>
+        <script src="js/cloud-data.js"></script>
+        <script src="js/products-data.js"></script>
+        <script src="js/order-confirmation.js"></script>
+        <script src="js/site-header.js" defer></script>
+</body>
+</html>

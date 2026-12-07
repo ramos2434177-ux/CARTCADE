@@ -1,0 +1,130 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>CARTCADE | Shopping Cart</title>
+        <link rel="icon" type="image/svg+xml" href="assets/images/cartcade-favicon.svg">
+<link rel="stylesheet" href="css/cart.css">
+<!-- Shared account data must load before the cart voucher script. -->
+        <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+        <script src="js/supabase-config.js"></script>
+        <script src="js/storage.js" defer></script>
+        <script src="js/supabase-auth.js" defer></script>
+        <script src="js/cloud-cart.js" defer></script>
+        <script src="js/cloud-data.js" defer></script>
+<script src="js/products-data.js" defer></script>
+<script src="js/cart-products.js" defer></script>
+<script src="js/cart-vouchers.js" defer></script>
+<link rel="stylesheet" href="css/brand.css">
+<link rel="stylesheet" href="css/dev-tools.css">
+<link rel="stylesheet" href="css/arcade-theme.css">
+<link rel="stylesheet" href="css/site-polish.css">
+<link rel="stylesheet" href="css/visual-refinement.css">
+</head>
+    <body>
+        <!-- HEADER / NAVIGATION -->
+        <header class="site-header">
+            <nav class="navbar">
+                <a href="index.html" class="logo" aria-label="Cartcade home"><span class="logo-cart">CART</span><span class="logo-cade">CADE</span></a>
+                <ul class="nav-links">
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="products.html">Shop</a></li>
+                    <li><a href="games.html">Mini-Games</a></li>
+                    <li><a href="rewards.html">Rewards</a></li>
+                </ul>
+                <div class="nav-actions">
+                    <a href="cart.html" class="cart-link active">
+<span class="cart-icon"><img class="nav-symbol" src="assets/images/cart-icon.svg" alt="" aria-hidden="true"></span>
+<span class="cart-count" id="cart-count">
+<strong>0</strong>
+</span>
+</a>
+                    <a href="account.html" class="account-link">
+<span class="account-icon"><img class="nav-symbol" src="assets/images/user-icon.svg" alt="" aria-hidden="true"></span>
+</a>
+                </div>
+            </nav>
+        </header>
+        <main>
+            <h1>Shopping Cart</h1>
+            <p class="cart-track-order-link">Already placed an order? <a href="order-confirmation.html">Track your order</a></p>
+            <div id="order-success-message" class="order-success-message" role="status" aria-live="polite" hidden></div>
+            <!-- SHOPPING CART -->
+            <div class="cart-layout">
+                <section id="cart-section">
+                    <h2>Your Cart</h2>
+                    <div id="cart-items">
+                        <!-- Products will be displayed here using JavaScript -->
+                    </div>
+                    <p id="empty-cart-message">
+                    Your cart is empty.
+                    <a href="products.html">Continue shopping</a>
+</p>
+                </section>
+                <!-- REWARDS AND ORDER SUMMARY -->
+                <div class="cart-sidebar">
+                    <section id="voucher-section">
+                        <div class="voucher-header">
+<div>
+<span class="voucher-tag">PLAYER REWARDS</span>
+<h2><span class="pixel-gift-mark" aria-hidden="true">%</span> Your Rewards</h2>
+<p>Turn your game wins into shopping savings!</p>
+</div>
+<span class="reward-icon">★</span>
+</div>
+                        <div class="voucher-content">
+                            <div class="voucher-info">
+                                <h3>AVAILABLE VOUCHERS</h3>
+                                <p>Use the rewards you've collected from mini-games.</p>
+                            </div>
+                            <div id="available-vouchers">
+                                <!-- Voucher cards or empty-state message -->
+                            </div>
+                            <div class="voucher-apply-area" id="voucher-apply-area">
+<p>Select a voucher above to use your reward.</p>
+<button type="button" id="apply-voucher-btn">
+                                Apply Selected Voucher
+                            </button>
+<p id="voucher-message"></p>
+</div>
+                        </div>
+                    </section>
+                    <section id="cart-summary">
+                        <h2>Order Summary</h2>
+                        <p>
+                        Total Items:
+                        <span id="total-items">0</span>
+</p>
+                        <p>
+                        Subtotal:
+                        <span id="subtotal">₱0.00</span>
+</p>
+                        <p>
+                        Shipping Fee:
+                        <span id="shipping-fee">₱0.00</span>
+</p>
+                        <p>
+                        Voucher Discount:
+                        <span id="voucher-discount">₱0.00</span>
+</p>
+                        <div class="summary-total">
+<strong>Total Amount:</strong>
+<strong id="total-amount">₱0.00</strong>
+</div>
+                        <div class="cart-summary-actions">
+<a href="products.html" class="continue-shopping-btn">
+                            Continue Shopping
+                        </a>
+<a href="place-order.html" class="checkout-btn" id="checkout-btn">
+                            Proceed to Checkout
+                        </a>
+</div>
+                    </section>
+                </div>
+            </div>
+        </main>
+        <script src="js/dev-tools.js"></script>
+        <script src="js/site-header.js" defer></script>
+</body>
+</html>
