@@ -1,0 +1,97 @@
+CARTCADE PROTOTYPE - INTEGRATION NOTES
+
+WHAT IS INCLUDED
+- index.html: shared homepage with featured products, flash-sale countdown, recently viewed products, and product recommendations.
+- products.html and product-details.html: updated using the submitted Products and Product Details member work, with Cartcade styling and shared cart integration.
+- login.html and register.html: account pages.
+- account.html: customer dashboard with profile editing, order history and tracking links, wishlist, vouchers, Shop Coins, and unlocked achievements.
+- cart.html and place-order.html: shopping cart and checkout layouts. Cart includes a shortcut to the order lookup page.
+- order-confirmation.html: customer order confirmation, payment record, delivery timeline, and order lookup.
+- games.html, coin-catcher.html, price-guess.html, and rewards.html: Mini-Games, Price Guess, and Rewards pages.
+- admin.html: separate Admin Dashboard for catalog, inventory, customer orders, payment status, and delivery status management.
+- css/ and js/: shared and page-specific supporting files.
+
+PRODUCTS AND PRODUCT DETAILS
+- The Shop uses the eight sample products from the submitted member work: Classic Hoodie, Gaming Headset, Leather Wallet, Gaming Mouse, Wireless Earbuds, Casual T-Shirt, Wrist Watch, and Mechanical Keyboard.
+- Product categories are Clothing, Electronics, Accessories, and Gaming.
+- Product cards support search, category and stock filtering, sorting by price/name/newness/stock, quick view, and wishlist saving.
+- Two selected products have sample Flash Sale prices. The discounted amount is used in product details, cart totals, checkout, and stored order snapshots. The homepage countdown is a local demo timer that resets after 24 hours.
+- Recently viewed products and category-based recommendations appear on the homepage.
+- Each product opens its own details page using the product ID in the URL.
+- Product Details supports quantity selection, Add to Cart, Buy Now, wishlist saving, and customer reviews. Reviews can be posted by signed-in customers who have ordered the selected product.
+- Product names, descriptions, prices, stock values, badges, and images are sample prototype content, not live inventory.
+- Homepage Popular Products, Shop, Product Details, Cart, Checkout, and Admin Dashboard use one shared product catalog.
+- Admin product edits are saved under the cartcade_products localStorage key and are loaded by the customer-facing pages on their next page load.
+- Admin can add, edit, and delete products and change prices, descriptions, images, badges, categories, and stock amounts.
+- Product photos use remote Unsplash image URLs and need an internet connection. A local Cartcade fallback image is used if a photo does not load.
+
+CART CONNECTION
+- The existing Cart page layout and CSS remain in place.
+- The Shop and Product Details pages use CartCade.getCart()/saveCart() and the shared cart format: { productId, qty }.
+- cart-products.js displays products in the existing Cart page and updates quantities, item count, subtotal, voucher discount, and total.
+- cart-vouchers.js displays and applies only owned, unused vouchers.
+- The Place Order page validates the selected voucher again, calculates the final discount, records the order, marks the voucher as used, clears the cart, and prevents the same voucher from being used again.
+- Checkout validates available stock before placing the order and deducts purchased quantities from the shared product catalog. If the simulated order save fails, it attempts to restore the previous catalog, order, and voucher data.
+- Cash on Delivery orders start with Pending payment status and show that payment is due upon delivery.
+- Virtual Payment offers simulated GCash, Maya, and Bank Transfer options. Confirming the demo payment marks the order Paid and creates a SIM- reference; no real money is charged.
+- Every new order stores the selected payment method, payment status, payment history, tracking code, delivery status, and delivery status history.
+- Successful checkout opens order-confirmation.html with the order number, item summary, totals, payment details, and current delivery timeline. Customers can look up another local order using its order number and checkout email.
+- Admin payment and delivery changes are timestamped and appear on the customer tracking page after refresh.
+- The prototype uses a ₱0.00 sample shipping fee.
+
+MINI-GAMES AND REWARDS
+- The Mini-Games library displays five playable games.
+- Piggy's Coin Catcher remains the original playable game.
+- Flash Sale Frenzy is included as Game 02 from the submitted flash-sale-frenzy folder.
+- Cosmo's Space Hopper is included as Game 03 from the submitted Cosmo_s Space Hopper folder.
+- Carcaz's Whack-a-Mole uses the submitted With countdown (3..2..1) version.
+- Root-level launch pages open the five playable games while submitted game assets remain in their original folders where applicable.
+- Existing game mechanics, scoring rules, timers, and controls are preserved. The active game scripts use CartCade.awardCoins() to add rewards to the shared balance and record each earning.
+- Signed-in Shop Coins are saved to the Cartcade account. Guest Shop Coins remain in this browser under the existing shoprpgCoins key. Older Flash Sale Frenzy coins are merged into the guest balance once.
+- Reward History uses the existing shoprpgRewardHistory key and records both earned and spent Shop Coins with the activity and date.
+- Rewards includes the sample 5% and 10% voucher redemptions, player XP and levels (Bronze through Diamond), achievement badges, and daily missions. XP is awarded for product exploration, cart additions, game sessions, purchases, and voucher redemption. Redeemed vouchers are stored per account for signed-in users or in this browser for guests.
+- Used vouchers remain visible on the Rewards page with a USED status, but are removed from Cart selection and cannot be applied again at Checkout.
+- Price Guess is integrated as Game 05. It uses the submitted five-round, 60-second price guessing rules, awards up to 25 Shop Coins based on score, and records rewards through CartCade.awardCoins() in the shared Shop Coins balance and reward history.
+- The Mini-Games library shows difficulty labels: Piggy's Coin Catcher and Cosmo's Space Hopper are Easy, Carcaz's Whack-a-Mole is Medium, Flash Sale Frenzy is Hard, and Price Guess is provisionally labeled Medium. These labels do not change gameplay mechanics.
+- Flash Sale Frenzy floating score text uses larger 22px monospace text with a rounded dark-purple outline behind the colored score text.
+- Price Guess uses the shared CartCade storage API and existing shared sound effects. A new original priceguess-theme.wav chiptune loop is included; the old standalone ShopRPG rewards script is not loaded or used.
+
+ADMIN DASHBOARD
+- Open admin.html from the homepage footer using the Admin Portal link, or enter the page URL directly.
+- Demo username: admin
+- Demo password: cartcade-admin
+- The overview shows product count, order count, paid sales, low-stock count, recent orders, best sellers, low-stock alerts, customer overview, order status summary, recent activity, and month-to-date paid sales.
+- Product Management supports adding, editing, and deleting products, including direct stock adjustments.
+- Order Management shows saved customer information, purchased product snapshots, voucher discounts, and order totals.
+- Admin can update simulated payment statuses (Pending, Paid, Failed, Refunded) and delivery statuses (Processing, Packed, Shipped, Out for Delivery, Delivered, Cancelled).
+- Payment and delivery changes are saved with timestamps in each order history. Payment method, simulated reference, tracking code, and current statuses appear in the order details.
+- Cancelling an order restores its ordered quantities to available stock once. Reopening a cancelled order reserves those quantities again only when sufficient stock is available.
+- Marking an order Paid affects the Paid Sales figure. Paid Sales excludes cancelled orders.
+- Existing order records from before this update may not contain separate paymentStatus and deliveryStatus fields. They display as Pending and Processing by default.
+
+HOW TO OPEN
+1. Extract the Cartcade_Admin_Dashboard_and_Inventory_Management.zip file.
+2. Open the extracted CARTCADE folder in VS Code.
+3. Use Live Server and open index.html.
+4. Open Shop to browse products. Select a product to view its details, then use Add to Cart or Buy Now.
+5. Check the Rewards page to redeem a voucher, review coin earnings and spending, and view available or used vouchers.
+6. Check the Cart page to adjust quantities and apply an unused redeemed voucher.
+7. Open Mini-Games to see all five playable game entries. Choose any game to launch it, including Price Guess as Game 05.
+8. Place a test order using Cash on Delivery or select Virtual Payment and choose a simulated channel. The order confirmation page displays the order number, payment details, and delivery timeline.
+9. Open the Admin Portal from the homepage, Shop, Product Details, Rewards, or Mini-Games footer and sign in with the demo credentials above. Add a product or adjust stock, then refresh the Shop to see the changes. Open an order to update payment and delivery statuses. Refresh the order confirmation page to see the latest tracking updates.
+
+DEVELOPER TOOLS
+- Open the hidden developer panel on any included page with Alt + Shift + D.
+- Use +50, +100, or +500 to add Shop Coins, or enter a custom whole-number amount up to 100,000.
+- Coins are added to the signed-in account, or to the guest balance when signed out.
+- The panel also includes logout, reward reset, cart reset, and full reset controls.
+- This is a local prototype testing tool, not a secure administrator feature.
+
+PROTOTYPE NOTICE
+Accounts, balances, carts, vouchers, reward history, wishlists, recently viewed products, XP, missions, reviews, products, and orders are simulated with browser localStorage. The Admin Dashboard and storefront must be opened in the same browser and site origin to share the same data. The admin username and password are hard-coded for a classroom demonstration only; they are visible in the front-end source and do not provide real security. A real multi-user admin system, secure login, shared inventory, or online orders would require a backend and database. Shop Coins are virtual prototype rewards, not real money. Do not enter real or sensitive information.
+
+GAMEPLAY UPDATE NOTES
+- All five active game pages now load js/game-pause.js after the shared audio helper and before their game logic.
+- Press ESC during active gameplay to pause. The shared menu includes Resume, Restart, Main Menu, Rewards, Music, and SFX.
+- Music and SFX preferences continue to use the existing cartcadeMusicEnabled and cartcadeSfxEnabled localStorage keys.
+- Gameplay additions are additive: the original game objectives and scoring concepts remain intact.

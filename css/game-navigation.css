@@ -1,0 +1,218 @@
+/* Shared Cartcade game navigation, based on the Price Guess header. */
+.cartcade-game-nav {
+    box-sizing: border-box !important;
+    width: 100% !important;
+    min-height: 76px !important;
+    padding: 10px clamp(12px, 4vw, 56px) !important;
+    display: grid !important;
+    grid-template-columns: minmax(130px, 1fr) auto minmax(255px, 1fr) !important;
+    align-items: center !important;
+    gap: 14px !important;
+    color: #F8F4FF !important;
+    background: rgba(36, 16, 68, .98) !important;
+    border-bottom: 3px solid #6D28D9 !important;
+    box-shadow: 0 4px 0 rgba(10, 4, 20, .75) !important;
+    z-index: 100 !important;
+}
+.coin-catcher-page .cartcade-game-nav,
+.space-hopper-page .cartcade-game-nav,
+.whack-a-mole-page .cartcade-game-nav {
+    position: fixed !important;
+    top: 0 !important;
+    left: 0 !important;
+}
+.flash-sale-page .cartcade-game-nav {
+    position: relative !important;
+    flex: 0 0 auto !important;
+}
+.cartcade-game-nav .cartcade-nav-menu {
+    grid-column: 1;
+    justify-self: start;
+}
+.cartcade-game-nav .cartcade-nav-brand {
+    grid-column: 2;
+    justify-self: center;
+    min-width: 0;
+    margin: 0 !important;
+}
+.cartcade-game-nav .cartcade-nav-actions {
+    grid-column: 3;
+    justify-self: end;
+    min-width: 0;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+.cartcade-game-nav .cartcade-nav-link {
+    min-height: 40px;
+    padding: 9px 13px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    color: #F8F4FF !important;
+    background: #6D28D9 !important;
+    border: 2px solid #A855F7 !important;
+    border-radius: 0 !important;
+    box-shadow: 3px 3px 0 rgba(8, 4, 18, .8) !important;
+    font-family: "Pixelify Sans", "Trebuchet MS", sans-serif !important;
+    font-size: .92rem !important;
+    font-weight: 700 !important;
+    line-height: 1.25;
+    text-align: center;
+    text-decoration: none !important;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: background-color .16s ease, border-color .16s ease, color .16s ease;
+}
+.cartcade-game-nav .cartcade-nav-link:hover,
+.cartcade-game-nav .cartcade-nav-link:focus-visible {
+    color: #10071F !important;
+    background: #FFD447 !important;
+    border-color: #FFE28A !important;
+    outline: none;
+}
+.cartcade-game-nav .cartcade-nav-coins {
+    min-height: 40px;
+    min-width: 0;
+    padding: 6px 10px;
+    display: inline-flex;
+    align-items: center;
+    gap: 7px;
+    color: #FFD447;
+    background: #1B0D32;
+    border: 2px solid #8054B5;
+    border-radius: 0;
+    white-space: nowrap;
+}
+.cartcade-game-nav .cartcade-nav-coin-mark {
+    width: 22px;
+    height: 22px;
+    flex: 0 0 auto;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #FFD447;
+    border: 2px solid #FFD447;
+    border-radius: 50%;
+    font-family: "Press Start 2P", monospace;
+    font-size: 8px;
+}
+.cartcade-game-nav .cartcade-nav-coin-label {
+    color: #C4B5D9;
+    font-family: "VT323", monospace;
+    font-size: 1.12rem;
+    letter-spacing: 1px;
+}
+.cartcade-game-nav .cartcade-nav-coins strong {
+    color: #FFD447;
+    font-family: "Press Start 2P", monospace;
+    font-size: 9px;
+    font-weight: 400;
+}
+/* Piggy's header uses the same VT323 subtitle face as the other game headers.
+   coin-catcher.html loads VT323 explicitly so this does not fall back to a system font. */
+.coin-catcher-page .cartcade-game-nav .logo-text-group small {
+    font-family: "VT323", monospace !important;
+}
+/* Keep each game's logo colors while aligning the logo block in the center. */
+.cartcade-game-nav .game-logo,
+.cartcade-game-nav .game-title-group {
+    text-align: center;
+}
+.cartcade-game-nav .game-title-group {
+    gap: 9px;
+}
+.cartcade-game-nav .game-title {
+    overflow: visible;
+    background: transparent;
+}
+.cartcade-game-nav .game-title p {
+    margin: 3px 0 0;
+}
+@media (max-width: 820px) {
+    .cartcade-game-nav {
+        min-height: 84px !important;
+        padding: 7px 12px !important;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+        grid-template-rows: auto auto !important;
+        grid-template-areas: "menu actions" "brand brand" !important;
+        row-gap: 7px !important;
+        column-gap: 8px !important;
+    }
+    .cartcade-game-nav .cartcade-nav-menu {
+        grid-area: menu !important;
+    }
+    .cartcade-game-nav .cartcade-nav-brand {
+        grid-area: brand !important;
+        justify-self: center !important;
+    }
+    .cartcade-game-nav .cartcade-nav-actions {
+        grid-area: actions !important;
+        justify-self: end !important;
+        gap: 6px;
+    }
+    .cartcade-game-nav .cartcade-nav-link {
+        min-height: 36px;
+        padding: 7px 9px;
+        font-size: .82rem !important;
+    }
+    .cartcade-game-nav .cartcade-nav-coins {
+        min-height: 36px;
+        padding: 5px 7px;
+        gap: 5px;
+    }
+    .cartcade-game-nav .cartcade-nav-coin-mark {
+        width: 19px;
+        height: 19px;
+    }
+    .cartcade-game-nav .game-logo-cart,
+    .cartcade-game-nav .game-logo-cade,
+    .cartcade-game-nav .logo-main,
+    .cartcade-game-nav .brand {
+        font-size: clamp(.56rem, 2.2vw, .72rem) !important;
+    }
+    .coin-catcher-page .game-hud,
+    .space-hopper-page .game-hud {
+        top: 104px !important;
+    }
+    .whack-a-mole-page .arcade-stage {
+        padding-top: 104px;
+    }
+}
+@media (max-width: 480px) {
+    .cartcade-game-nav {
+        padding-left: 9px !important;
+        padding-right: 9px !important;
+    }
+    .cartcade-game-nav .cartcade-nav-link {
+        padding: 6px 7px;
+        font-size: .74rem !important;
+    }
+    .cartcade-game-nav .cartcade-nav-coin-label {
+        display: none;
+    }
+    .cartcade-game-nav .cartcade-nav-coins {
+        padding: 5px 6px;
+    }
+    .cartcade-game-nav .cartcade-nav-actions {
+        gap: 5px;
+    }
+    .cartcade-game-nav .game-icon,
+    .cartcade-game-nav .header-logo-svg {
+        width: 27px;
+        height: 27px;
+    }
+    .cartcade-game-nav .game-title p,
+    .cartcade-game-nav .logo-sub,
+    .cartcade-game-nav .logo-text-group small {
+        font-size: .95rem;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .cartcade-game-nav .cartcade-nav-link {
+        transition: none;
+    }
+}

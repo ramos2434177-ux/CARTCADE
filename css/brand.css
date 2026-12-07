@@ -1,0 +1,51 @@
+/* CARTCADE wordmark colors. Keep this file on pages that display the logo. */
+.logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0;
+    white-space: nowrap;
+}
+.logo .logo-cart {
+    color: #FFD447;
+}
+.logo .logo-cade {
+    color: #F8F4FF;
+}
+/* The arcade reverses the two logo colors. */
+.games-page .logo .logo-cart {
+    color: #F8F4FF;
+}
+.games-page .logo .logo-cade {
+    color: #FFD447;
+}
+
+/* Cartcade mark: a shopping cart carrying a miniature arcade cabinet. */
+.site-header .logo::before {
+    content: "";
+    width: 50px;
+    height: 44px;
+    flex: 0 0 50px;
+    margin-right: 9px;
+    background: url("../assets/images/cartcade-logo-mark.svg") center / contain no-repeat;
+    image-rendering: pixelated;
+}
+.site-header .logo .logo-cart,
+.site-header .logo .logo-cade {
+    display: inline-block;
+}
+.site-header .nav-symbol {
+    width: 21px;
+    height: 21px;
+    display: block;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: square;
+    stroke-linejoin: miter;
+}
+.site-header .cart-icon,
+.site-header .account-icon {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}

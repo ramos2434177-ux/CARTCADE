@@ -1,0 +1,13 @@
+<article class="game-card game-card-featured">
+    <div class="game-card-top">
+        <span class="game-number">GAME 02</span>
+        <span class="game-status game-status-available">AVAILABLE</span>
+    </div>
+    <div class="game-art game-art-space" aria-hidden="true">
+        <img src="assets/images/cosmo_logo.svg" alt="" class="space-card-logo" width="112" height="112">
+    </div>
+    <p class="game-category">COSMO'S GALAXY ARCADE • 20 SECONDS</p>
+    <h2>Cosmo's Space Hopper</h2>
+    <p class="game-description">Help Cosmo hop up the galaxy, collect stars and dodge the spiky platforms. Climb higher and collect stars!</p>
+    <a class="btn btn-primary game-action" href="space_hop.html">▶ PLAY NOW</a>
+</article>

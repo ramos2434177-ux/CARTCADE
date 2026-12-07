@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 84" shape-rendering="crispEdges" role="img" aria-labelledby="title desc">
+  <title id="title">Cartcade logo</title>
+  <desc id="desc">A pixel shopping cart with an arcade screen in its basket.</desc>
+  <path d="M5 9h13l10 47h54l12-31H24" fill="none" stroke="#FFD447" stroke-width="6" stroke-linecap="square" stroke-linejoin="miter"/>
+  <path d="M31 28h58l-9 23H36z" fill="#241044" stroke="#FFD447" stroke-width="4"/>
+  <rect x="41" y="33" width="35" height="14" fill="#10091F" stroke="#F8F4FF" stroke-width="2"/>
+  <path d="M49 36h5v4h5v4h-5v2h-5v-2h-5v-4h5z" fill="#EC4899"/>
+  <path d="M63 36h4v4h-4z" fill="#FFD447"/>
+  <path d="M39 55h42" stroke="#FFD447" stroke-width="4"/>
+  <circle cx="43" cy="69" r="7" fill="#160B2B" stroke="#FFD447" stroke-width="4"/>
+  <circle cx="76" cy="69" r="7" fill="#160B2B" stroke="#FFD447" stroke-width="4"/>
+  <path d="M6 9h12" stroke="#EC4899" stroke-width="4"/>
+</svg>

@@ -1,0 +1,127 @@
+/* CARTCADE SHARED UI POLISH
+   Keeps hover feedback through color, border, and shadow changes without
+   shifting or scaling buttons into nearby controls. */
+:where(button, .btn, a.btn, .submit-button, .game-action) {
+    -webkit-tap-highlight-color: transparent;
+}
+:where(button, .btn, a.btn, .submit-button, .game-action):focus-visible {
+    outline: 2px solid var(--accent-gold, #FFD447);
+    outline-offset: 3px;
+}
+/* Shared website buttons */
+.checkout-btn:hover,
+#place-order-btn:hover,
+.top-link:hover,
+.pixel-button:hover {
+    transform: none !important;
+    translate: none !important;
+}
+/* Cosmo's Space Hopper controls */
+.space-hopper-page .back-button:hover,
+.space-hopper-page .rewards-button:hover,
+.space-hopper-page .start-button:hover,
+.space-hopper-page .secondary-button:hover {
+    transform: none !important;
+    translate: none !important;
+}
+/* Flash Sale Frenzy controls. The base centering transform on header buttons
+   is preserved; only the separate hover translation/scale is removed. */
+.flash-sale-page .home-btn:hover,
+.flash-sale-page .rewards-btn:hover {
+    translate: none !important;
+}
+.flash-sale-page #startButton:hover,
+.flash-sale-page .main-btn:hover,
+.flash-sale-page #playAgainButton:hover {
+    transform: none !important;
+    translate: none !important;
+}
+/* Keep hover color feedback on the submitted games' buttons. */
+.flash-sale-page .home-btn:hover,
+.flash-sale-page .rewards-btn:hover {
+    background: #A855F7;
+    border-color: #A855F7;
+}
+/* Cosmo's Space Hopper: use Cartcade's body font and exact shared border
+   tones while retaining the submitted game's original purple/gold palette. */
+body.space-hopper-page {
+    --game-muted: #C4B5D9;
+    --game-border: #6D28D9;
+    --game-border-strong: #6D28D9;
+}
+/* Flash Sale Frenzy: align its outer UI palette with Cartcade. The canvas
+   drawing and all game mechanics remain owned by the original game files. */
+body.flash-sale-page {
+    --game-background: #160B2B;
+    --game-area: #160B2B;
+    --game-canvas: #241044;
+    --game-top-bar: #241044;
+    --game-card: #241044;
+    --game-card-dark: #1B0D32;
+    --game-gold: #FFD447;
+    --game-gold-hover: #FFE28A;
+    --game-purple: #6D28D9;
+    --game-purple-light: #A855F7;
+    --game-purple-dark: #4C1D95;
+    --game-text: #F8F4FF;
+    --game-muted: #C4B5D9;
+    --game-footer: #DDD6FE;
+    --game-description: #DDD6FE;
+    --game-instructions-text: #C4B5D9;
+    --game-border: #FFD447;
+    --game-neon-border: #6D28D9;
+    --game-instructions-border: #6D28D9;
+    --game-button-border: #A855F7;
+}
+.flash-sale-page .game-header {
+    background: #241044;
+    border-bottom-color: #6D28D9;
+}
+.flash-sale-page .start-content,
+.flash-sale-page .results-content {
+    background: linear-gradient(180deg, #241044, #1B0D32);
+    border-color: #6D28D9;
+    border-radius: 2px;
+    border-width: 3px;
+    box-shadow: 6px 6px 0 rgba(12, 7, 24, 0.88);
+}
+.flash-sale-page .start-instructions {
+    background: #160B2B;
+    border-color: #6D28D9;
+    border-radius: 2px;
+    border-width: 2px;
+}
+.flash-sale-page .home-btn,
+.flash-sale-page .rewards-btn {
+    background: #6D28D9;
+    border-color: #A855F7;
+    color: #F8F4FF;
+}
+.flash-sale-page .start-secondary-buttons button {
+    background: linear-gradient(180deg, #241044, #1B0D32);
+    border-color: #6D28D9;
+    color: #F8F4FF;
+}
+.flash-sale-page .start-secondary-buttons button:hover {
+    background: #6D28D9;
+    border-color: #A855F7;
+}
+.flash-sale-page .start-footer,
+.flash-sale-page .results-footer {
+    color: #DDD6FE;
+}
+@media (prefers-reduced-motion: reduce) {
+    :where(button, .btn, a.btn, .submit-button, .game-action) {
+        transition: none !important;
+    }
+}
+
+/* Tactile arcade feedback: buttons visibly press down when activated. */
+:where(button, .btn, a.btn, .submit-button, .game-action, .pixel-button, .menu-button):not(:disabled) {
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+}
+:where(button, .btn, a.btn, .submit-button, .game-action, .pixel-button, .menu-button):not(:disabled):active {
+    transform: translate(3px, 3px) !important;
+    box-shadow: 1px 1px 0 var(--arcade-outline-soft, #10091F) !important;
+}

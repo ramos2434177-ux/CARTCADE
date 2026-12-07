@@ -1,0 +1,422 @@
+/* Cartcade feature enhancements */
+.enhancement-panel,.flash-sale-strip,.account-welcome,.account-order-card {
+    background: var(--bg-card,#21133b);
+    border: 3px solid var(--border-neon,#7448a8);
+    box-shadow: 6px 6px 0 rgba(12,7,24,.88);
+    padding: 22px;
+    margin: 26px 0;
+    color: var(--text-main,#fff);
+    border-radius: 2px;
+}
+.flash-sale-strip {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    max-width: 1200px;
+    margin: 28px auto;
+    padding: 24px 28px;
+    background: linear-gradient(110deg,#34134c,#5a194e);
+    border-color: #f0b93e;
+}
+.flash-sale-strip h2 {
+    font-family: "Press Start 2P",monospace;
+    font-size: clamp(15px,2vw,22px);
+    line-height: 1.8;
+    color: #ffe17a;
+    margin: 4px 0;
+}
+.sale-timer-wrap {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 8px;
+    min-width: 180px;
+}
+.sale-timer-wrap span {
+    font-family: "Press Start 2P",monospace;
+    font-size: 8px;
+}
+.sale-timer-wrap strong {
+    font-family: "Press Start 2P",monospace;
+    font-size: clamp(20px,3vw,30px);
+    color: #ffe17a;
+    letter-spacing: 2px;
+}
+.extra-product-section {
+    margin-top: 42px;
+}
+.sale-price {
+    color: #ffdc72 !important;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 9px;
+}
+.old-price {
+    text-decoration: line-through;
+    color: #a99ab9;
+    font-size: .78em;
+    font-weight: 500;
+}
+.product-buttons {
+    flex-wrap: wrap;
+}
+.quick-view-button {
+    cursor: pointer;
+}
+.wishlist-button {
+    font: 700 14px "Pixelify Sans",sans-serif;
+    border: 2px solid #da72c4;
+    background: #321743;
+    color: #ffe5f8;
+    padding: 9px 12px;
+    cursor: pointer;
+    border-radius: 2px;
+    box-shadow: 3px 3px 0 #10091f;
+}
+.wishlist-button:hover {
+    background: #51245d;
+}
+.product-buttons .wishlist-button {
+    width: 100%;
+}
+.quick-view-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    z-index: 9999;
+    align-items: center;
+    justify-content: center;
+    padding: 18px;
+}
+.quick-view-modal.open {
+    display: flex;
+}
+.quick-view-backdrop {
+    position: absolute;
+    inset: 0;
+    background: rgba(7,3,15,.82);
+}
+.quick-view-card {
+    position: relative;
+    z-index: 1;
+    display: grid;
+    grid-template-columns: minmax(180px,300px) minmax(220px,1fr);
+    gap: 24px;
+    max-width: 760px;
+    width: 100%;
+    padding: 24px;
+    background: #24143b;
+    border: 3px solid #f0c24e;
+    box-shadow: 8px 8px 0 #090411;
+    color: #fff;
+}
+.quick-view-card img {
+    width: 100%;
+    height: 260px;
+    object-fit: cover;
+    border: 3px solid #10091f;
+}
+.quick-view-card h2 {
+    font-family: "Press Start 2P",monospace;
+    font-size: 15px;
+    line-height: 1.8;
+}
+.quick-view-card #quick-view-category {
+    color: #f5ce62;
+}
+.quick-view-close {
+    position: absolute;
+    right: 8px;
+    top: 6px;
+    background: transparent;
+    color: #fff;
+    border: 0;
+    font-size: 28px;
+    cursor: pointer;
+}
+.quick-view-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+    margin-top: 20px;
+}
+.account-main {
+    width: min(1120px,calc(100% - 32px));
+    margin: 34px auto 70px;
+}
+.account-welcome {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+}
+.account-welcome h2 {
+    font-family: "Press Start 2P",monospace;
+    font-size: clamp(14px,2vw,20px);
+    line-height: 1.8;
+}
+.account-actions {
+    display: flex;
+    gap: 10px;
+    flex-wrap: wrap;
+}
+.account-stat-grid {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 16px;
+}
+.account-stat-grid article {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin: 0;
+}
+.account-stat-grid strong {
+    font-family: "Press Start 2P",monospace;
+    font-size: 22px;
+    color: #ffdc72;
+}
+.account-stat-grid a,.section-heading a {
+    color: #ffdc72;
+}
+.profile-form {
+    display: grid;
+    gap: 10px;
+    max-width: 520px;
+}
+.profile-form input,.review-form input,.review-form select,.review-form textarea {
+    padding: 10px;
+    background: #160d28;
+    border: 2px solid #78539b;
+    color: #fff;
+}
+.profile-form button {
+    justify-self: start;
+}
+.account-orders-list {
+    display: grid;
+    gap: 12px;
+}
+.account-order-card {
+    display: grid;
+    grid-template-columns: 1.2fr 1fr auto auto auto;
+    align-items: center;
+    gap: 12px;
+    margin: 0;
+    padding: 15px;
+}
+.account-order-card a {
+    color: #ffe17a;
+}
+.prototype-note,.review-note {
+    color: var(--text-muted,#b8aacb);
+    font-size: 13px;
+}
+.product-reviews {
+    margin: 26px 0;
+}
+.product-reviews h2 {
+    font-family: "Press Start 2P",monospace;
+    font-size: clamp(13px,1.8vw,18px);
+    line-height: 1.8;
+}
+.review-form {
+    display: grid;
+    gap: 9px;
+    max-width: 620px;
+    margin: 16px 0;
+}
+.review-form textarea {
+    min-height: 90px;
+    resize: vertical;
+}
+.review-form button {
+    justify-self: start;
+}
+.review-list {
+    display: grid;
+    gap: 12px;
+    margin-top: 18px;
+}
+.review-card {
+    padding: 14px;
+    border: 2px solid #5d437c;
+    background: #1b1030;
+}
+.review-stars {
+    color: #ffdc72;
+    margin-left: 10px;
+}
+.review-card p {
+    margin-bottom: 0;
+}
+.review-summary {
+    color: #ffdc72;
+}
+.progression-panel {
+    background: linear-gradient(115deg,#291643,#36204b);
+}
+.progression-panel .section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 15px;
+}
+.progression-panel .section-heading>strong {
+    font-family: "Press Start 2P",monospace;
+    color: #ffdc72;
+}
+.xp-meta {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    font-weight: 700;
+    margin: 16px 0 8px;
+}
+.xp-track,.mission-progress {
+    height: 13px;
+    background: #11091e;
+    border: 2px solid #76579a;
+    overflow: hidden;
+}
+.xp-track span,.mission-progress span {
+    display: block;
+    height: 100%;
+    background: #f0c24e;
+    width: 0;
+    transition: width .25s;
+}
+.achievement-grid {
+    display: grid;
+    grid-template-columns: repeat(3,minmax(0,1fr));
+    gap: 12px;
+}
+.achievement-card,.mission-card {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    padding: 14px;
+    background: #190e2c;
+    border: 2px solid #594071;
+}
+.achievement-card>span {
+    font-size: 25px;
+}
+.achievement-card strong {
+    color: #fff;
+}
+.achievement-card small {
+    color: #a99db8;
+}
+.achievement-card.unlocked {
+    border-color: #c99e3d;
+}
+.achievement-card.unlocked small {
+    color: #f1d27c;
+}
+.daily-mission-list {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 12px;
+}
+.mission-card {
+    display: grid;
+    grid-template-columns: 1fr auto;
+    align-items: center;
+}
+.mission-card small {
+    color: #ffdc72;
+}
+.mission-card .mission-progress {
+    grid-column: 1/-1;
+}
+.mission-card.completed {
+    border-color: #b78b31;
+}
+.admin-analytics-grid {
+    display: grid;
+    grid-template-columns: repeat(2,minmax(0,1fr));
+    gap: 14px;
+}
+.admin-analytics-grid article {
+    padding: 14px;
+    border: 2px solid #51366f;
+    background: rgba(20,11,36,.75);
+}
+.admin-analytics-grid h3 {
+    font-size: 11px;
+    color: #ffe17a;
+}
+.admin-analytics-list p {
+    margin: 8px 0;
+    padding-bottom: 7px;
+    border-bottom: 1px solid rgba(255,255,255,.1);
+    font-size: 14px;
+}
+@media (max-width:700px) {
+    .flash-sale-strip,.account-welcome {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+    .account-stat-grid {
+        grid-template-columns: 1fr;
+    }
+    .account-order-card {
+        grid-template-columns: 1fr 1fr;
+    }
+    .achievement-grid {
+        grid-template-columns: repeat(2,minmax(0,1fr));
+    }
+    .daily-mission-list,.admin-analytics-grid {
+        grid-template-columns: 1fr;
+    }
+    .quick-view-card {
+        grid-template-columns: 1fr;
+        max-height: 90vh;
+        overflow: auto;
+    }
+    .quick-view-card img {
+        height: 180px;
+    }
+    .account-main {
+        width: calc(100% - 22px);
+    }
+    .xp-meta {
+        font-size: 12px;
+    }
+}
+@media (prefers-reduced-motion:reduce) {
+    .xp-track span,.mission-progress span {
+        transition: none;
+    }
+}
+/* Shared layout safety: prevent nested enhancement panels from drifting off-center. */
+.enhancement-panel, .flash-sale-strip, .extra-product-section, .account-main, .product-reviews {
+    box-sizing: border-box;
+}
+.enhancement-panel {
+    min-width: 0;
+}
+.enhancement-panel > *, .account-main > *, .extra-product-section > * {
+    min-width: 0;
+}
+.enhancement-panel .section-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+@media (max-width: 700px) {
+    .enhancement-panel {
+        padding: 16px;
+        margin-left: auto;
+        margin-right: auto;
+    }
+    .admin-analytics-grid, .achievement-grid, .daily-mission-list {
+        width: 100%;
+        min-width: 0;
+    }
+}

@@ -1,0 +1,41 @@
+CARTCADE - SITE-WIDE VISUAL REFINEMENT
+Date: December 7, 2026
+
+CHANGES
+
+1. Game navigation
+- Standardized the top navigation component across Piggy's Coin Catcher, Flash Sale Frenzy, Cosmo's Space Hopper, Carcaz's Whack-a-Mole, and Price Guess.
+- Matched the Cartcade wordmark sizing, game subtitle font and spacing, logo alignment, Game Menu link, Shop Coins balance, and Rewards link.
+- Kept game-specific artwork and wordmark color accents.
+- Preserved Price Guess's #coinBalance element so the existing balance script continues to work.
+
+2. Homepage
+- Reworked the hero into a two-column presentation with a Cartcade arcade showcase panel.
+- Added a secondary Mini-Games call to action.
+- Improved the feature cards, flash-sale strip, product sections, coin balance callout, and footer spacing.
+- Added responsive layouts for smaller screens.
+
+3. Login and registration
+- Refined the welcome and form panels, headings, labels, fields, buttons, and responsive spacing.
+- Added descriptive login copy and visible labels for the login email and password fields.
+- Retained all existing form IDs, names, data attributes, and authentication script references.
+- Changed password fields to use a side-by-side input and visibility button layout to avoid overlap.
+- Retained the registration form's two-column desktop layout and single-column mobile layout.
+
+4. Other storefront pages
+- Refined the Mini-Games page to use the shared navy/purple base colors while preserving its gold highlights and game artwork.
+- Improved shared page headings, shop filters, game cards, rewards panels, account panels, cart/checkout panels, confirmation panels, and admin panel edges.
+- Added responsive corrections for product filters, reward cards, shopping/checkout layouts, and navigation.
+
+PRESERVATION
+- No JavaScript game mechanics, product data, authentication logic, cart calculations, order flows, rewards calculations, or localStorage keys were changed.
+- No database or backend was added.
+
+VALIDATION
+- 24 JavaScript files passed Node syntax checks.
+- 25 CSS files passed tinycss2 parsing.
+- 17 active top-level HTML pages checked.
+- No duplicate IDs found on those 17 pages.
+- No missing local CSS, JavaScript, image, or source references found on those 17 pages.
+- All five active game pages have the shared Game Menu / title / Shop Coins / Rewards navigation structure.
+- Chromium could not open file:// or localhost pages in the environment, so no real-browser visual walkthrough was completed.

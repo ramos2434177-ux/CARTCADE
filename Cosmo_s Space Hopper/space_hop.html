@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Cartcade - Space Hopper</title>
+        <link rel="icon" type="image/svg+xml" href="../assets/images/cartcade-favicon.svg">
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+        <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&amp;family=VT323&amp;family=Pixelify+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="css/space_hop.css">
+        <script src="js/storage.js" defer></script>
+        <script src="js/space_hop.js" defer></script>
+    </head>
+    <body>
+        <main class="game-container">
+<canvas id="gameCanvas"></canvas>
+<header class="top-bar">
+<a href="games.html" class="back-button">
+<span class="back-arrow">←</span>
+<span>BACK</span>
+</a>
+<div class="game-logo">
+<span class="logo-main">CARTCADE</span>
+<span class="logo-sub">SPACE HOPPER</span>
+</div>
+<a href="rewards.html" class="rewards-button">
+<span>★</span>
+                REWARDS
+            </a>
+</header>
+<section class="game-hud">
+    <div class="hud-card">
+<span class="hud-icon">⏱</span>
+<div class="hud-information">
+<span class="hud-label">TIME</span>
+<span class="hud-value" id="timerDisplay">20</span>
+</div>
+</div>
+    <div class="hud-card">
+<span class="hud-icon">🚀</span>
+<div class="hud-information">
+<span class="hud-label">HEIGHT</span>
+<span class="hud-value" id="heightDisplay">0 m</span>
+</div>
+</div>
+    <div class="hud-card">
+<span class="hud-icon">★</span>
+<div class="hud-information">
+<span class="hud-label">SHOP COINS</span>
+<span class="hud-value" id="coinDisplay">0</span>
+</div>
+</div>
+</section>
+<div class="control-hint">
+<span>← LEFT</span>
+<span>CHOOSE A PLATFORM</span>
+<span>RIGHT →</span>
+</div>
+<section class="mobile-controls">
+<button type="button" id="moveLeftButton" class="move-button" aria-label="Move left">
+                ◀
+            </button>
+<button type="button" id="moveRightButton" class="move-button" aria-label="Move right">
+                ▶
+            </button>
+</section>
+<section id="gameOverlay" class="game-overlay">
+    <div class="overlay-card">
+<svg class="overlay-sprite" viewbox="0 0 18 18" width="84" height="84" shape-rendering="crispEdges" role="img" aria-label="Cosmo the astronaut standing on a platform">
+<rect x="8" y="0" width="2" height="3" fill="#FFD447"></rect>
+<rect x="7" y="1" width="4" height="1" fill="#FFD447"></rect>
+<rect x="4" y="4" width="10" height="7" fill="#E9D5FF"></rect>
+<rect x="5" y="5" width="8" height="5" fill="#21113F"></rect>
+<rect x="5" y="5" width="2" height="1" fill="#A5F3FC"></rect>
+<rect x="7" y="7" width="1" height="2" fill="#FFFFFF"></rect>
+<rect x="10" y="7" width="1" height="2" fill="#FFFFFF"></rect>
+<rect x="3" y="6" width="1" height="3" fill="#FFD447"></rect>
+<rect x="14" y="6" width="1" height="3" fill="#FFD447"></rect>
+<rect x="5" y="11" width="8" height="4" fill="#A855F7"></rect>
+<rect x="3" y="11" width="2" height="3" fill="#C084FC"></rect>
+<rect x="13" y="11" width="2" height="3" fill="#C084FC"></rect>
+<rect x="8" y="12" width="2" height="2" fill="#FFD447"></rect>
+<rect x="5" y="15" width="3" height="1" fill="#7C3AED"></rect>
+<rect x="10" y="15" width="3" height="1" fill="#7C3AED"></rect>
+<rect x="1" y="16" width="16" height="2" fill="#9333EA"></rect>
+<rect x="2" y="16" width="14" height="1" fill="#D8B4FE"></rect>
+<rect x="1" y="17" width="16" height="1" fill="#6D28D9"></rect>
+</svg>
+<div class="overlay-logo">COSMO'S GALAXY ARCADE</div>
+<h1 id="overlayTitle">COSMO'S SPACE HOPPER</h1>
+<p id="overlayMessage">
+                    Help Cosmo climb through the galaxy! Collect stars,
+                    avoid spiky platforms, and reach new heights.
+                </p>
+<div id="gameInstructions" class="game-instructions">
+<strong>CONTROLS</strong>
+<div class="key-row">
+    <div class="key-group">
+<kbd>←</kbd><span class="key-slash">/</span><kbd>A</kbd><span class="key-slash">/</span><kbd>◀</kbd>
+<span class="key-label">Hop Left</span>
+</div>
+    <div class="key-group">
+<kbd>→</kbd><span class="key-slash">/</span><kbd>D</kbd><span class="key-slash">/</span><kbd>▶</kbd>
+<span class="key-label">Hop Right</span>
+</div>
+</div>
+<div class="how-to-play">
+<strong>HOW TO PLAY</strong>
+<div class="instruction-item">
+<span class="instruction-icon">★</span>
+<span>Land on star platforms to collect stars.</span>
+</div>
+<div class="instruction-item">
+<span class="instruction-icon">5</span>
+<span>Every 5 stars earns 1 Shop Coin.</span>
+</div>
+<div class="instruction-item">
+<span class="instruction-icon">⚠</span>
+<span>Avoid the spiky platforms! Landing on one ends your run.</span>
+</div>
+<div class="instruction-item">
+<span class="instruction-icon">⏱</span>
+<span>Climb as high as possible before time runs out!</span>
+</div>
+</div>
+</div>
+<button type="button" id="startButton" class="start-button">
+                    ▶ START GAME
+                </button>
+<div class="overlay-actions">
+<a href="games.html" class="secondary-button">GAME MENU</a>
+<a href="rewards.html" class="secondary-button">REWARDS</a>
+</div>
+<div class="overlay-footer">GOOD LUCK, PLAYER!</div>
+</div>
+</section>
+</main>
+    </body>
+</html>

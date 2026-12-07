@@ -1,0 +1,498 @@
+.confirmation-main {
+    width: min(1080px, 92%);
+    margin: 44px auto 60px;
+}
+/* Reuse the shared storefront shell without narrowing the nested confirmation cards. */
+.confirmation-main section {
+    width: 100%;
+}
+#order-confirmation-content[hidden],
+#order-not-found[hidden] {
+    display: none;
+}
+.confirmation-heading {
+    text-align: center;
+    margin: 0 auto 28px;
+    max-width: 760px;
+}
+.confirmation-check {
+    display: grid;
+    place-items: center;
+    width: 58px;
+    height: 58px;
+    margin: 0 auto 18px;
+    color: #160B2B;
+    background: #8CE6AD;
+    border: 3px solid #10091F;
+    box-shadow: 4px 4px 0 #10091F;
+    font-size: 32px;
+    font-weight: 800;
+}
+.confirmation-eyebrow,
+.section-kicker {
+    display: block;
+    color: #FFD447;
+    font-family: "Press Start 2P", monospace;
+    font-size: 10px;
+    line-height: 1.8;
+    letter-spacing: .04em;
+}
+.confirmation-heading h1,
+.tracking-lookup-panel h1 {
+    margin: 12px 0;
+    color: #FFD447;
+    font-family: "Press Start 2P", monospace;
+    font-size: clamp(18px, 3vw, 27px);
+    line-height: 1.8;
+}
+.confirmation-heading p,
+.tracking-lookup-panel > p,
+.track-another-panel p {
+    color: #C4B5D9;
+    font-size: 16px;
+}
+.confirmation-order-card,
+.tracking-card,
+.order-details-card,
+.payment-history-card,
+.tracking-lookup-panel,
+.track-another-panel {
+    background: #241044;
+    border: 3px solid #10091F;
+    box-shadow: 6px 6px 0 rgba(12, 7, 24, .88);
+    padding: 24px;
+}
+.confirmation-order-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+    padding-bottom: 20px;
+    border-bottom: 1px solid #6D28D9;
+}
+.confirmation-order-top h2,
+.section-heading-row h2,
+.order-details-card > h2,
+.payment-history-card h2,
+.track-another-panel h2,
+.tracking-lookup-panel h1 {
+    margin: 8px 0 0;
+    color: #F8F4FF;
+    font-size: 22px;
+}
+.confirmation-order-top h2 {
+    color: #FFD447;
+    font-family: "Press Start 2P", monospace;
+    font-size: clamp(13px, 2.5vw, 18px);
+    overflow-wrap: anywhere;
+}
+.status-badge {
+    padding: 8px 12px;
+    color: #1B102E;
+    background: #FFD447;
+    border: 2px solid #10091F;
+    font-family: "Press Start 2P", monospace;
+    font-size: 9px;
+    line-height: 1.7;
+    text-align: center;
+    white-space: nowrap;
+}
+.status-shipped,
+.status-out-for-delivery,
+.status-packed {
+    background: #9AD7FF;
+}
+.status-delivered {
+    background: #8CE6AD;
+}
+.status-cancelled {
+    color: #fff;
+    background: #C74763;
+}
+.confirmation-meta-grid {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+    padding-top: 20px;
+}
+.confirmation-meta-grid div {
+    min-width: 0;
+}
+.confirmation-meta-grid span {
+    display: block;
+    margin-bottom: 5px;
+    color: #BCAED1;
+    font-size: 13px;
+}
+.confirmation-meta-grid strong {
+    display: block;
+    color: #F8F4FF;
+    font-size: 15px;
+    overflow-wrap: anywhere;
+}
+.simulation-note {
+    margin-top: 17px;
+    padding: 10px 12px;
+    color: #D9D0E7;
+    background: #19102D;
+    border-left: 4px solid #A855F7;
+    font-size: 13px;
+}
+.confirmation-columns {
+    display: grid;
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+    gap: 22px;
+    margin-top: 24px;
+    align-items: start;
+}
+.section-heading-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 10px;
+}
+.section-heading-row h2,
+.order-details-card > h2,
+.payment-history-card h2,
+.track-another-panel h2 {
+    font-size: 20px;
+}
+.tracking-icon {
+    color: #FFD447;
+    font-size: 28px;
+}
+.tracking-refresh-note {
+    margin: 12px 0 20px;
+    color: #BCAED1;
+    font-size: 13px;
+}
+.delivery-timeline {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+.timeline-item {
+    position: relative;
+    display: flex;
+    gap: 13px;
+    min-height: 66px;
+}
+.timeline-item:not(:last-child)::before {
+    position: absolute;
+    top: 18px;
+    left: 8px;
+    width: 3px;
+    height: calc(100% - 7px);
+    background: #59436F;
+    content: "";
+}
+.timeline-item.complete:not(:last-child)::before {
+    background: #8CE6AD;
+}
+.timeline-marker {
+    position: relative;
+    z-index: 1;
+    flex: 0 0 19px;
+    width: 19px;
+    height: 19px;
+    margin-top: 2px;
+    background: #59436F;
+    border: 3px solid #160B2B;
+    outline: 2px solid #59436F;
+}
+.timeline-item.complete .timeline-marker,
+.timeline-item.active .timeline-marker {
+    background: #8CE6AD;
+    outline-color: #8CE6AD;
+}
+.timeline-item.active .timeline-marker {
+    background: #FFD447;
+    outline-color: #FFD447;
+}
+.timeline-item.cancelled .timeline-marker {
+    background: #C74763;
+    outline-color: #C74763;
+}
+.timeline-content {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    padding-bottom: 15px;
+}
+.timeline-content strong {
+    color: #F8F4FF;
+    font-size: 16px;
+}
+.timeline-content span {
+    color: #BCAED1;
+    font-size: 12px;
+}
+.cancelled-order-notice {
+    margin-top: 8px;
+    padding: 12px;
+    color: #FFE5EB;
+    background: rgba(199, 71, 99, .16);
+    border: 2px solid #C74763;
+    font-size: 13px;
+}
+.confirmed-order-items {
+    margin-top: 18px;
+}
+.confirmed-item-row {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 14px;
+    padding: 12px 0;
+    border-bottom: 1px solid #4E3568;
+}
+.confirmed-item-info {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+    min-width: 0;
+}
+.confirmed-item-info strong,
+.confirmed-item-row > strong {
+    color: #F8F4FF;
+    font-size: 15px;
+}
+.confirmed-item-info span {
+    color: #BCAED1;
+    font-size: 13px;
+}
+.confirmed-total-lines {
+    margin-top: 14px;
+}
+.confirmed-total-lines p {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin: 8px 0;
+    color: #C4B5D9;
+    font-size: 14px;
+}
+.confirmed-total-lines strong {
+    color: #F8F4FF;
+    white-space: nowrap;
+}
+.confirmed-total-lines .confirmed-grand-total {
+    margin-top: 14px;
+    padding-top: 14px;
+    border-top: 2px solid #6D28D9;
+    color: #FFD447;
+    font-weight: 700;
+}
+.confirmed-grand-total strong {
+    color: #FFD447;
+    font-family: "Press Start 2P", monospace;
+    font-size: 13px;
+}
+.customer-delivery-details {
+    margin-top: 22px;
+    padding-top: 16px;
+    border-top: 1px solid #4E3568;
+}
+.customer-delivery-details h3 {
+    margin-bottom: 8px;
+    color: #FFD447;
+    font-size: 16px;
+}
+.customer-delivery-details p {
+    color: #C4B5D9;
+    font-size: 13px;
+    overflow-wrap: anywhere;
+}
+.payment-history-card {
+    margin-top: 24px;
+}
+.payment-history-card h2 {
+    margin-bottom: 15px;
+}
+.payment-history-entry {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 16px;
+    padding: 12px 0;
+    border-bottom: 1px solid #4E3568;
+}
+.payment-history-entry div {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+.payment-history-entry strong {
+    color: #F8F4FF;
+}
+.payment-history-entry span,
+.payment-history-entry time {
+    color: #BCAED1;
+    font-size: 12px;
+}
+.payment-history-entry time {
+    text-align: right;
+    white-space: nowrap;
+}
+.payment-reference,
+.simulation-disclaimer {
+    margin-top: 12px;
+    color: #BCAED1;
+    font-size: 12px;
+    overflow-wrap: anywhere;
+}
+.track-another-panel {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    margin-top: 24px;
+}
+.track-another-panel h2 {
+    margin: 0 0 5px;
+}
+.track-another-panel p {
+    font-size: 13px;
+}
+.inline-order-lookup-form {
+    display: grid;
+    grid-template-columns: minmax(120px, 1fr) minmax(160px, 1fr) auto;
+    gap: 8px;
+    width: min(540px, 58%);
+}
+.order-lookup-form input,
+.inline-order-lookup-form input {
+    width: 100%;
+    min-width: 0;
+    padding: 11px 12px;
+    color: #F8F4FF;
+    background: #160B2B;
+    border: 2px solid #6D28D9;
+    border-radius: 0;
+}
+.order-lookup-form label {
+    display: block;
+    margin: 14px 0 6px;
+    color: #C4B5D9;
+}
+.order-lookup-form input {
+    margin-bottom: 4px;
+}
+.confirmation-primary-button,
+.confirmation-secondary-button {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 44px;
+    padding: 11px 16px;
+    color: #fff;
+    background: #7C3AED;
+    border: 2px solid #10091F;
+    box-shadow: 3px 3px 0 #10091F;
+    font-family: "Press Start 2P", monospace;
+    font-size: 9px;
+    line-height: 1.8;
+    text-align: center;
+    cursor: pointer;
+    text-decoration: none;
+}
+.confirmation-primary-button:hover {
+    color: #160B2B;
+    background: #FFD447;
+}
+.confirmation-secondary-button {
+    color: #F8F4FF;
+    background: #3A2456;
+}
+.confirmation-secondary-button:hover {
+    color: #160B2B;
+    background: #EC4899;
+}
+.confirmation-actions {
+    display: flex;
+    justify-content: center;
+    gap: 14px;
+    margin-top: 26px;
+}
+.tracking-lookup-panel {
+    max-width: 620px;
+    margin: 40px auto;
+}
+.tracking-lookup-panel h1 {
+    margin-bottom: 8px;
+}
+.order-lookup-form {
+    margin-top: 18px;
+}
+.order-lookup-form .confirmation-primary-button {
+    width: 100%;
+    margin-top: 12px;
+}
+.lookup-error {
+    margin-top: 8px;
+    color: #FF8FA8;
+    font-size: 13px;
+}
+.confirmation-text-link {
+    display: inline-block;
+    margin-top: 18px;
+    color: #FFD447;
+    text-decoration: underline;
+}
+.site-footer .footer-simulation-text {
+    margin-top: 5px;
+    color: #9F8CB7;
+    font-size: 11px;
+}
+@media (max-width: 850px) {
+    .confirmation-columns {
+        grid-template-columns: 1fr;
+    }
+    .confirmation-meta-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .track-another-panel {
+        align-items: stretch;
+        flex-direction: column;
+    }
+    .inline-order-lookup-form {
+        width: 100%;
+    }
+}
+@media (max-width: 600px) {
+    .confirmation-main {
+        margin-top: 28px;
+    }
+    .confirmation-order-card,
+    .tracking-card,
+    .order-details-card,
+    .payment-history-card,
+    .tracking-lookup-panel,
+    .track-another-panel {
+        padding: 17px;
+    }
+    .confirmation-order-top {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+    .confirmation-meta-grid {
+        gap: 14px 10px;
+    }
+    .inline-order-lookup-form {
+        grid-template-columns: 1fr;
+    }
+    .confirmation-actions {
+        align-items: stretch;
+        flex-direction: column;
+    }
+    .payment-history-entry {
+        flex-direction: column;
+        gap: 5px;
+    }
+    .payment-history-entry time {
+        text-align: left;
+    }
+}
+#inline-lookup-error {
+    grid-column: 1 / -1;
+}

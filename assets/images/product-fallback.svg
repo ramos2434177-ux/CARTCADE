@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="800" height="650" viewBox="0 0 800 650">
+  <rect width="800" height="650" fill="#241044"/>
+  <rect x="40" y="40" width="720" height="570" rx="24" fill="#32165A" stroke="#FFD447" stroke-width="5"/>
+  <g fill="#FFD447" font-family="Arial, sans-serif" text-anchor="middle">
+    <text x="400" y="300" font-size="54" font-weight="bold">CARTCADE</text>
+    <text x="400" y="365" font-size="26">PRODUCT IMAGE</text>
+    <text x="400" y="410" font-size="20" fill="#C4B5D9">PREVIEW UNAVAILABLE</text>
+  </g>
+</svg>

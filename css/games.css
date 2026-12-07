@@ -1,0 +1,612 @@
+/* ================= MINI-GAMES PAGE ================= */
+/* Uses the shared CARTCADE colors, fonts, buttons, and navigation. */
+.game-library {
+    width: min(1100px, 92%);
+    margin: 42px auto 55px;
+}
+.game-library-heading {
+    width: 100%;
+    margin-bottom: 30px;
+    padding: 38px 42px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-neon);
+    border-radius: 18px;
+}
+.game-library-heading h1 {
+    margin-top: 15px;
+    color: var(--accent-gold);
+    font-family: var(--font-heading);
+    font-size: clamp(1.35rem, 3vw, 2rem);
+    line-height: 1.6;
+}
+.game-library-heading > p:last-child {
+    max-width: 680px;
+    margin-top: 12px;
+    color: var(--text-muted);
+    line-height: 1.7;
+}
+.game-grid {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 22px;
+}
+.game-card {
+    min-width: 0;
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    background: var(--bg-card);
+    border: 1px solid var(--border-neon);
+    border-radius: 16px;
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.16);
+}
+.game-card-featured {
+    border-color: var(--accent-pink);
+}
+.game-card-top {
+    width: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+.game-number,
+.game-status,
+.game-category {
+    font-family: var(--font-label);
+    font-size: 1.1rem;
+    letter-spacing: 0.6px;
+}
+.game-number {
+    color: var(--text-muted);
+}
+.game-status {
+    padding: 5px 8px;
+    border-radius: 5px;
+    font-family: var(--font-body);
+    font-size: 0.62rem;
+    font-weight: 700;
+}
+.game-status-available {
+    color: #160B2B;
+    background: var(--accent-gold);
+}
+.game-status-soon {
+    color: var(--text-muted);
+    background: #3a2a56;
+}
+.game-card-tags {
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    flex-wrap: wrap;
+    gap: 6px;
+}
+.game-difficulty {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 5px 8px;
+    border: 1px solid transparent;
+    border-radius: 5px;
+    font-family: var(--font-body);
+    font-size: 0.62rem;
+    font-weight: 700;
+    line-height: 1;
+    letter-spacing: 0.3px;
+}
+.game-difficulty-easy {
+    color: #B8FFD8;
+    background: #173D2D;
+    border-color: #3F9D70;
+}
+.game-difficulty-medium {
+    color: #FFE4A0;
+    background: #493510;
+    border-color: #C99B37;
+}
+.game-difficulty-hard {
+    color: #FFD0DC;
+    background: #4A1D2C;
+    border-color: #C65D7B;
+}
+.game-art {
+    width: 100%;
+    min-height: 128px;
+    margin: 20px 0 16px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    font-size: 3.5rem;
+}
+.game-art-coin {
+    background: linear-gradient(135deg, #49286d, #6d28d9);
+}
+.game-art-gem {
+    background: linear-gradient(135deg, #2c285e, #4c4388);
+}
+.game-art-spin {
+    background: linear-gradient(135deg, #4b235d, #8b3674);
+}
+.game-category {
+    color: var(--accent-gold);
+    font-size: 1rem;
+}
+.game-card h2 {
+    margin-top: 8px;
+    color: var(--text-main);
+    font-family: var(--font-heading);
+    font-size: 0.78rem;
+    line-height: 1.8;
+}
+.game-description {
+    min-height: 82px;
+    margin: 12px 0 22px;
+    color: var(--text-muted);
+    font-size: 0.92rem;
+    line-height: 1.65;
+}
+.game-action {
+    width: 100%;
+    margin-top: auto;
+    text-align: center;
+}
+.game-action-disabled {
+    display: inline-block;
+    padding: 10px 18px;
+    color: var(--text-muted);
+    background: #382b50;
+    border: 1px solid #51436b;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 700;
+    cursor: not-allowed;
+}
+.game-balance-summary {
+    margin: -10px 0 26px;
+    padding: 15px 20px;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-neon);
+    border-radius: 12px;
+}
+.game-balance-summary span {
+    color: var(--text-muted);
+    font-family: var(--font-label);
+    font-size: 1.15rem;
+}
+.game-balance-summary strong {
+    color: var(--accent-gold);
+    font-family: var(--font-heading);
+    font-size: 0.9rem;
+}
+.game-balance-summary a {
+    margin-left: auto;
+    color: var(--accent-pink);
+    font-family: var(--font-label);
+    font-size: 1.15rem;
+}
+.game-balance-summary a:hover {
+    color: var(--accent-gold);
+}
+.game-card-coming-soon {
+    min-height: 410px;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+    background: linear-gradient(145deg, #10091d, #0b0712);
+    border: 1px solid #2c1d40;
+    box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.015);
+}
+.coming-soon-label {
+    padding: 14px 18px;
+    color: #8e829f;
+    background: #1a1227;
+    border: 1px solid #39294d;
+    border-radius: 7px;
+    font-family: var(--font-heading);
+    font-size: 0.72rem;
+    line-height: 1.8;
+    letter-spacing: 1px;
+    text-align: center;
+}
+.game-library-note {
+    margin-top: 30px;
+    padding: 26px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    background: var(--bg-card);
+    border: 1px solid var(--border-neon);
+    border-radius: 16px;
+}
+.game-library-note h2 {
+    margin-top: 10px;
+    color: var(--text-main);
+    font-size: 1.15rem;
+}
+.game-library-note p:last-child {
+    margin-top: 8px;
+    color: var(--text-muted);
+    line-height: 1.6;
+}
+.game-library-footer {
+    margin-top: 22px;
+    color: var(--text-muted);
+    font-family: var(--font-label);
+    font-size: 1.1rem;
+    text-align: center;
+}
+@media (max-width: 850px) {
+    .game-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+@media (max-width: 600px) {
+    .game-library-heading {
+        padding: 28px 22px;
+    }
+    .game-grid {
+        grid-template-columns: 1fr;
+    }
+    .game-description {
+        min-height: 0;
+    }
+    .game-library-note {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+    .game-card-coming-soon {
+        min-height: 230px;
+    }
+    .game-balance-summary {
+        flex-wrap: wrap;
+    }
+}
+/* ================= YELLOW ARCADE THEME ================= */
+/* These overrides only apply to the Mini-Games selection page. */
+.games-page {
+    --bg-main: #171304;
+    --bg-card: #251D0A;
+    --bg-card-hover: #3B2D0D;
+    --accent-purple: #9A741B;
+    --accent-pink: #FFD447;
+    --accent-gold: #FFE28A;
+    --text-main: #FFF9E8;
+    --text-muted: #D5C79F;
+    --border-neon: #8B681D;
+    background: var(--bg-main);
+}
+.games-page .site-header {
+    background: #241B08;
+    border-bottom-color: #8B681D;
+}
+.games-page .nav-links a:hover,
+.games-page .nav-links a.active {
+    color: var(--accent-gold);
+}
+.games-page .game-library-heading {
+    background: linear-gradient(125deg, #2A210B, #3B2D0D);
+    border-color: #9B741F;
+}
+.games-page .game-library-heading h1,
+.games-page .game-balance-summary strong,
+.games-page .game-library-footer {
+    color: var(--accent-gold);
+}
+.games-page .game-balance-summary {
+    background: #241B08;
+    border-color: #8B681D;
+}
+.games-page .game-balance-summary a {
+    color: #FFE28A;
+}
+.games-page .game-card {
+    background: #251D0A;
+    border-color: #6F551A;
+}
+.games-page .game-card-featured {
+    border-color: #FFD447;
+    box-shadow: 0 8px 22px rgba(255, 212, 71, 0.08);
+}
+.games-page .game-number {
+    color: #D5C79F;
+}
+.games-page .game-status-available {
+    color: #1B1404;
+    background: #FFD447;
+}
+.games-page .game-art-coin {
+    background: linear-gradient(135deg, #59400B, #B98316);
+}
+.games-page .game-category {
+    color: #FFE28A;
+}
+.games-page .game-card h2 {
+    color: #FFF4C6;
+}
+.games-page .game-action.btn-primary {
+    color: #1B1404;
+    background: #FFD447;
+    border: 1px solid #FFD447;
+}
+.games-page .game-action.btn-primary:hover {
+    background: #FFE28A;
+    border-color: #FFE28A;
+}
+.games-page .game-card-coming-soon {
+    background: linear-gradient(145deg, #100D06, #080704);
+    border-color: #29200D;
+    box-shadow: inset 0 0 0 1px rgba(255, 212, 71, 0.025);
+}
+.games-page .coming-soon-label {
+    color: #776A4D;
+    background: #171205;
+    border-color: #3E3216;
+}
+.games-page .game-library-note {
+    background: linear-gradient(115deg, #2A210B, #3B2B0B);
+    border-color: #8B681D;
+}
+.games-page .game-library-note h2 {
+    color: #FFF4C6;
+}
+.games-page .game-library-note .btn-secondary {
+    color: #1B1404;
+    background: #FFD447;
+}
+.games-page .game-library-note .btn-secondary:hover {
+    background: #FFE28A;
+}
+@media (max-width: 850px) {
+    .games-page .game-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+@media (max-width: 600px) {
+    .games-page .game-grid {
+        grid-template-columns: 1fr;
+    }
+}
+/* ================= FINAL ARCADE LAYOUT AND INTERACTIONS ================= */
+/* Three cards on the first row, with the final two centered underneath. */
+.games-page .game-grid {
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+}
+.games-page .game-grid > .game-card {
+    grid-column: span 2;
+    transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.games-page .game-grid > .game-card:nth-child(4) {
+    grid-column: 2 / span 2;
+}
+.games-page .game-grid > .game-card:nth-child(5) {
+    grid-column: 4 / span 2;
+}
+/* The Mini-Games page keeps the same purple header used by the rest of Cartcade. */
+.games-page .site-header {
+    background: #241044;
+    border-bottom-color: #6D28D9;
+}
+.games-page .nav-links a:hover,
+.games-page .nav-links a.active {
+    color: #FFD447;
+}
+@media (max-width: 850px) {
+    .games-page .game-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+    .games-page .game-grid > .game-card,
+    .games-page .game-grid > .game-card:nth-child(4),
+    .games-page .game-grid > .game-card:nth-child(5) {
+        grid-column: auto;
+        width: auto;
+    }
+    .games-page .game-grid > .game-card:nth-child(5) {
+        grid-column: 1 / -1;
+        width: calc((100% - 22px) / 2);
+        justify-self: center;
+    }
+}
+@media (max-width: 600px) {
+    .games-page .game-grid {
+        grid-template-columns: 1fr;
+    }
+    .games-page .game-grid > .game-card,
+    .games-page .game-grid > .game-card:nth-child(5) {
+        grid-column: auto;
+        width: 100%;
+    }
+}
+/* ================= CARTCADE GOLD ARCADE FINISH ================= */
+/* Keep the shared purple header, but make the Mini-Games content clearly gold-themed. */
+.games-page {
+    --bg-main: #1B1506;
+    --bg-card: #332707;
+    --bg-card-hover: #49370B;
+    --accent-purple: #A77B16;
+    --accent-pink: #FFD447;
+    --accent-gold: #FFE28A;
+    --text-main: #FFF9E8;
+    --text-muted: #E0D2A9;
+    --border-neon: #9B741F;
+    background: #1B1506;
+}
+.games-page .site-header {
+    background: #241044;
+    border-bottom: 1px solid #6D28D9;
+}
+.games-page .logo .logo-cart {
+    color: #F8F4FF;
+}
+.games-page .logo .logo-cade {
+    color: #FFD447;
+}
+/* On the arcade page, navigation links keep their normal pink hover.
+   The active Mini-Games item remains gold to show the current section. */
+.games-page .nav-links a:hover {
+    color: #EC4899;
+}
+.games-page .nav-links a.active,
+.games-page .nav-links a[href="games.html"]:hover {
+    color: #FFD447;
+}
+.games-page .game-library-heading {
+    background: linear-gradient(130deg, #4C390B, #76550D);
+    border-color: #C89A27;
+    box-shadow: 0 12px 28px rgba(0, 0, 0, 0.18);
+}
+.games-page .game-library-heading h1 {
+    color: #FFE28A;
+}
+.games-page .game-library-heading > p:last-child {
+    color: #F0E2B8;
+}
+.games-page .game-balance-summary {
+    background: linear-gradient(115deg, #3B2D08, #57400B);
+    border-color: #B2861C;
+}
+.games-page .game-balance-summary span {
+    color: #F0E2B8;
+}
+.games-page .game-balance-summary strong,
+.games-page .game-balance-summary a {
+    color: #FFE28A;
+}
+.games-page .game-card {
+    background: linear-gradient(150deg, #3A2C08, #2B2107);
+    border-color: #947019;
+}
+.games-page .game-card-featured {
+    background: linear-gradient(145deg, #51400D, #332707);
+    border-color: #FFD447;
+    box-shadow: 0 9px 24px rgba(255, 212, 71, 0.12);
+}
+.games-page .game-number {
+    color: #F0E2B8;
+}
+.games-page .game-category {
+    color: #FFE28A;
+}
+.games-page .game-card h2 {
+    color: #FFF9E8;
+}
+.games-page .game-description {
+    color: #E0D2A9;
+}
+.games-page .game-art-coin {
+    background: linear-gradient(135deg, #76550D, #C28E18);
+}
+.games-page .game-status-available,
+.games-page .game-action.btn-primary {
+    color: #211704;
+    background: #FFD447;
+    border-color: #FFD447;
+}
+.games-page .game-action.btn-primary:hover {
+    background: #FFE28A;
+    border-color: #FFE28A;
+}
+/* Coming Soon cards stay almost black so the labels look intentionally unavailable. */
+.games-page .game-card-coming-soon {
+    background: linear-gradient(145deg, #120F07, #090804);
+    border-color: #30260F;
+    box-shadow: inset 0 0 0 1px rgba(255, 212, 71, 0.035);
+}
+.games-page .coming-soon-label {
+    color: #A89561;
+    background: #1C1608;
+    border-color: #57451A;
+}
+.games-page .game-library-note {
+    background: linear-gradient(120deg, #4C390B, #62480C);
+    border-color: #B2861C;
+}
+.games-page .game-library-note h2 {
+    color: #FFF4C6;
+}
+.games-page .game-library-note p:last-child {
+    color: #F0E2B8;
+}
+.games-page .game-library-note .btn-secondary {
+    color: #211704;
+    background: #FFD447;
+}
+.games-page .game-library-note .btn-secondary:hover {
+    background: #FFE28A;
+}
+.games-page .site-footer {
+    background: #241044;
+    border-top: 1px solid #6D28D9;
+}
+@media (prefers-reduced-motion: reduce) {
+    .games-page .nav-links a {
+        transition: none;
+    }
+}
+/* The playable game is Piggy's game, so its card art uses pink while the arcade stays gold. */
+.games-page .game-art-piggy {
+    background: linear-gradient(135deg, #713D63, #B85C85);
+    color: #FFF4F8;
+    text-shadow: 0 3px 0 rgba(40, 12, 32, 0.35);
+}
+/* Reuse the exact peeking-pig pixel logo shown in the Coin Catcher header. */
+.games-page .piggy-card-logo {
+    width: 112px;
+    height: 112px;
+    object-fit: contain;
+    image-rendering: pixelated;
+    filter: drop-shadow(0 5px 0 rgba(40, 12, 32, 0.3));
+}
+/* Mini-Games keeps the shared shopping header colors. Only the wordmark
+   reverses on this page; navigation and cart text stay in the normal palette. */
+.games-page .site-header {
+    background: #241044;
+    border-bottom-color: #6D28D9;
+}
+.games-page .nav-links a,
+.games-page .nav-actions {
+    color: #C4B5D9;
+}
+.games-page .nav-links a:hover,
+.games-page .nav-links a.active {
+    color: #EC4899;
+}
+/* Only the Mini-Games navigation item uses the arcade gold on hover/active. */
+.games-page .nav-links a[href="games.html"]:hover,
+.games-page .nav-links a[href="games.html"].active {
+    color: #FFD447;
+}
+/* ================= GAME CARD ART FOR NEW SUBMITTED GAMES ================= */
+.games-page .game-art-space {
+    background: linear-gradient(135deg, #25205D, #4B2B83);
+}
+.games-page .game-art-flash-sale {
+    background: linear-gradient(135deg, #4C2468, #8B3D76);
+}
+.games-page .game-art-whack {
+    background: linear-gradient(135deg, #38225F, #5B347E);
+}
+.games-page .game-card-logo {
+    width: 112px;
+    height: 112px;
+    object-fit: contain;
+    image-rendering: pixelated;
+    filter: drop-shadow(0 5px 0 rgba(12, 5, 24, 0.3));
+}
+/* All game cards share the arcade-theme pixel lift and hard offset shadow. */
+.games-page .game-grid > .game-card:hover {
+    border-color: #FFE28A;
+}
+/* Price Guess card artwork */
+.games-page .game-art-price-guess {
+    background: linear-gradient(135deg, #49306b, #8950a4);
+    color: #FFE28A;
+    font-size: 4rem;
+    text-shadow: 0 5px 0 rgba(12, 5, 24, 0.35);
+}

@@ -1,0 +1,507 @@
+/* ==========================================================
+   CARTCADE - ORIGINAL PIXEL ARCADE DESIGN
+   Applies the original Mini-Games visual style across the site
+   while preserving each page's current colors and layout.
+========================================================== */
+@import url('https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400;500;600;700&family=Press+Start+2P&display=swap');
+:root {
+    --arcade-outline: #10091F;
+    --arcade-outline-soft: rgba(12, 7, 24, 0.88);
+    --arcade-shadow: 6px 6px 0 var(--arcade-outline-soft);
+    --arcade-shadow-small: 4px 4px 0 var(--arcade-outline-soft);
+    --arcade-radius: 2px;
+    --font-body: "Pixelify Sans", "Trebuchet MS", sans-serif;
+}
+html {
+    scroll-behavior: smooth;
+}
+body {
+    font-family: "Pixelify Sans", "Trebuchet MS", sans-serif;
+    line-height: 1.55;
+    background-image: linear-gradient(rgba(255, 255, 255, 0.018) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.018) 1px, transparent 1px);
+    background-size: 16px 16px;
+    background-attachment: fixed;
+}
+button,
+input,
+select,
+textarea {
+    font-family: "Pixelify Sans", "Trebuchet MS", sans-serif;
+}
+/* Pixel-font headings and labels from the original Mini-Games design. */
+.logo,
+.auth-brand,
+.game-logo,
+.section-label,
+.hero-tagline,
+.eyebrow,
+.page-heading h1,
+.game-library-heading h1,
+.rewards-heading h1,
+.products-heading-row h2,
+.welcome-panel h1,
+.form-heading h2,
+.history-heading h2,
+.voucher-catalog-heading h2,
+.game-card h2,
+.game-library-note h2,
+.coin-balance,
+.balance-label,
+.overlay-label,
+.overlay-content h1,
+.panel-heading,
+.info-label,
+.feature-number,
+.feature-tag,
+.step-number,
+.step-item h3,
+.banner-button,
+.product-badge,
+.details-image-badge,
+.voucher-tag {
+    font-family: "Press Start 2P", monospace;
+    letter-spacing: 0;
+}
+.logo {
+    font-size: clamp(0.78rem, 1.45vw, 1.05rem);
+    line-height: 1.8;
+}
+.nav-links a,
+.nav-actions a,
+.footer-links a {
+    font-family: "Pixelify Sans", "Trebuchet MS", sans-serif;
+    font-weight: 700;
+}
+/* Main panels use the original arcade outline and hard offset shadow. */
+.hero,
+.feature-card,
+.product-card,
+.page-heading,
+.details-container,
+.details-image-panel,
+#cart-section,
+#voucher-section,
+#cart-summary,
+.voucher-card,
+#empty-cart-message,
+.order-success-message,
+.no-products,
+.shop-bottom-note,
+.balance-card,
+.info-card,
+.history-box,
+.redeem-card,
+.owned-voucher,
+.rewards-bottom,
+.game-library-heading,
+.game-balance-summary,
+.game-card,
+.game-library-note,
+#customer-section,
+#order-summary,
+.welcome-panel,
+.form-panel,
+.payment-option,
+.overlay-content,
+.how-to-card,
+.result-panel,
+.details-bottom-row,
+.voucher-catalog,
+.rewards-play-cta {
+    border-radius: var(--arcade-radius);
+    border-width: 3px;
+    box-shadow: var(--arcade-shadow);
+}
+/* Smaller inset areas keep a crisp, pixel-like edge. */
+.product-image,
+.product-image-link,
+.cart-item img,
+.details-image-panel img,
+.search-wrap,
+.category-wrap select,
+.quantity-controls,
+.quantity-control,
+.stat-box,
+.hud-card,
+.game-art,
+.coin-art,
+.form-group input,
+.form-group textarea,
+.field input,
+.password-wrap,
+.payment-option label,
+.details-image-badge,
+.product-badge,
+.voucher-tag {
+    border-radius: var(--arcade-radius);
+}
+/* Original-style headings stay compact so they remain readable on every page. */
+main > h1 {
+    font-family: "Press Start 2P", monospace;
+    font-size: clamp(0.72rem, 1.65vw, 1.15rem);
+    line-height: 1.9;
+    letter-spacing: 0;
+}
+.hero h1 {
+    font-family: "Press Start 2P", monospace;
+    font-size: clamp(15px, 2.25vw, 25px);
+    line-height: 1.9;
+    letter-spacing: 0;
+}
+.page-heading h1,
+.welcome-panel h1,
+.game-library-heading h1,
+.rewards-heading h1 {
+    font-family: "Press Start 2P", monospace;
+    font-size: clamp(0.82rem, 1.55vw, 1.08rem);
+    line-height: 1.9;
+    letter-spacing: 0;
+}
+.section-heading h2,
+.products-heading-row h2,
+.form-heading h2,
+.history-heading h2,
+.voucher-catalog-heading h2,
+.game-library-note h2,
+.details-bottom-row h2,
+#cart-section > h2,
+#cart-summary > h2,
+#customer-section > h2,
+#order-summary > h2 {
+    font-family: "Press Start 2P", monospace;
+    font-size: clamp(0.62rem, 1.15vw, 0.9rem);
+    line-height: 1.9;
+    letter-spacing: 0;
+}
+.section-label,
+.hero-tagline,
+.eyebrow {
+    font-size: 8px;
+    line-height: 1.9;
+}
+.game-number,
+.balance-label,
+.history-count,
+.info-label,
+.feature-number,
+.feature-tag,
+.step-number,
+.voucher-tag,
+.product-badge,
+.details-image-badge {
+    font-size: 7px;
+    line-height: 1.9;
+}
+.game-category,
+.game-status,
+.history-columns,
+.game-library-footer {
+    font-family: "Press Start 2P", monospace;
+    font-size: 6px;
+    line-height: 1.9;
+}
+.balance-caption,
+.redeem-tag,
+.info-number,
+.product-category,
+.game-balance-summary span,
+.game-balance-summary a {
+    font-family: "Pixelify Sans", "Trebuchet MS", sans-serif;
+}
+.redeem-card h3 {
+    font-size: 0.62rem;
+    line-height: 1.9;
+}
+h3,
+.product-info h3,
+.product-details h3,
+.details-info h1,
+.game-description,
+.product-description,
+.cart-item h3,
+.order-item h3 {
+    font-family: "Pixelify Sans", "Trebuchet MS", sans-serif;
+    font-weight: 700;
+    letter-spacing: 0;
+}
+.section-label,
+.hero-tagline,
+.eyebrow,
+.product-category,
+.game-category,
+.game-number,
+.game-library-heading .section-label,
+.rewards-heading .section-label,
+.balance-label,
+.voucher-tag,
+.history-count {
+    letter-spacing: 0.35px;
+}
+/* Pixel-style controls keep their existing page-specific fill and accent colors. */
+main button,
+main .btn,
+main .details-btn,
+main .cart-btn,
+main .checkout-btn,
+main #apply-voucher-btn,
+main #place-order-btn,
+main .back-to-cart-btn,
+main .submit-button,
+main .redeem-button,
+main .remove-button,
+main .quantity-controls button,
+main .quantity-control button,
+.auth-layout button,
+.auth-layout .btn,
+.top-bar .top-link,
+.overlay-buttons .pixel-button,
+.overlay-buttons .menu-button {
+    border-radius: var(--arcade-radius);
+    border-width: 2px;
+    box-shadow: var(--arcade-shadow-small);
+    font-family: "Pixelify Sans", "Trebuchet MS", sans-serif;
+    font-weight: 800;
+    letter-spacing: 0.2px;
+    transition: transform 0.15s ease, box-shadow 0.15s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+main button:not(:disabled):hover,
+main .btn:hover,
+main .details-btn:hover,
+main .cart-btn:not(:disabled):hover,
+main .checkout-btn:hover,
+main #apply-voucher-btn:hover,
+main #place-order-btn:hover,
+main .back-to-cart-btn:hover,
+main .submit-button:hover,
+main .redeem-button:not(:disabled):hover,
+main .remove-button:hover,
+main .quantity-controls button:not(:disabled):hover,
+main .quantity-control button:not(:disabled):hover,
+.auth-layout button:not(:disabled):hover,
+.auth-layout .btn:hover,
+.top-bar .top-link:hover,
+.overlay-buttons .pixel-button:hover,
+.overlay-buttons .menu-button:hover {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0 var(--arcade-outline-soft);
+}
+main button:not(:disabled):active,
+main .btn:active,
+main .details-btn:active,
+main .cart-btn:not(:disabled):active,
+main .checkout-btn:active,
+main #apply-voucher-btn:active,
+main #place-order-btn:active,
+main .back-to-cart-btn:active,
+main .submit-button:active,
+main .redeem-button:not(:disabled):active,
+main .remove-button:active,
+main .quantity-controls button:not(:disabled):active,
+main .quantity-control button:not(:disabled):active,
+.auth-layout button:not(:disabled):active,
+.auth-layout .btn:active,
+.top-bar .top-link:active,
+.overlay-buttons .pixel-button:active,
+.overlay-buttons .menu-button:active {
+    transform: translate(3px, 3px);
+    box-shadow: 1px 1px 0 var(--arcade-outline-soft);
+}
+main button:disabled,
+main .btn[aria-disabled="true"],
+main .cart-btn:disabled,
+main .redeem-button:disabled,
+.auth-layout button:disabled,
+.auth-layout .btn[aria-disabled="true"] {
+    box-shadow: none;
+}
+/* Form controls use the same crisp edges without changing their behavior. */
+main input:not([type="radio"]):not([type="checkbox"]),
+main select,
+main textarea,
+.auth-layout input:not([type="radio"]):not([type="checkbox"]),
+.auth-layout select,
+.auth-layout textarea {
+    border-radius: var(--arcade-radius);
+    border-width: 2px;
+}
+main input:focus-visible,
+main select:focus-visible,
+main textarea:focus-visible,
+.auth-layout input:focus-visible,
+.auth-layout select:focus-visible,
+.auth-layout textarea:focus-visible,
+a:focus-visible,
+button:focus-visible {
+    outline: 2px solid var(--accent-gold, #FFD447);
+    outline-offset: 3px;
+}
+.site-header {
+    border-bottom-width: 3px;
+    box-shadow: 0 3px 0 rgba(12, 7, 24, 0.55);
+}
+.site-footer {
+    border-top-width: 3px;
+}
+/* Card hover feels like the original arcade panels, without recoloring them. */
+.product-card,
+.game-card,
+.feature-card,
+.redeem-card,
+.info-card,
+.voucher-card {
+    transition: transform 0.15s ease, border-color 0.15s ease, box-shadow 0.15s ease;
+}
+.product-card:hover,
+.game-card:hover,
+.feature-card:hover,
+.redeem-card:hover,
+.info-card:hover {
+    transform: translate(-2px, -2px);
+    box-shadow: 8px 8px 0 var(--arcade-outline-soft);
+}
+.voucher-card:hover {
+    transform: translate(2px, 2px);
+    box-shadow: 2px 2px 0 var(--arcade-outline-soft);
+}
+/* Cart products remain clean rows, with the original pixel divider. */
+.cart-item {
+    border-radius: 0;
+    border-bottom-width: 2px;
+    box-shadow: none;
+}
+.games-page .game-card-coming-soon {
+    box-shadow: inset 0 0 0 1px rgba(255, 212, 71, 0.035), 5px 5px 0 rgba(5, 4, 2, 0.88);
+}
+.coin-catcher-page .top-bar {
+    border-bottom-width: 3px;
+}
+.coin-catcher-page .hud-card,
+.coin-catcher-page .overlay-content {
+    border-radius: var(--arcade-radius);
+    box-shadow: 5px 5px 0 rgba(20, 11, 27, 0.78);
+}
+@media (max-width: 600px) {
+    body {
+        background-size: 20px 20px;
+    }
+    .logo {
+        font-size: 0.72rem;
+    }
+    .section-heading h2,
+    .products-heading-row h2,
+    .game-library-heading h1,
+    .rewards-heading h1,
+    .form-heading h2,
+    .history-heading h2,
+    .voucher-catalog-heading h2,
+    .game-library-note h2,
+    .details-bottom-row h2,
+    #cart-section > h2,
+    #cart-summary > h2,
+    #customer-section > h2,
+    #order-summary > h2 {
+        font-size: 0.58rem;
+    }
+    main button,
+    main .btn,
+    main .details-btn,
+    main .cart-btn,
+    main .checkout-btn,
+    main #apply-voucher-btn,
+    main #place-order-btn,
+    main .back-to-cart-btn,
+    main .submit-button,
+    main .redeem-button {
+        font-size: 0.85rem;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+        animation-iteration-count: 1 !important;
+    }
+}
+/* Newly integrated games use the same crisp panel edges and hard pixel shadows. */
+.space-hopper-page .overlay-card,
+.flash-sale-page .start-content,
+.flash-sale-page .results-content,
+.whack-a-mole-page .arcade-cabinet {
+    border-radius: var(--arcade-radius);
+    border-width: 3px;
+    box-shadow: var(--arcade-shadow);
+}
+.space-hopper-page .game-instructions,
+.flash-sale-page .start-instructions,
+.whack-a-mole-page .cabinet-marquee,
+.whack-a-mole-page .cabinet-screen,
+.whack-a-mole-page .playfield,
+.whack-a-mole-page .cabinet-panel {
+    border-radius: var(--arcade-radius);
+}
+.space-hopper-page .top-bar,
+.flash-sale-page .game-header {
+    border-bottom-width: 3px;
+    box-shadow: 0 3px 0 rgba(12, 7, 24, 0.55);
+}
+/* Additional small UI pieces follow the same pixel-edge treatment.
+   Decorative character art and the Whack-a-Mole cabinet silhouette remain rounded. */
+.game-art,
+.game-status,
+.redeem-tag,
+.history-count,
+.game-balance-summary a,
+.reward-link {
+    border-radius: var(--arcade-radius);
+}
+.game-art {
+    border: 2px solid var(--border-neon, #6D28D9);
+}
+.game-status {
+    border: 1px solid rgba(255, 212, 71, 0.45);
+}
+/* ================= FULL-WIDTH RESPONSIVE SITE NAV ================= */
+/* Use the available viewport width so the Cartcade logo sits closer to the
+   left edge instead of being constrained to a narrow centered container. */
+.navbar {
+    width: 100%;
+    max-width: none;
+    padding-inline: clamp(16px, 3vw, 48px);
+    gap: clamp(12px, 2vw, 30px);
+}
+@media (max-width: 800px) {
+    .navbar {
+        width: 100%;
+        padding: 14px clamp(16px, 3vw, 28px);
+        row-gap: 12px;
+    }
+    .nav-links {
+        width: 100%;
+        justify-content: center;
+        flex-wrap: wrap;
+        column-gap: clamp(14px, 3vw, 24px);
+        row-gap: 8px;
+    }
+}
+@media (max-width: 500px) {
+    .navbar {
+        column-gap: 10px;
+        padding-inline: 14px;
+    }
+    .navbar .logo {
+        font-size: clamp(0.62rem, 3.2vw, 0.78rem);
+    }
+    .navbar .nav-actions {
+        gap: 10px;
+    }
+    .navbar .nav-links {
+        font-size: 0.9rem;
+        column-gap: 13px;
+    }
+}

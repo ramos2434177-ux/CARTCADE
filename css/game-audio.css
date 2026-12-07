@@ -1,0 +1,5 @@
+/* Audio toggles are intentionally placed inside the shared Escape pause menu. */
+.cartcade-pause-settings button {
+    font-family: "Pixelify Sans", sans-serif;
+    letter-spacing: .03em;
+}

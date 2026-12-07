@@ -1,0 +1,13 @@
+﻿<article class="game-card">
+                <div class="game-card-top">
+                    <span class="game-number">GAME 04</span>
+                    <span class="game-status game-status-available">AVAILABLE</span>
+                </div>
+                <div class="game-art game-art-alien" aria-hidden="true">
+                    <img src="assets/images/carcaz-whacked.svg" alt="" class="piggy-card-logo">
+                </div>
+                <p class="game-category">WHACK-A-CHALLENGE • 30 SECONDS</p>
+                <h2>Carcaz's Whack-a-Mole</h2>
+                <p class="game-description"> Carcaz is challenging you! But be careful, Piggy is here too. Whack Carcaz, and avoid hitting Piggy!</p>
+                <a class="btn btn-primary game-action" href="whack-a-mole.html">▶ PLAY NOW</a>
+            </article>

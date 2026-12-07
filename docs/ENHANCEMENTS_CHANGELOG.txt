@@ -1,0 +1,101 @@
+CARTCADE ENHANCEMENTS UPDATE
+Date: December 7, 2026
+
+FEATURES ADDED
+
+SHOPPING
+- Wishlist save/remove controls on product cards and product details.
+- Customer wishlist view on My Account.
+- Quick View product modal on the Shop page.
+- Sorting by featured order, price (low/high), name, newest, and stock.
+- In-stock-only filtering, in addition to search and category filtering.
+- Flash Sale sample prices for the first two featured products, reflected in product details, cart totals, checkout totals, and new order snapshots.
+- A 24-hour local countdown on the homepage. The timer resets for this demo.
+- Recently viewed and category-based recommended products on the homepage.
+- Product reviews are available to signed-in customers who have an order containing the product. Reviews are stored locally.
+
+CUSTOMER ACCOUNT
+- New account dashboard with username editing, account email, Shop Coin balance, order history, order tracking links, wishlist, available vouchers, and achievement preview.
+- Login supports returning to the account page after sign-in.
+- Wishlist, recently viewed items, and XP progress are stored separately for each signed-in user or guest browser.
+
+REWARDS & PROGRESSION
+- XP for product views, cart additions, game sessions, purchases, and voucher redemptions.
+- Bronze, Silver, Gold, Platinum, and Diamond player levels.
+- Six achievement badges.
+- Four daily missions: explore three different products, add an item to cart, complete a mini-game, and place an order.
+- Mission completion bonuses are added automatically and do not repeat on the same day.
+
+ADMIN
+- Best-selling product summary.
+- Low-stock alerts.
+- Customer/account overview.
+- Recent order activity.
+- Order status breakdown.
+- Month-to-date paid sales summary.
+
+STORAGE AND COMPATIBILITY
+- Existing Shop Coin and reward-history keys are preserved, including shoprpgCoins and shoprpgRewardHistory.
+- Existing Cartcade product, cart, voucher, and order storage formats remain in use.
+- New customer enhancements use additional cartcade_* localStorage keys.
+- The website remains a frontend prototype. Data is local to the same browser and site origin; it is not a shared multi-device backend.
+
+VALIDATION COMPLETED
+- JavaScript syntax check: all 22 JavaScript files passed.
+- CSS parse check: all 23 CSS files passed.
+- Root-level HTML reference check: all 17 main pages have valid local script, stylesheet, and image paths.
+- Root-level HTML ID check: no duplicate IDs found.
+- Shared storage logic checks passed for registration/login, wishlist operations, recently viewed products, effective sale pricing, XP/levels, mission bonuses, achievements, buyer-only review eligibility, and review saving.
+
+MANUAL CHECK STILL RECOMMENDED
+- Open the extracted CARTCADE folder in VS Code and use Live Server to visually review the pages at desktop and mobile widths.
+- A browser walkthrough could not be completed in the build environment because its Chromium runtime blocked local and localhost page navigation.
+- The admin demo credentials remain visible in the frontend source and are not secure authentication.
+
+
+GAMEPLAY POLISH UPDATE
+- Added a shared ESC pause menu to all five mini-games with Resume, Restart, Main Menu, Rewards, Music, and SFX controls.
+- Piggy's Coin Catcher: rare golden coins award bonus points and seconds; score milestones extend the run.
+- Flash Sale Frenzy: rare Jackpot targets award a large score bonus and extra time; score milestones extend the sale.
+- Cosmo's Space Hopper: reaching height milestones adds bonus time, while existing space-zone events remain.
+- Carcaz's Whack-a-Mole: score combos add bonus time while preserving the Carcaz/Piggy hit and penalty rules.
+- Price Guess: expanded from five to eight product rounds; every three correct guesses adds bonus time.
+- Rewards page sections and shared enhancement panels received a centering and responsive alignment pass.
+
+
+GAMEPLAY BALANCE AND AUDIO POLISH UPDATE
+- Time extensions now become harder to earn as each game progresses.
+- Added game-specific timed events: Piggy Coin/Hammer Rush, Flash Sale Double Discount, Cosmo Star Surge, Carcaz Rush, and Price Guess Deal Rounds.
+- Removed Music and SFX controls from the Escape pause panel; the existing on-page audio toggles remain available.
+- Music now fades when pausing/ending and resumes from its previous position instead of resetting to the beginning.
+
+PRICE GUESS FULL ENHANCEMENT
+- Replaced product emoji placeholders with product photography from the current Cartcade Shop catalog, with a local fallback image when a product image cannot load.
+- Price Guess now reads the live catalog, including admin-edited prices and active sale prices.
+- Expanded the challenge to 10 product rounds and aligned the visible timer with the actual 75-second start time.
+- Added four live stat panels: score, round, combo, and time remaining, plus a round progress bar and low-time warning.
+- Reworked scoring into accuracy tiers, with combo bonuses for consecutive accurate guesses.
+- Added two limited price hints per run. Each hint gives a price range and deducts 15 points from that round.
+- Added a skip option that reveals the current Shop price without awarding points.
+- Added random Flash Deal double-points and Precision bonus rounds.
+- Accurate guesses at milestones award progressively smaller time bonuses: 3 seconds, then 2, then 1.
+- Added an end-of-game price review showing each product, the player's guess, the current Shop price, and points earned.
+- Improved responsive layouts, keyboard submission, input validation, and pause/resume handling during the post-answer feedback period.
+- Preserved the shared Cartcade Shop Coins reward method and the existing ESC pause/audio settings system.
+
+PRICE GUESS VISUAL REPAIR
+- Rebuilt the Price Guess stylesheet into one consistent set of rules, removing conflicting style layers from earlier visual passes.
+- Matched the page to Cartcade's sharper pixel-arcade treatment: square cabinet panels, crisp borders, offset shadows, compact HUD cards, and shared game typography and button styling.
+- Replaced the standalone start emblem treatment with the existing Price Guess pixel logo.
+- Reworked the product card into a stable image-and-details grid, with a responsive stacked layout on narrow screens.
+- Separated the SELLING PRICE label from the hidden amount into a vertical price panel so the label and "₱ ???" no longer collide or overlap.
+- Added wrapping and minimum-width safeguards for long product names, categories, event labels, prices, review details, and controls.
+- Reworked the answer-review rows and results summary for narrow screens without changing game scoring, rounds, hints, events, or rewards.
+
+SHARED GAME NAVIGATION UPDATE
+- Applied the Price Guess navigation layout to Piggy's Coin Catcher, Flash Sale Frenzy, Cosmo's Space Hopper, and Carcaz's Whack-a-Mole.
+- Replaced the top-left HOME link with GAME MENU, linking directly to games.html.
+- Added the shared Shop Coins balance and Rewards link to each active game page while preserving each game's own logo and subtitle.
+- Added a shared navigation stylesheet to keep spacing, button shapes, colors, and responsive behavior consistent across all four games.
+- Added a lightweight balance display updater and a same-tab balance-change event from the shared CartCade storage function, so Shop Coins refreshes when a mini-game reward is awarded.
+- Kept in-game HUD reward counters, pause-menu actions, game mechanics, score handling, and reward-award logic unchanged.

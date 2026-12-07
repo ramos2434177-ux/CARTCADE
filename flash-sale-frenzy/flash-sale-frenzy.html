@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8">
+        <meta name="viewport" content="width=device-width, initial-scale=1.0">
+        <title>Flash Sale Frenzy | CARTCADE</title>
+        <link rel="preconnect" href="https://fonts.googleapis.com">
+        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+        <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&amp;family=Press+Start+2P&amp;family=VT323&amp;display=swap" rel="stylesheet">
+        <link rel="stylesheet" href="css/flash-sale-frenzy.css">
+    </head>
+    <body>
+        <main class="game-container">
+            <!-- Game Header -->
+            <header class="game-header">
+                <button id="homeButton" class="home-btn">
+                ← HOME
+            </button>
+                <div class="game-title-group">
+<img src="assets/images/flash-sale-icon.png" alt="Flash Sale Frenzy icon" class="game-icon">
+<div class="game-title">
+    <h1 class="brand">
+<span class="cart">CART</span><span class="cade">CADE</span>
+</h1>
+    <p>FLASH SALE FRENZY</p>
+</div>
+</div>
+                <button id="rewardsButton1" class="rewards-btn">
+                ★ REWARDS
+            </button>
+            </header>
+            <!-- Main Game Area -->
+            <section class="game-area">
+<!-- Game Information -->
+<section class="game-stats">
+    <div class="stat-box">
+<span>TIME LEFT</span>
+<strong id="timeValue">45</strong>
+</div>
+    <div class="stat-box">
+<span>SCORE</span>
+<strong id="scoreValue">0</strong>
+</div>
+    <div class="stat-box">
+<span>SHOP COINS</span>
+<strong id="shopCoinsValue">0</strong>
+</div>
+</section>
+<canvas id="gameCanvas" width="900" height="500">
+                Your browser does not support HTML Canvas.
+            </canvas>
+<!-- Start Screen -->
+<div id="startOverlay" class="overlay">
+    <div class="overlay-content start-content">
+<!-- Game Logo -->
+<img src="assets/images/flash-sale-icon.png" alt="Flash Sale Frenzy Logo" class="start-logo">
+<!-- Game Branding -->
+<p class="eyebrow">CARTCADE ARCADE</p>
+<h2 class="start-game-title">FLASH SALE FRENZY</h2>
+<!-- Game Description -->
+<p class="start-description">
+                        Hit the shopping targets, collect points,
+                        and earn Shop Coins!
+                    </p>
+<!-- Controls Panel -->
+<div class="start-instructions">
+    <h3>CONTROLS</h3>
+    <p>Left-click to shoot the targets.</p>
+    <p>Avoid expired coupons and earn points!</p>
+</div>
+<!-- Buttons -->
+<div class="start-buttons">
+<button id="startButton" class="main-btn">
+                            ▶ START GAME
+                        </button>
+<div class="start-secondary-buttons">
+<button id="startMainMenuButton">
+                                MAIN MENU
+                            </button>
+<button id="startRewardsButton">
+                                REWARDS
+                            </button>
+</div>
+</div>
+<!-- Footer -->
+<p class="start-footer">GOOD LUCK, PLAYER!</p>
+</div>
+</div>
+<!-- Results Screen -->
+<div id="resultsOverlay" class="overlay hidden">
+    <div class="overlay-content results-content">
+<img src="assets/images/flash-sale-icon.png" alt="Flash Sale Frenzy Logo" class="results-logo">
+<p class="results-game-title">FLASH SALE FRENZY</p>
+<h2 class="results-subtitle">TIME'S UP!</h2>
+<div class="results-stats">
+    <p>FINAL SCORE: <span id="finalScore">0</span></p>
+    <p>SHOP COINS EARNED:
+                            <span id="coinsEarned">0</span>
+</p>
+    <p>TOTAL BALANCE: <span id="totalBalance">0</span></p>
+</div>
+<div class="results-instructions">
+    <h3>CONTROLS</h3>
+    <p>Left-click to shoot the targets.</p>
+    <p>Earn points and avoid expired coupons!</p>
+</div>
+<div class="results-buttons">
+<button id="playAgainButton">▶ PLAY AGAIN</button>
+<button id="mainMenuButton">MAIN MENU</button>
+<button id="rewardsButton2">REWARDS</button>
+</div>
+<p class="results-footer">GOOD LUCK, PLAYER!</p>
+</div>
+</div>
+</section>
+        </main>
+        <script src="flash-sale-frenzy.js"></script>
+    </body>
+</html>

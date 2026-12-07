@@ -1,0 +1,2067 @@
+/* ==========================================================
+   CARTCADE VISUAL REFINEMENT
+   Final shared presentation layer for the active storefront,
+   account pages, and five game navigation headers.
+   This file is intentionally presentation-only.
+========================================================== */
+:root {
+    --cc-bg: #160B2B;
+    --cc-panel: #241044;
+    --cc-panel-raised: #2E1550;
+    --cc-purple: #6D28D9;
+    --cc-purple-light: #A855F7;
+    --cc-pink: #EC4899;
+    --cc-gold: #FFD447;
+    --cc-text: #F8F4FF;
+    --cc-muted: #C4B5D9;
+    --cc-outline: #10091F;
+    --cc-shadow: 6px 6px 0 rgba(12, 7, 24, .86);
+}
+/* Shared storefront header and footer */
+.site-header {
+    position: relative;
+    z-index: 20;
+    background: rgba(36, 16, 68, .97);
+    border-bottom: 3px solid var(--cc-purple);
+    box-shadow: 0 4px 0 rgba(10, 4, 20, .58);
+}
+.site-header .navbar {
+    min-height: 78px;
+    padding-inline: clamp(16px, 3.4vw, 52px);
+    gap: clamp(14px, 2vw, 28px);
+}
+.site-header .logo {
+    font-size: clamp(.76rem, 1.35vw, 1rem);
+    line-height: 1.7;
+    text-shadow: 2px 2px 0 rgba(0, 0, 0, .35);
+}
+.site-header .nav-links {
+    align-items: center;
+    gap: clamp(14px, 2.2vw, 30px);
+}
+.site-header .nav-links a {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: 42px;
+    color: #D8CBEA;
+    font-size: .98rem;
+    transition: color .16s ease;
+}
+.site-header .nav-links a::after {
+    position: absolute;
+    right: 0;
+    bottom: 3px;
+    left: 0;
+    height: 2px;
+    content: "";
+    background: var(--cc-gold);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform .16s ease;
+}
+.site-header .nav-links a:hover,
+.site-header .nav-links a.active {
+    color: var(--cc-gold);
+}
+.site-header .nav-links a:hover::after,
+.site-header .nav-links a.active::after {
+    transform: scaleX(1);
+}
+.site-header .nav-actions {
+    gap: 12px;
+}
+.site-header .nav-actions a {
+    min-width: 38px;
+    min-height: 38px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 7px 10px;
+    color: var(--cc-text);
+    background: #1B0D32;
+    border: 2px solid #57358A;
+    box-shadow: 3px 3px 0 rgba(12, 7, 24, .75);
+    transition: border-color .16s ease, color .16s ease, background .16s ease;
+}
+.site-header .nav-actions a:hover {
+    color: #1A1023;
+    background: var(--cc-gold);
+    border-color: #FFE38C;
+}
+.site-header .cart-count {
+    min-width: 20px;
+    height: 20px;
+    margin-left: 2px;
+    color: #1B0D32;
+    background: var(--cc-gold);
+    border: 1px solid #FFE28A;
+    font-family: "Press Start 2P", monospace;
+    font-size: 8px;
+}
+.site-footer {
+    margin-top: 52px;
+    padding: 24px clamp(16px, 4vw, 52px);
+    background: #1B0D32;
+    border-top: 3px solid var(--cc-purple);
+    color: #B9A9D0;
+}
+.site-footer p {
+    line-height: 1.6;
+}
+.site-footer .footer-links {
+    flex-wrap: wrap;
+    row-gap: 9px;
+}
+.site-footer .footer-links a {
+    color: #D8CBEA;
+    transition: color .16s ease;
+}
+.site-footer .footer-links a:hover {
+    color: var(--cc-gold);
+}
+/* Homepage: stronger hierarchy and a more intentional hero */
+.home-page main {
+    width: min(1220px, 93%);
+    margin: 0 auto;
+}
+.home-page .hero {
+    position: relative;
+    isolation: isolate;
+    width: 100%;
+    min-height: 385px;
+    margin: 30px auto 0;
+    padding: clamp(28px, 5vw, 60px);
+    display: grid;
+    grid-template-columns: minmax(0, 1.08fr) minmax(300px, .92fr);
+    align-items: center;
+    gap: clamp(24px, 4vw, 54px);
+    overflow: hidden;
+    background: radial-gradient(circle at 82% 38%, rgba(168, 85, 247, .24), transparent 30%),
+        linear-gradient(125deg, #241044 0%, #30134C 54%, #1D1034 100%);
+    border: 3px solid #6D28D9;
+    border-radius: 2px;
+    box-shadow: 8px 8px 0 rgba(12, 7, 24, .84);
+}
+.home-page .hero::before,
+.home-page .hero::after {
+    position: absolute;
+    z-index: -1;
+    content: "";
+    pointer-events: none;
+}
+.home-page .hero::before {
+    top: -54px;
+    right: 21%;
+    width: 170px;
+    height: 170px;
+    border: 2px solid rgba(255, 212, 71, .16);
+    transform: rotate(45deg);
+}
+.home-page .hero::after {
+    right: -42px;
+    bottom: -62px;
+    width: 220px;
+    height: 220px;
+    background: repeating-linear-gradient(0deg, rgba(255,255,255,.035) 0 3px, transparent 3px 14px);
+    opacity: .55;
+}
+.home-page .hero-content {
+    position: relative;
+    z-index: 1;
+    max-width: 620px;
+}
+.home-page .hero-tagline {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    margin-bottom: 14px;
+    color: var(--cc-gold);
+    font-size: clamp(8px, .8vw, 10px);
+    line-height: 1.9;
+}
+.home-page .hero-tagline::before {
+    width: 24px;
+    height: 3px;
+    content: "";
+    background: var(--cc-pink);
+}
+.home-page .hero h1 {
+    max-width: 700px;
+    margin: 4px 0 18px;
+    color: #FFE28A;
+    font-size: clamp(1.28rem, 2.6vw, 2.05rem);
+    line-height: 1.95;
+    text-shadow: 4px 4px 0 rgba(12, 7, 24, .7);
+}
+.home-page .hero-content > p:not(.hero-tagline) {
+    max-width: 520px;
+    margin: 0 0 24px;
+    color: #E0D4EF;
+    font-family: "Pixelify Sans", "Trebuchet MS", sans-serif;
+    font-size: clamp(1rem, 1.4vw, 1.16rem);
+    line-height: 1.7;
+}
+.home-page .hero-actions {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 14px 20px;
+}
+.home-page .hero .btn {
+    min-height: 46px;
+    padding: 11px 18px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    border: 2px solid #FFE28A;
+    border-radius: 2px;
+    background: var(--cc-gold);
+    color: #20112C;
+    box-shadow: 4px 4px 0 rgba(12, 7, 24, .82);
+    font-family: "Pixelify Sans", "Trebuchet MS", sans-serif;
+    font-size: 1rem;
+    font-weight: 800;
+}
+.home-page .hero .btn:hover {
+    background: #FFE99E;
+    border-color: #FFF0BE;
+    box-shadow: 2px 2px 0 rgba(12, 7, 24, .82);
+}
+.home-page .hero-secondary-link {
+    color: #E9DDF6;
+    font-weight: 700;
+    text-decoration: underline;
+    text-decoration-color: rgba(255, 212, 71, .65);
+    text-underline-offset: 5px;
+}
+.home-page .hero-secondary-link:hover {
+    color: var(--cc-gold);
+}
+.hero-showcase {
+    position: relative;
+    width: min(100%, 420px);
+    justify-self: center;
+    padding: 16px;
+    color: var(--cc-text);
+    background: #130A23;
+    border: 3px solid #7A4CB4;
+    box-shadow: 8px 8px 0 rgba(7, 4, 14, .75), inset 0 0 0 2px rgba(255,255,255,.035);
+    transform: rotate(1.2deg);
+}
+.showcase-topline,
+.showcase-bottomline {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+}
+.showcase-topline {
+    padding: 0 2px 12px;
+    color: #B9A9D0;
+    font-family: "Press Start 2P", monospace;
+    font-size: 8px;
+}
+.showcase-live-dot {
+    color: #9BF0B4;
+    font-size: 7px;
+}
+.showcase-live-dot::before {
+    width: 7px;
+    height: 7px;
+    margin-right: 5px;
+    display: inline-block;
+    content: "";
+    background: #79E69B;
+    box-shadow: 0 0 8px rgba(121, 230, 155, .7);
+}
+.showcase-screen {
+    min-height: 230px;
+    padding: 24px 16px 18px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(rgba(255,255,255,.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255,255,255,.035) 1px, transparent 1px),
+        linear-gradient(145deg, #32165A, #1D1035);
+    background-size: 15px 15px, 15px 15px, auto;
+    border: 2px solid #55317F;
+    text-align: center;
+}
+.showcase-brand {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    margin-bottom: 12px;
+}
+.showcase-brand img {
+    width: 88px;
+    height: 78px;
+    object-fit: contain;
+    image-rendering: pixelated;
+    filter: drop-shadow(3px 3px 0 rgba(0,0,0,.45));
+}
+.showcase-screen-title {
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    gap: 0;
+    color: #FFD447;
+    font-family: "Press Start 2P", monospace;
+    font-size: clamp(17px, 2vw, 22px);
+    line-height: 1.5;
+    text-align: left;
+    white-space: nowrap;
+    text-shadow: 3px 3px 0 #140A22;
+}
+.showcase-screen-title strong {
+    color: #F8F4FF;
+    font: inherit;
+}
+.showcase-screen-subtitle {
+    margin-top: 6px;
+    color: #F5C3DE;
+    font-family: "VT323", monospace;
+    font-size: 1.45rem;
+    letter-spacing: 2px;
+}
+.showcase-pixels {
+    margin-top: 17px;
+    display: flex;
+    gap: 6px;
+}
+.showcase-pixels i {
+    width: 10px;
+    height: 10px;
+    display: block;
+    background: var(--cc-purple-light);
+}
+.showcase-pixels i:nth-child(2n) {
+    background: var(--cc-pink);
+}
+.showcase-pixels i:nth-child(3n) {
+    background: var(--cc-gold);
+}
+.showcase-bottomline {
+    padding: 14px 3px 0;
+}
+.showcase-bottomline div {
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+.showcase-bottomline span {
+    color: #A995C2;
+    font-family: "Press Start 2P", monospace;
+    font-size: 6px;
+}
+.showcase-bottomline strong {
+    color: #F9E9B0;
+    font-family: "Pixelify Sans", sans-serif;
+    font-size: .9rem;
+}
+.showcase-sticker {
+    position: absolute;
+    padding: 7px 9px;
+    color: #23142D;
+    background: var(--cc-pink);
+    border: 2px solid #F8A7D0;
+    box-shadow: 3px 3px 0 rgba(0,0,0,.45);
+    font-family: "Press Start 2P", monospace;
+    font-size: 7px;
+    white-space: nowrap;
+}
+.showcase-sticker-one {
+    top: 60px;
+    right: -21px;
+    transform: rotate(7deg);
+}
+.showcase-sticker-two {
+    bottom: 47px;
+    left: -28px;
+    color: #271B08;
+    background: var(--cc-gold);
+    border-color: #FFE28A;
+    transform: rotate(-7deg);
+}
+.home-page .feature-section {
+    width: 100%;
+    margin-top: 30px;
+    gap: 20px;
+}
+.home-page .feature-card {
+    position: relative;
+    min-height: 210px;
+    padding: clamp(22px, 3vw, 34px);
+    border: 3px solid #57358A;
+    border-radius: 2px;
+    box-shadow: var(--cc-shadow);
+    overflow: hidden;
+}
+.home-page .shop-feature {
+    background: linear-gradient(130deg, #291246, #1E1034);
+}
+.home-page .game-feature {
+    background: linear-gradient(130deg, #30200B, #23152D 85%);
+    border-color: #8B681D;
+}
+.home-page .feature-card::after {
+    position: absolute;
+    right: -18px;
+    bottom: -35px;
+    width: 130px;
+    height: 130px;
+    content: "";
+    border: 15px solid rgba(255,255,255,.045);
+    transform: rotate(45deg);
+}
+.home-page .feature-card h2 {
+    position: relative;
+    z-index: 1;
+    margin-bottom: 12px;
+    color: var(--cc-gold);
+    font-family: "Press Start 2P", monospace;
+    font-size: clamp(.72rem, 1.15vw, .9rem);
+    line-height: 1.9;
+}
+.home-page .feature-card p {
+    position: relative;
+    z-index: 1;
+    max-width: 420px;
+    color: #D4C5E7;
+    font-size: 1rem;
+    line-height: 1.65;
+}
+.home-page .feature-card .btn {
+    position: relative;
+    z-index: 1;
+    min-height: 40px;
+    padding: 9px 15px;
+    border: 2px solid #A855F7;
+    border-radius: 2px;
+    box-shadow: 3px 3px 0 rgba(0,0,0,.5);
+}
+.home-page .products-section {
+    width: 100%;
+    margin-top: 48px;
+}
+.home-page .section-heading {
+    align-items: end;
+    margin-bottom: 18px;
+}
+.home-page .section-heading h2 {
+    margin-top: 8px;
+    color: #F8F4FF;
+    font-family: "Press Start 2P", monospace;
+    font-size: clamp(.72rem, 1.35vw, .96rem);
+    line-height: 1.9;
+}
+.home-page .section-label {
+    color: var(--cc-gold);
+    font-size: 8px;
+    line-height: 1.8;
+}
+.home-page .view-all-link {
+    color: #F6B8D7;
+    font-weight: 700;
+}
+.home-page .view-all-link:hover {
+    color: var(--cc-gold);
+}
+.home-page .product-grid {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 16px;
+}
+.home-page .product-card {
+    background: #241044;
+    border: 2px solid #55317F;
+    border-radius: 2px;
+    box-shadow: 4px 4px 0 rgba(12, 7, 24, .75);
+}
+.home-page .product-card:hover {
+    border-color: var(--cc-pink);
+    box-shadow: 5px 5px 0 rgba(12, 7, 24, .8);
+    transform: translate(-1px, -1px);
+}
+.home-page .product-image-link,
+.home-page .product-image {
+    background: #1A0D2E;
+}
+.home-page .product-info {
+    padding: 14px;
+}
+.home-page .product-info h3 {
+    color: var(--cc-text);
+    line-height: 1.5;
+}
+.home-page .product-price {
+    color: var(--cc-gold);
+}
+.home-page .flash-sale-strip {
+    width: 100%;
+    max-width: none;
+    min-height: 150px;
+    margin: 28px auto 0;
+    padding: clamp(20px, 3vw, 30px);
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+    background: linear-gradient(110deg, #35164D, #4B193F 66%, #28133F);
+    border: 3px solid #C58B2E;
+    border-radius: 2px;
+    box-shadow: var(--cc-shadow);
+}
+.home-page .flash-sale-strip h2 {
+    color: #FFE28A;
+    font-family: "Press Start 2P", monospace;
+    font-size: clamp(.9rem, 1.6vw, 1.2rem);
+    line-height: 1.8;
+}
+.home-page .flash-sale-strip p:not(.section-label) {
+    max-width: 600px;
+    color: #E1D2E9;
+    line-height: 1.6;
+}
+.home-page .sale-timer-wrap {
+    min-width: 210px;
+    display: grid;
+    grid-template-columns: 1fr;
+    justify-items: center;
+    gap: 8px;
+    padding: 14px 18px;
+    background: rgba(18, 8, 31, .48);
+    border: 2px solid rgba(255, 212, 71, .55);
+}
+.home-page .sale-timer-wrap > span {
+    color: #E8C6DC;
+    font-family: "Press Start 2P", monospace;
+    font-size: 7px;
+}
+.home-page .sale-timer-wrap strong {
+    color: var(--cc-gold);
+    font-family: "Press Start 2P", monospace;
+    font-size: clamp(.8rem, 1.5vw, 1rem);
+}
+.home-page .sale-timer-wrap .btn {
+    min-height: 36px;
+    padding: 7px 12px;
+    font-size: .86rem;
+}
+.home-page .rewards-section {
+    width: 100%;
+    margin: 45px auto 56px;
+}
+.home-page .rewards-content {
+    padding: clamp(22px, 3vw, 32px);
+    background: linear-gradient(120deg, #2A1645, #221137);
+    border: 3px solid #8B681D;
+    border-radius: 2px;
+    box-shadow: var(--cc-shadow);
+}
+.home-page .rewards-content h2 {
+    color: var(--cc-gold);
+    font-family: "Press Start 2P", monospace;
+    font-size: clamp(.7rem, 1.25vw, .9rem);
+    line-height: 1.9;
+}
+.home-page .rewards-content p {
+    color: #D8CBEA;
+}
+.home-page .coin-balance {
+    padding: 10px 14px;
+    color: #291A07;
+    background: var(--cc-gold);
+    border: 2px solid #FFE28A;
+    border-radius: 2px;
+    box-shadow: 3px 3px 0 rgba(0,0,0,.4);
+}
+/* Authentication screens: balanced two-panel arcade sign-in experience */
+.auth-page {
+    min-height: 100vh;
+    background: radial-gradient(circle at 12% 22%, rgba(168,85,247,.13), transparent 28%),
+        radial-gradient(circle at 88% 78%, rgba(236,72,153,.09), transparent 25%),
+        #160B2B;
+}
+.auth-page .site-header .navbar {
+    min-height: 76px;
+    justify-content: flex-start;
+}
+.auth-page .auth-layout {
+    width: min(1080px, 93%);
+    max-width: 1080px;
+    margin: clamp(24px, 5vh, 48px) auto;
+    display: grid;
+    grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr);
+    align-items: stretch;
+    gap: 20px;
+}
+.auth-page .auth-layout > .welcome-panel,
+.auth-page .auth-layout > .form-panel {
+    position: relative;
+    min-width: 0;
+    width: 100%;
+    border: 3px solid #6D28D9;
+    border-radius: 2px;
+    box-shadow: 7px 7px 0 rgba(12, 7, 24, .82);
+}
+.auth-page .auth-layout > .welcome-panel {
+    min-height: 420px;
+    padding: clamp(28px, 4vw, 44px);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 12px;
+    overflow: hidden;
+    background: linear-gradient(145deg, rgba(49, 22, 83, .96), rgba(28, 13, 49, .98)),
+        #241044;
+}
+.auth-page .welcome-panel::before {
+    position: absolute;
+    right: -32px;
+    bottom: -42px;
+    width: 190px;
+    height: 190px;
+    content: "C";
+    display: grid;
+    place-items: center;
+    color: rgba(255, 212, 71, .08);
+    border: 14px solid rgba(255, 212, 71, .07);
+    font-family: "Press Start 2P", monospace;
+    font-size: 74px;
+    transform: rotate(-12deg);
+    pointer-events: none;
+}
+.auth-page .welcome-panel > * {
+    position: relative;
+    z-index: 1;
+}
+.auth-page .welcome-panel .section-label {
+    max-width: 340px;
+    color: var(--cc-gold);
+    font-size: 8px;
+    line-height: 1.9;
+}
+.auth-page .welcome-panel h1 {
+    margin: 8px 0 4px;
+    color: #FFE28A;
+    font-family: "Press Start 2P", monospace;
+    font-size: clamp(1.18rem, 2vw, 1.65rem);
+    line-height: 1.95;
+    text-shadow: 4px 4px 0 rgba(0,0,0,.35);
+}
+.auth-page .welcome-copy {
+    max-width: 365px;
+    color: #D8CBEA;
+    font-family: "Pixelify Sans", "Trebuchet MS", sans-serif;
+    font-size: 1.08rem;
+    line-height: 1.7;
+}
+.auth-page .panel-footer {
+    margin-top: 22px;
+    color: #D1BEDF;
+    font-family: "VT323", monospace;
+    font-size: 1.25rem;
+    letter-spacing: 1px;
+}
+.auth-page .form-panel {
+    max-width: none;
+    padding: clamp(25px, 3.4vw, 38px);
+    background: linear-gradient(145deg, #281344, #211036);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+.auth-page .form-heading {
+    margin-bottom: 24px;
+}
+.auth-page .auth-kicker {
+    margin-bottom: 11px;
+    color: #ECA6CB;
+    font-family: "Press Start 2P", monospace;
+    font-size: 7px;
+    line-height: 1.8;
+    letter-spacing: .3px;
+}
+.auth-page .form-heading h2 {
+    margin: 0 0 10px;
+    color: var(--cc-text);
+    font-family: "Press Start 2P", monospace;
+    font-size: clamp(.85rem, 1.3vw, 1.05rem);
+    line-height: 1.9;
+    text-transform: uppercase;
+}
+.auth-page .form-heading p:not(.auth-kicker) {
+    color: var(--cc-muted);
+    font-size: .95rem;
+    line-height: 1.65;
+}
+.auth-page .field {
+    margin-bottom: 16px;
+}
+.auth-page .field label {
+    display: block;
+    margin-bottom: 7px;
+    color: #E3D7F0;
+    font-family: "Pixelify Sans", "Trebuchet MS", sans-serif;
+    font-size: 1rem;
+    font-weight: 700;
+}
+.auth-page .field input {
+    width: 100%;
+    min-height: 48px;
+    padding: 11px 14px;
+    color: var(--cc-text);
+    background: #160B2B;
+    border: 2px solid #60418A;
+    border-radius: 2px;
+    font-family: "Pixelify Sans", "Trebuchet MS", sans-serif;
+    font-size: 1rem;
+    line-height: 1.4;
+    transition: border-color .16s ease, box-shadow .16s ease;
+}
+.auth-page .field input::placeholder {
+    color: #9D8AAF;
+    opacity: 1;
+}
+.auth-page .field input:focus {
+    border-color: var(--cc-pink);
+    outline: 2px solid rgba(236, 72, 153, .17);
+    outline-offset: 1px;
+    box-shadow: 0 0 0 3px rgba(236, 72, 153, .08);
+}
+.auth-page .password-wrap {
+    position: relative;
+    width: 100%;
+}
+.auth-page .password-wrap input {
+    padding-right: 68px;
+}
+.auth-page .password-toggle {
+    position: absolute;
+    top: 50%;
+    right: 12px;
+    z-index: 2;
+    min-height: auto;
+    padding: 5px 3px;
+    color: var(--cc-gold);
+    background: transparent;
+    border: 0;
+    box-shadow: none;
+    transform: translateY(-50%);
+    font-family: "Pixelify Sans", sans-serif;
+    font-size: .82rem;
+    font-weight: 800;
+}
+.auth-page .password-toggle:hover {
+    color: #F6B8D7;
+    background: transparent;
+    transform: translateY(-50%);
+    box-shadow: none;
+}
+.auth-page .submit-button {
+    width: 100%;
+    min-height: 48px;
+    margin-top: 5px;
+    padding: 11px 15px;
+    color: #23112B;
+    background: var(--cc-gold);
+    border: 2px solid #FFE28A;
+    border-radius: 2px;
+    box-shadow: 4px 4px 0 rgba(12, 7, 24, .8);
+    font-family: "Pixelify Sans", sans-serif;
+    font-size: 1.02rem;
+    font-weight: 800;
+    letter-spacing: .35px;
+    transition: background .16s ease, box-shadow .16s ease, border-color .16s ease;
+}
+.auth-page .submit-button:hover {
+    color: #23112B;
+    background: #FFE99E;
+    border-color: #FFF0BE;
+    box-shadow: 2px 2px 0 rgba(12, 7, 24, .8);
+}
+.auth-page .remember-option {
+    display: inline-flex;
+    align-items: center;
+    gap: 9px;
+    width: fit-content;
+    margin-top: 17px;
+    color: var(--cc-muted);
+    font-size: .93rem;
+    cursor: pointer;
+}
+.auth-page .remember-option input {
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    accent-color: var(--cc-pink);
+}
+.auth-page .form-note {
+    margin: 22px 0 0;
+    padding-top: 17px;
+    border-top: 1px solid rgba(196,181,217,.18);
+    color: var(--cc-muted);
+    text-align: left;
+    font-size: .94rem;
+}
+.auth-page .form-note a {
+    color: var(--cc-gold);
+    font-weight: 800;
+    text-decoration: underline;
+    text-decoration-color: rgba(255,212,71,.45);
+    text-underline-offset: 4px;
+}
+.auth-page .form-note a:hover {
+    color: #F6B8D7;
+}
+.auth-page .form-message {
+    margin: 0 0 14px;
+    line-height: 1.5;
+}
+.auth-page .auth-register #registerForm {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 16px;
+    row-gap: 0;
+}
+.auth-page .auth-register #registerForm .field {
+    min-width: 0;
+    margin-bottom: 12px;
+}
+.auth-page .auth-register #registerForm .form-message,
+.auth-page .auth-register #registerForm .submit-button {
+    grid-column: 1 / -1;
+}
+.auth-page .auth-register .form-note {
+    text-align: center;
+}
+/* Consistent page heading, cards and filters across shop and information pages */
+.shop-main,
+.account-main,
+.details-main,
+.confirmation-main,
+.rewards-page,
+.game-library {
+    width: min(1200px, 93%);
+}
+.page-heading,
+.game-library-heading {
+    position: relative;
+    padding: clamp(24px, 3.5vw, 38px);
+    background: linear-gradient(125deg, #2B1450, #211037);
+    border: 3px solid #6D28D9;
+    border-radius: 2px;
+    box-shadow: var(--cc-shadow);
+}
+.page-heading h1,
+.game-library-heading h1 {
+    color: #FFE28A;
+    font-size: clamp(.95rem, 1.8vw, 1.28rem);
+    line-height: 1.9;
+}
+.page-heading > p:last-child,
+.game-library-heading > p:last-child {
+    max-width: 740px;
+    color: #D1C2E5;
+    line-height: 1.7;
+}
+.shop-main .filters {
+    padding: 14px;
+    background: #211037;
+    border: 2px solid #57358A;
+    border-radius: 2px;
+    box-shadow: 4px 4px 0 rgba(12,7,24,.65);
+}
+.shop-main .search-wrap,
+.shop-main .category-wrap select {
+    min-height: 46px;
+    background: #160B2B;
+    border: 2px solid #55317F;
+    border-radius: 2px;
+}
+.shop-main .search-wrap:focus-within {
+    border-color: var(--cc-pink);
+    outline: 0;
+    box-shadow: none;
+}
+.shop-main .search-wrap input:focus,
+.shop-main .search-wrap input:focus-visible {
+    outline: 0 !important;
+    box-shadow: none !important;
+}
+.shop-main .category-wrap select:focus-visible {
+    outline-offset: 2px;
+}
+.shop-main .product-card,
+.account-main .product-card {
+    border: 2px solid #57358A;
+    border-radius: 2px;
+    box-shadow: 4px 4px 0 rgba(12,7,24,.7);
+}
+.shop-main .product-info h3,
+.account-main .product-info h3 {
+    line-height: 1.55;
+}
+/* Mini-games library */
+.game-library {
+    margin: 34px auto 58px;
+}
+.game-library-heading {
+    margin-bottom: 24px;
+}
+.game-balance-summary {
+    padding: 17px 20px;
+    background: #211037;
+    border: 2px solid #6D28D9;
+    border-radius: 2px;
+    box-shadow: 4px 4px 0 rgba(12,7,24,.72);
+}
+.game-grid {
+    gap: 20px;
+}
+.game-card {
+    min-width: 0;
+    background: linear-gradient(160deg, #2B1450, #1E1034);
+    border: 2px solid #59368A;
+    border-radius: 2px;
+    box-shadow: 5px 5px 0 rgba(12,7,24,.78);
+}
+.game-card h2 {
+    color: #FFE28A;
+    line-height: 1.8;
+}
+.game-card p {
+    line-height: 1.65;
+}
+.game-card .game-action {
+    border-radius: 2px;
+    box-shadow: 4px 4px 0 rgba(12,7,24,.78);
+}
+.game-library-note {
+    margin-top: 24px;
+    padding: 22px;
+    background: #211037;
+    border: 2px solid #6D28D9;
+    border-radius: 2px;
+}
+/* Rewards and account pages: align panels to the same content rail */
+.rewards-page {
+    margin: 38px auto 58px;
+}
+.rewards-page > section,
+.account-main > section {
+    width: 100%;
+}
+.rewards-heading {
+    margin-bottom: 24px;
+}
+.rewards-heading h1 {
+    line-height: 1.75;
+}
+.rewards-page .balance-card {
+    padding: clamp(22px, 3vw, 32px);
+    background: linear-gradient(120deg, #2B1450, #201034);
+    border: 3px solid #6D28D9;
+    border-radius: 2px;
+    box-shadow: var(--cc-shadow);
+}
+.rewards-page .enhancement-panel,
+.rewards-page .voucher-catalog,
+.rewards-page .history-box,
+.account-main .enhancement-panel {
+    min-width: 0;
+    padding: clamp(18px, 2.5vw, 26px);
+    background: #241044;
+    border: 2px solid #57358A;
+    border-radius: 2px;
+    box-shadow: 4px 4px 0 rgba(12,7,24,.7);
+}
+.rewards-page .section-heading,
+.account-main .section-heading {
+    align-items: center;
+    margin-bottom: 18px;
+}
+.rewards-page .section-heading h2,
+.account-main .section-heading h2 {
+    color: var(--cc-gold);
+    font-family: "Press Start 2P", monospace;
+    font-size: clamp(.62rem, 1.2vw, .82rem);
+    line-height: 1.9;
+}
+.rewards-page .progression-panel {
+    margin-top: 22px;
+}
+.rewards-page .history-section {
+    width: 100%;
+    margin-top: 30px;
+}
+.rewards-page .history-box {
+    padding: 0;
+    overflow: hidden;
+}
+.rewards-page .reward-info-grid {
+    align-items: stretch;
+}
+.rewards-page .info-card {
+    height: 100%;
+    background: #241044;
+    border: 2px solid #57358A;
+    border-radius: 2px;
+}
+.rewards-page .rewards-bottom {
+    margin-top: 28px;
+    padding: 24px;
+}
+.account-main {
+    margin: 36px auto 58px;
+}
+.account-main .page-heading {
+    margin-bottom: 22px;
+}
+.account-main .account-welcome,
+.account-main .account-stat-grid {
+    margin-bottom: 22px;
+}
+.account-main .enhancement-panel {
+    margin: 20px 0;
+}
+.account-main .account-stat-grid {
+    gap: 14px;
+}
+/* Cart, checkout and confirmation: crisp panels with stable inner spacing */
+.cart-layout,
+.order-layout {
+    gap: 22px;
+}
+#cart-section,
+#voucher-section,
+#cart-summary,
+#customer-section,
+#order-summary,
+.confirmation-order-card,
+.tracking-card,
+.order-details-card,
+.payment-history-card,
+.tracking-lookup-panel,
+.track-another-panel {
+    border: 2px solid #57358A;
+    border-radius: 2px;
+    box-shadow: 5px 5px 0 rgba(12,7,24,.72);
+}
+#cart-section,
+#cart-summary,
+#customer-section,
+#order-summary {
+    background: #241044;
+}
+#voucher-section {
+    background: #241044;
+}
+.cart-main > h1,
+body > main > h1 {
+    color: #FFE28A;
+    line-height: 1.85;
+}
+.order-layout input,
+.order-layout select,
+.order-layout textarea,
+.form-group input,
+.form-group select,
+.form-group textarea {
+    min-height: 44px;
+    border: 2px solid #55317F;
+    border-radius: 2px;
+    background: #160B2B;
+}
+.order-layout input:focus,
+.order-layout select:focus,
+.order-layout textarea:focus,
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--cc-pink);
+    outline: 2px solid rgba(236,72,153,.16);
+    outline-offset: 1px;
+}
+.confirmation-main {
+    margin: 36px auto 60px;
+}
+.confirmation-main .confirmation-heading {
+    margin-bottom: 22px;
+}
+.confirmation-main .confirmation-order-card,
+.confirmation-main .tracking-card,
+.confirmation-main .order-details-card,
+.confirmation-main .payment-history-card,
+.confirmation-main .track-another-panel {
+    margin-top: 20px;
+    padding: clamp(18px, 2.5vw, 26px);
+    background: #241044;
+}
+/* Admin pages keep their own dashboard structure but use the same edges */
+.admin-page .admin-header {
+    border-bottom: 3px solid #6D28D9;
+    box-shadow: 0 4px 0 rgba(10,4,20,.55);
+}
+.admin-page .admin-panel,
+.admin-page .admin-stat-card,
+.admin-page .admin-login-card {
+    border-radius: 2px;
+    box-shadow: 5px 5px 0 rgba(12,7,24,.7);
+}
+.admin-page .admin-login-card {
+    border: 3px solid #6D28D9;
+}
+/* The five game headers share one grid and one title treatment.
+   Game-specific logos and colors remain intact. */
+.cartcade-game-nav {
+    min-height: 76px !important;
+    padding: 9px clamp(12px, 3vw, 42px) !important;
+    grid-template-columns: minmax(0, 1fr) minmax(220px, auto) minmax(0, 1fr) !important;
+    gap: clamp(8px, 1.4vw, 18px) !important;
+}
+.cartcade-game-nav .cartcade-nav-brand,
+.cartcade-game-nav .game-title-group,
+.cartcade-game-nav .game-logo {
+    min-width: 0;
+    min-height: 48px;
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 9px !important;
+    text-align: center !important;
+    line-height: 1.25;
+}
+.cartcade-game-nav .header-logo-svg,
+.cartcade-game-nav .game-icon {
+    width: 38px !important;
+    height: 38px !important;
+    flex: 0 0 auto;
+    object-fit: contain;
+}
+.cartcade-game-nav .logo-text-group,
+.cartcade-game-nav .game-title {
+    min-width: 0;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 3px !important;
+    text-align: center !important;
+}
+.cartcade-game-nav .game-logo-cart,
+.cartcade-game-nav .game-logo-cade,
+.cartcade-game-nav .logo-main,
+.cartcade-game-nav .game-title .brand,
+.cartcade-game-nav .game-title .brand span,
+.cartcade-game-nav .brand {
+    display: inline !important;
+    margin: 0 !important;
+    color: #F8F4FF;
+    font-family: "Press Start 2P", monospace !important;
+    font-size: clamp(.58rem, .92vw, .76rem) !important;
+    font-weight: 400 !important;
+    line-height: 1.55 !important;
+    letter-spacing: 0 !important;
+    white-space: nowrap;
+}
+.cartcade-game-nav .game-logo-cade {
+    color: #FFD447 !important;
+}
+.cartcade-game-nav .cartcade-nav-brand small,
+.cartcade-game-nav .logo-sub,
+.cartcade-game-nav .game-title > p {
+    display: block;
+    margin: 0 !important;
+    color: #E8C5DD !important;
+    font-family: "VT323", monospace !important;
+    font-size: 1.18rem !important;
+    font-weight: 700 !important;
+    line-height: 1.05 !important;
+    letter-spacing: 1.1px !important;
+    text-transform: uppercase;
+    white-space: nowrap;
+}
+.cartcade-game-nav .cartcade-nav-actions {
+    gap: 9px !important;
+}
+.cartcade-game-nav .cartcade-nav-link {
+    min-height: 39px !important;
+    padding: 8px 12px !important;
+    border-radius: 2px !important;
+    font-family: "Pixelify Sans", sans-serif !important;
+    font-size: .9rem !important;
+    font-weight: 800 !important;
+    letter-spacing: .2px !important;
+    box-shadow: 3px 3px 0 rgba(8,4,18,.8) !important;
+}
+.cartcade-game-nav .cartcade-nav-coins {
+    min-height: 39px !important;
+    padding: 5px 9px !important;
+    border-radius: 2px !important;
+}
+/* Price Guess uses the exact same shared header component and sizing. */
+.price-guess-page .cartcade-game-nav {
+    position: relative !important;
+    top: auto !important;
+    right: auto !important;
+    left: auto !important;
+    flex: 0 0 auto !important;
+}
+@media (max-width: 980px) {
+    .site-header .navbar {
+        flex-wrap: wrap;
+        row-gap: 8px;
+        padding-block: 13px;
+    }
+    .site-header .nav-links {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+    }
+    .home-page .hero {
+        grid-template-columns: minmax(0, 1fr) minmax(260px, .78fr);
+    }
+    .home-page .product-grid {
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+}
+@media (max-width: 820px) {
+    .cartcade-game-nav {
+        min-height: 88px !important;
+        grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) !important;
+        grid-template-rows: auto auto !important;
+        grid-template-areas: "menu actions" "brand brand" !important;
+        row-gap: 7px !important;
+        column-gap: 8px !important;
+    }
+    .cartcade-game-nav .cartcade-nav-menu {
+        grid-area: menu !important;
+    }
+    .cartcade-game-nav .cartcade-nav-brand {
+        grid-area: brand !important;
+        justify-self: center !important;
+    }
+    .cartcade-game-nav .cartcade-nav-actions {
+        grid-area: actions !important;
+        justify-self: end !important;
+    }
+    .coin-catcher-page .game-hud,
+    .space-hopper-page .game-hud {
+        top: 112px !important;
+    }
+    .whack-a-mole-page .arcade-stage {
+        padding-top: 112px !important;
+    }
+    .home-page .hero {
+        grid-template-columns: 1fr;
+    }
+    .home-page .hero-content {
+        max-width: 760px;
+    }
+    .hero-showcase {
+        width: min(420px, 88%);
+    }
+    .home-page .flash-sale-strip {
+        align-items: stretch;
+    }
+    .home-page .sale-timer-wrap {
+        min-width: 190px;
+    }
+    .auth-page .auth-layout,
+    .auth-page .auth-register {
+        grid-template-columns: 1fr;
+        width: min(650px, 93%);
+        max-width: 650px;
+    }
+    .auth-page .auth-layout > .welcome-panel {
+        min-height: 250px;
+    }
+    .auth-page .auth-layout > .form-panel {
+        max-width: none;
+    }
+}
+@media (max-width: 640px) {
+    .home-page .hero {
+        padding: 28px 22px;
+    }
+    .home-page .hero h1 {
+        font-size: clamp(1.05rem, 5.2vw, 1.55rem);
+        line-height: 1.9;
+    }
+    .home-page .hero-content > p:not(.hero-tagline) {
+        font-size: 1rem;
+    }
+    .home-page .hero-actions {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+    .hero-showcase {
+        width: 86%;
+        min-width: 0;
+    }
+    .showcase-screen {
+        min-height: 190px;
+    }
+    .showcase-sticker-one {
+        right: -15px;
+    }
+    .showcase-sticker-two {
+        left: -19px;
+    }
+    .home-page .feature-section {
+        grid-template-columns: 1fr;
+    }
+    .home-page .flash-sale-strip {
+        flex-direction: column;
+    }
+    .home-page .sale-timer-wrap {
+        width: 100%;
+    }
+    .home-page .product-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+        gap: 12px;
+    }
+    .home-page .product-info {
+        padding: 11px;
+    }
+    .home-page .product-info h3 {
+        font-size: .86rem;
+    }
+    .home-page .section-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+    .home-page .rewards-content {
+        align-items: flex-start;
+    }
+    .home-page .rewards-actions {
+        width: 100%;
+        align-items: flex-start;
+    }
+    .shop-main .filters {
+        align-items: stretch;
+        flex-direction: column;
+    }
+    .shop-main .search-wrap {
+        width: 100%;
+        min-width: 0;
+    }
+    .shop-main .category-wrap {
+        width: 100%;
+        justify-content: space-between;
+    }
+    .shop-main .category-wrap select {
+        min-width: 0;
+        flex: 1;
+    }
+    .rewards-page .balance-card {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+    .rewards-page .reward-info-grid {
+        grid-template-columns: 1fr;
+    }
+    .cart-layout,
+    .order-layout {
+        grid-template-columns: 1fr !important;
+    }
+    .cart-sidebar,
+    #cart-section,
+    #voucher-section,
+    #cart-summary,
+    #customer-section,
+    #order-summary {
+        grid-column: 1 !important;
+        grid-row: auto !important;
+    }
+    .auth-page .auth-layout {
+        margin: 20px auto 26px;
+        gap: 15px;
+    }
+    .auth-page .auth-layout > .welcome-panel {
+        min-height: 210px;
+        padding: 25px 22px;
+    }
+    .auth-page .auth-layout > .form-panel {
+        padding: 24px 20px;
+    }
+    .auth-page .auth-register #registerForm {
+        grid-template-columns: 1fr;
+    }
+    .auth-page .auth-register #registerForm .form-message,
+    .auth-page .auth-register #registerForm .submit-button {
+        grid-column: 1;
+    }
+    .auth-page .welcome-panel h1 {
+        font-size: 1.15rem;
+    }
+    .auth-page .form-heading h2 {
+        font-size: .82rem;
+    }
+}
+@media (max-width: 480px) {
+    .site-header .navbar {
+        padding-inline: 12px;
+        gap: 8px;
+    }
+    .site-header .logo {
+        font-size: .68rem;
+    }
+    .site-header .nav-links {
+        gap: 12px;
+        font-size: .86rem;
+    }
+    .site-header .nav-actions {
+        gap: 7px;
+    }
+    .site-header .nav-actions a {
+        min-width: 34px;
+        min-height: 34px;
+        padding: 5px 7px;
+    }
+    .home-page .product-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+    .home-page .product-info h3 {
+        min-height: 0;
+    }
+    .cartcade-game-nav {
+        padding-inline: 8px !important;
+    }
+    .cartcade-game-nav .cartcade-nav-link {
+        min-height: 34px !important;
+        padding: 6px 7px !important;
+        font-size: .72rem !important;
+    }
+    .cartcade-game-nav .cartcade-nav-coin-label {
+        display: none;
+    }
+    .cartcade-game-nav .cartcade-nav-coins {
+        min-height: 34px !important;
+        padding: 4px 6px !important;
+    }
+    .cartcade-game-nav .cartcade-nav-brand {
+        gap: 6px !important;
+    }
+    .cartcade-game-nav .header-logo-svg,
+    .cartcade-game-nav .game-icon {
+        width: 30px !important;
+        height: 30px !important;
+    }
+    .cartcade-game-nav .game-logo-cart,
+    .cartcade-game-nav .game-logo-cade,
+    .cartcade-game-nav .logo-main,
+    .cartcade-game-nav .game-title .brand,
+    .cartcade-game-nav .brand {
+        font-size: .58rem !important;
+    }
+    .cartcade-game-nav .cartcade-nav-brand small,
+    .cartcade-game-nav .logo-sub,
+    .cartcade-game-nav .game-title > p {
+        font-size: 1rem !important;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .site-header .nav-links a::after,
+    .site-header .nav-actions a,
+    .auth-page .field input,
+    .home-page .hero .btn {
+        transition: none !important;
+    }
+}
+/* Keep password inputs and visibility controls side by side, never overlapping. */
+.auth-page .auth-layout .password-wrap {
+    position: relative;
+    width: 100%;
+    min-height: 48px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    overflow: hidden;
+    background: #160B2B;
+    border: 2px solid #60418A;
+    border-radius: 2px;
+}
+.auth-page .auth-layout .password-wrap:focus-within {
+    border-color: var(--cc-pink);
+    outline: 2px solid rgba(236, 72, 153, .17);
+    outline-offset: 1px;
+}
+.auth-page .auth-layout .password-wrap input {
+    flex: 1 1 auto;
+    width: 0;
+    min-width: 0;
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 0 !important;
+    border-radius: 0;
+    outline: 0 !important;
+    box-shadow: none !important;
+    background: transparent;
+}
+.auth-page .auth-layout button.password-toggle,
+.auth-page .auth-layout button.password-toggle:not(:disabled),
+.auth-page .auth-layout button.password-toggle:not(:disabled):hover {
+    position: static !important;
+    top: auto !important;
+    right: auto !important;
+    flex: 0 0 auto;
+    min-height: 36px;
+    margin: 0 8px 0 0;
+    padding: 5px 4px;
+    border: 0 !important;
+    border-radius: 0;
+    box-shadow: none !important;
+    transform: none !important;
+    translate: none !important;
+    color: var(--cc-gold);
+    background: transparent;
+    font-family: "Pixelify Sans", sans-serif;
+    font-size: .82rem;
+    font-weight: 800;
+}
+.auth-page .auth-layout button.password-toggle:hover {
+    color: #F6B8D7;
+}
+/* Mini-Games page: restore the full gold arcade theme without changing game behavior. */
+.games-page {
+    --bg-main: #1B1506;
+    --bg-card: #332707;
+    --bg-card-hover: #49370B;
+    --accent-purple: #A77B16;
+    --accent-pink: #FFD447;
+    --accent-gold: #FFE28A;
+    --text-main: #FFF9E8;
+    --text-muted: #E0D2A9;
+    --border-neon: #9B741F;
+    background: #1B1506;
+}
+.games-page .site-header,
+.games-page .site-footer {
+    background: #241044;
+    border-color: #6D28D9;
+}
+.games-page .site-header .nav-links a {
+    color: #C4B5D9;
+}
+.games-page .site-header .nav-links a:hover,
+.games-page .site-header .nav-links a:focus-visible {
+    color: #EC4899;
+}
+.games-page .site-header .nav-links a[href$="games.html"],
+.games-page .site-header .nav-links a[href$="games.html"]:hover,
+.games-page .site-header .nav-links a[href$="games.html"]:focus-visible {
+    color: #FFD447;
+}
+.games-page .logo .logo-cart {
+    color: #F8F4FF;
+}
+.games-page .logo .logo-cade {
+    color: #FFD447;
+}
+.games-page .game-library-heading {
+    background: linear-gradient(130deg, #4C390B, #76550D);
+    border: 3px solid #C89A27;
+    border-radius: 2px;
+    box-shadow: 6px 6px 0 rgba(12, 7, 24, .72);
+}
+.games-page .game-library-heading h1,
+.games-page .game-library-note h2 {
+    color: #FFE28A;
+}
+.games-page .game-library-heading > p:last-child,
+.games-page .game-library-note p:last-child {
+    color: #F0E2B8;
+}
+.games-page .section-label,
+.games-page .game-category,
+.games-page .game-balance-summary strong,
+.games-page .game-balance-summary a,
+.games-page .game-library-footer {
+    color: #FFE28A;
+}
+.games-page .game-balance-summary {
+    background: linear-gradient(115deg, #3B2D08, #57400B);
+    border: 2px solid #B2861C;
+    border-radius: 2px;
+    box-shadow: 4px 4px 0 rgba(12, 7, 24, .72);
+}
+.games-page .game-balance-summary span {
+    color: #F0E2B8;
+}
+.games-page .game-card {
+    background: linear-gradient(150deg, #3A2C08, #2B2107);
+    border: 2px solid #947019;
+    border-radius: 2px;
+    box-shadow: 5px 5px 0 rgba(12, 7, 24, .78);
+}
+.games-page .game-card-featured {
+    background: linear-gradient(150deg, #3A2C08, #2B2107);
+    border-color: #947019;
+}
+.games-page .game-number {
+    color: #F0E2B8;
+}
+.games-page .game-card h2 {
+    color: #FFF9E8;
+}
+.games-page .game-description {
+    color: #E0D2A9;
+}
+.games-page .game-art {
+    background: linear-gradient(135deg, #76550D, #B98316);
+    border: 1px solid #9B741F;
+    border-radius: 2px;
+}
+.games-page .game-art-coin {
+    background: linear-gradient(135deg, #76550D, #C28E18);
+}
+.games-page .game-status-available,
+.games-page .game-action.btn-primary {
+    color: #211704;
+    background: #FFD447;
+    border-color: #FFD447;
+}
+.games-page .game-action.btn-primary:hover {
+    color: #211704;
+    background: #FFE28A;
+    border-color: #FFE28A;
+}
+.games-page .game-card-coming-soon {
+    background: linear-gradient(145deg, #171205, #0F0B03);
+    border-color: #5C4613;
+    box-shadow: inset 0 0 0 1px rgba(255, 212, 71, .04), 5px 5px 0 rgba(5, 4, 2, .88);
+}
+.games-page .coming-soon-label {
+    color: #D8BF7D;
+    background: #241B08;
+    border-color: #8B681D;
+}
+.games-page .game-library-note {
+    background: linear-gradient(120deg, #4C390B, #76550D);
+    border: 2px solid #B2861C;
+    border-radius: 2px;
+    box-shadow: 6px 6px 0 rgba(12, 7, 24, .72);
+}
+.games-page .game-library-note .btn-secondary {
+    color: #211704;
+    background: #FFD447;
+    border-color: #FFD447;
+}
+.games-page .game-library-note .btn-secondary:hover {
+    color: #211704;
+    background: #FFE28A;
+    border-color: #FFE28A;
+}
+.games-page .game-grid > .game-card:hover,
+.games-page .game-grid > .game-card-featured:hover {
+    border-color: #FFD447;
+    box-shadow: 5px 5px 0 rgba(12, 7, 24, .78), 0 0 18px rgba(255, 212, 71, .12);
+}
+@media (max-width: 850px) {
+    .games-page .game-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+}
+@media (max-width: 600px) {
+    .games-page .game-grid {
+        grid-template-columns: 1fr;
+    }
+}
+/* FINAL GAME HEADER RESTORE: shared classic Cartcade layout */
+.cartcade-game-nav {
+    grid-template-columns: minmax(150px,1fr) auto minmax(270px,1fr) !important;
+    min-height: 82px !important;
+    padding: 9px clamp(14px,3vw,44px) !important;
+    border-radius: 0 !important;
+}
+.cartcade-game-nav .cartcade-nav-brand {
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 12px !important;
+    text-align: center !important;
+}
+.cartcade-game-nav .cartcade-nav-brand .header-logo-svg,
+.cartcade-game-nav .cartcade-nav-brand .game-icon {
+    display: block !important;
+    width: 48px !important;
+    height: 48px !important;
+    max-width: 48px !important;
+    object-fit: contain !important;
+    flex: 0 0 48px !important;
+}
+.cartcade-game-nav .cartcade-nav-brand .logo-text-group,
+.cartcade-game-nav .cartcade-nav-brand .game-title {
+    display: flex !important;
+    flex-direction: row !important;
+    flex-wrap: wrap !important;
+    align-items: baseline !important;
+    justify-content: center !important;
+    gap: 0 3px !important;
+    text-align: center !important;
+}
+.cartcade-game-nav .cartcade-nav-brand .logo-text-group small,
+.cartcade-game-nav .cartcade-nav-brand .game-title > p {
+    flex-basis: 100% !important;
+    margin-top: 3px !important;
+    text-align: center !important;
+}
+.cartcade-game-nav .game-logo-cart,
+.cartcade-game-nav .game-title .cart {
+    color: #F8F4FF !important;
+}
+.cartcade-game-nav .game-logo-cade,
+.cartcade-game-nav .game-title .cade {
+    color: #FFD447 !important;
+}
+.cartcade-game-nav .logo-main {
+    color: #F8F4FF !important;
+}
+.cartcade-game-nav .logo-main::after {
+    content: "";
+}
+.cartcade-game-nav .cartcade-nav-menu,
+.cartcade-game-nav .cartcade-nav-rewards,
+.cartcade-game-nav .cartcade-nav-coins {
+    border-radius: 0 !important;
+}
+/* Pixel arcade corners: remove accidental rounded outlines on game and shop UI. */
+.games-page .game-card, .games-page .game-art, .games-page .game-action,
+.games-page .game-balance-summary, .games-page .game-library-note,
+.cartcade-game-nav *, .cartcade-game-nav {
+    border-radius: 0 !important;
+}
+@media (max-width:820px) {
+    .cartcade-game-nav {
+        grid-template-columns: minmax(0,1fr) minmax(0,1fr) !important;
+    }
+    .cartcade-game-nav .cartcade-nav-brand {
+        grid-column: 1 / -1 !important;
+        grid-row: 2 !important;
+    }
+    .cartcade-game-nav .cartcade-nav-menu {
+        grid-column: 1 !important;
+        grid-row: 1 !important;
+    }
+    .cartcade-game-nav .cartcade-nav-actions {
+        grid-column: 2 !important;
+        grid-row: 1 !important;
+    }
+    .cartcade-game-nav .cartcade-nav-brand .header-logo-svg,
+ .cartcade-game-nav .cartcade-nav-brand .game-icon {
+        width: 36px !important;
+        height: 36px !important;
+        flex-basis: 36px !important;
+    }
+}
+/* Restore the site's original sharp pixel-corner treatment on common UI surfaces. */
+.site-header, .site-footer, .site-header a, .site-footer a,
+.home-page .hero, .home-page .product-card, .home-page .deal-card,
+.auth-page .auth-card, .auth-page .auth-panel, .auth-page input, .auth-page button,
+.products-page .product-card, .product-card, .product-detail-card,
+.cart-panel, .checkout-panel, .account-card, .rewards-page .info-card,
+.admin-card, .admin-panel, .modal-content, .form-control,
+button, input, select, textarea, .btn, .badge, .pill, .tag {
+    border-radius: 0 !important;
+}
+/* FINAL CONSISTENCY FIXES: storefront navigation, cart badge, game cards and game buttons. */
+.site-header .nav-links a:hover,
+.site-header .nav-links a.active {
+    color: var(--cc-pink) !important;
+}
+.site-header .nav-links a[href$="games.html"]:hover,
+.site-header .nav-links a[href$="games.html"]:focus-visible,
+.games-page .site-header .nav-links a[href$="games.html"] {
+    color: var(--cc-gold) !important;
+}
+.site-header .nav-links a::after {
+    background: var(--cc-pink) !important;
+}
+.site-header .nav-links a:hover::after,
+.site-header .nav-links a.active::after {
+    background: var(--cc-pink) !important;
+}
+.site-header .nav-links a[href$="games.html"]:hover::after,
+.site-header .nav-links a[href$="games.html"]:focus-visible::after,
+.games-page .site-header .nav-links a[href$="games.html"]::after {
+    background: var(--cc-gold) !important;
+}
+.site-footer .footer-links a:hover,
+.site-footer .footer-links a:focus-visible {
+    color: var(--cc-pink) !important;
+}
+.site-footer .footer-links a[href$="games.html"]:hover,
+.site-footer .footer-links a[href$="games.html"]:focus-visible {
+    color: var(--cc-gold) !important;
+}
+/* Keep the cart icon clean; only the small quantity badge carries color. */
+.site-header .nav-actions a.cart-link,
+.site-header .nav-actions a.cart-link:hover,
+.site-header .nav-actions a.cart-link:focus-visible {
+    min-width: 38px !important;
+    padding: 6px 7px !important;
+    color: var(--cc-text) !important;
+    background: transparent !important;
+    border: 0 !important;
+    box-shadow: none !important;
+}
+.site-header .cart-link .cart-icon {
+    display: inline-block;
+    line-height: 1;
+}
+.site-header .cart-link .cart-count {
+    min-width: 17px !important;
+    width: auto !important;
+    height: 17px !important;
+    margin-left: 1px !important;
+    padding: 0 3px !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    color: #FFFFFF !important;
+    background: var(--cc-pink) !important;
+    border: 1px solid #F7A6D0 !important;
+    border-radius: 0 !important;
+    box-shadow: none !important;
+    font-family: "VT323", monospace !important;
+    font-size: 15px !important;
+    line-height: 1 !important;
+}
+.site-header .cart-link .cart-count strong {
+    color: inherit !important;
+    background: transparent !important;
+    font: inherit !important;
+}
+.site-header .nav-actions a.cart-link:hover .cart-count {
+    color: #FFFFFF !important;
+    background: var(--cc-pink) !important;
+    border-color: #F7A6D0 !important;
+}
+/* Every game card shares the same idle border; gold appears only on hover. */
+.games-page .game-card-featured {
+    border-color: #947019 !important;
+    box-shadow: 5px 5px 0 rgba(12, 7, 24, .78) !important;
+}
+.games-page .game-grid > .game-card:hover,
+.games-page .game-grid > .game-card-featured:hover {
+    border-color: var(--cc-gold) !important;
+}
+/* Flash Sale Frenzy's start and results menu buttons use the same square pixel edges. */
+.flash-sale-page .start-buttons a,
+.flash-sale-page .start-buttons button,
+.flash-sale-page .start-secondary-buttons a,
+.flash-sale-page .start-secondary-buttons button,
+.flash-sale-page .results-buttons a,
+.flash-sale-page .results-buttons button,
+.flash-sale-page #mainMenuButton,
+.flash-sale-page #rewardsButton2,
+.flash-sale-page .main-btn {
+    border-radius: 0 !important;
+}
+/* Sticky storefront header: compact to the Cartcade mark after scrolling. */
+.site-header {
+    position: sticky !important;
+    top: 0;
+    z-index: 1000;
+    transition: box-shadow .18s ease, border-color .18s ease;
+}
+.site-header .navbar {
+    transition: min-height .18s ease, padding .18s ease;
+}
+.site-header .logo::before {
+    transition: width .18s ease, height .18s ease, margin .18s ease;
+}
+.site-header.is-compact {
+    border-bottom-color: var(--cc-gold);
+    box-shadow: 0 5px 0 rgba(10, 4, 20, .72);
+}
+.site-header.is-compact .navbar {
+    min-height: 58px;
+}
+.site-header.is-compact .logo {
+    gap: 0;
+    font-size: 0;
+    line-height: 0;
+}
+.site-header.is-compact .logo::before {
+    width: 44px;
+    height: 39px;
+    flex-basis: 44px;
+    margin-right: 0;
+}
+.site-header.is-compact .logo .logo-cart,
+.site-header.is-compact .logo .logo-cade {
+    display: none;
+}
+.site-header.is-compact .nav-links a {
+    min-height: 36px;
+}
+
+/* Compact navigation keeps icon controls compact as the wordmark changes to the mark. */
+.site-header.is-compact .nav-actions a {
+    min-width: 34px;
+    min-height: 34px;
+}
+
+/* Rewards achievements use crisp SVG line icons instead of emoji glyphs. */
+.rewards-page .achievement-icon {
+    width: 42px;
+    height: 42px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--cc-gold);
+    background: #32165A;
+    border: 1px solid #6D28D9;
+}
+.rewards-page .achievement-icon svg {
+    width: 25px;
+    height: 25px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.8;
+    stroke-linecap: square;
+    stroke-linejoin: miter;
+}
+.rewards-page .achievement-card.unlocked .achievement-icon {
+    color: var(--cc-pink);
+    border-color: var(--cc-pink);
+}
+.rewards-page .info-icon {
+    border-radius: 0 !important;
+}
+.pixel-gift-mark {
+    display: inline-flex;
+    width: 1.5em;
+    height: 1.5em;
+    align-items: center;
+    justify-content: center;
+    color: var(--cc-gold);
+    border: 2px solid currentColor;
+    font-family: "Press Start 2P", monospace;
+    font-size: .68em;
+    vertical-align: middle;
+}
+
+/* Start panel refinement: align with the other Cartcade arcade overlays. */
+.flash-sale-page .start-content {
+    width: min(31rem, 100%);
+    max-height: min(92%, 44rem);
+    overflow-y: auto;
+    padding: clamp(1.2rem, 3vw, 1.8rem) clamp(1.1rem, 3.2vw, 2rem);
+    background: linear-gradient(180deg, #352052 0%, #241044 100%);
+    border: 2px solid var(--game-gold);
+    box-shadow: 7px 7px 0 rgba(12, 7, 24, .82), 0 0 22px rgba(255, 212, 92, .12);
+    text-align: center;
+}
+.flash-sale-page .start-logo {
+    width: 4.75rem;
+    height: 4.75rem;
+    margin: 0 auto .8rem;
+    image-rendering: pixelated;
+    filter: drop-shadow(4px 4px 0 rgba(12, 7, 24, .55));
+}
+.flash-sale-page .start-content .eyebrow {
+    margin: 0 0 .7rem;
+    color: var(--game-gold);
+    font-family: var(--font-retro);
+    font-size: 1.35rem;
+    letter-spacing: .16rem;
+}
+.flash-sale-page .start-content h2,
+.flash-sale-page .start-content .start-game-title {
+    margin: 0;
+    color: var(--game-gold);
+    font-size: clamp(.78rem, 2vw, .95rem);
+    line-height: 1.8;
+    text-shadow: 3px 3px 0 rgba(12, 7, 24, .55);
+}
+.flash-sale-page .start-description {
+    max-width: 26rem;
+    margin: .9rem auto 1.1rem;
+    color: var(--game-muted);
+    font-size: .9rem;
+    line-height: 1.6;
+    letter-spacing: 0;
+}
+.flash-sale-page .start-instructions {
+    margin: 0 0 1.1rem;
+    padding: .85rem 1rem;
+    background: #160D2B;
+    border: 1px solid #8054B5;
+    box-shadow: inset 0 0 0 2px rgba(109, 40, 217, .18);
+}
+.flash-sale-page .start-instructions h3 {
+    margin: 0 0 .55rem;
+    color: var(--game-gold);
+    font-family: var(--font-retro);
+    font-size: 1.35rem;
+    letter-spacing: .1rem;
+}
+.flash-sale-page .start-instructions p {
+    margin: .25rem 0;
+    color: var(--game-description);
+    font-size: .78rem;
+    line-height: 1.5;
+}
+.flash-sale-page .start-buttons {
+    gap: .75rem;
+}
+.flash-sale-page .start-buttons #startButton {
+    min-height: 3.15rem;
+    padding: .85rem 1rem;
+    color: #211432;
+    background: var(--game-gold);
+    border: 2px solid #FFE69A;
+    box-shadow: 4px 4px 0 #A8781B;
+    font-size: .62rem;
+    letter-spacing: .02rem;
+}
+.flash-sale-page .start-buttons #startButton:hover {
+    color: #211432;
+    background: #FFE69A;
+    border-color: #FFF0BF;
+}
+.flash-sale-page .start-secondary-buttons {
+    gap: .75rem;
+}
+.flash-sale-page .start-secondary-buttons a {
+    min-height: 2.8rem;
+    padding: .7rem .55rem;
+    color: var(--game-gold);
+    background: #211432;
+    border: 2px solid #8054B5;
+    box-shadow: 3px 3px 0 rgba(12, 7, 24, .72);
+    font-size: .52rem;
+}
+.flash-sale-page .start-secondary-buttons a:hover {
+    color: #211432;
+    background: var(--game-gold);
+    border-color: var(--game-gold);
+}
+.flash-sale-page .start-footer {
+    margin: .9rem 0 0;
+    color: #E7D7F6;
+    font-family: var(--font-retro);
+    font-size: 1.35rem;
+    letter-spacing: .06rem;
+}
+@media (max-width: 480px) {
+    .flash-sale-page .start-content {
+        width: min(100%, 25rem);
+        padding: 1rem .85rem;
+    }
+    .flash-sale-page .start-secondary-buttons a {
+        font-size: .46rem;
+    }
+}
+
+

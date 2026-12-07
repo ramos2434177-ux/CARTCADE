@@ -1,0 +1,621 @@
+body.whack-a-mole-page {
+    background: radial-gradient(circle at 50% 28%, #7a32a1 0%, rgba(103, 41, 136, 0) 55%),
+        linear-gradient(180deg, #170D1C 0%, #2A142A 70%, #40203A 100%);
+    overflow-x: hidden;
+    overflow-y: auto;
+}
+.whack-a-mole-page .header-logo-svg,
+.whack-a-mole-page .overlay-logo-svg {
+    image-rendering: pixelated;
+}
+/* ================= OVERLAY FIXES ================= */
+/* Violet start / game-over panel, matching Carcaz's colours. */
+body.whack-a-mole-page.coin-catcher-page .game-overlay {
+    background: rgba(18, 7, 38, 0.88);
+}
+body.whack-a-mole-page.coin-catcher-page .overlay-content {
+    background: linear-gradient(180deg, #4B2390 0%, #2B1650 100%);
+    border-color: #a855f7;
+    box-shadow: 0 0 40px rgba(168, 85, 247, 0.35);
+}
+body.whack-a-mole-page.coin-catcher-page .game-instructions {
+    background: #1B0C38;
+    border-color: #7e2fd0;
+}
+body.whack-a-mole-page.coin-catcher-page .game-instructions kbd {
+    background: #3A1B6E;
+    border-color: #a855f7;
+}
+body.whack-a-mole-page.coin-catcher-page .menu-button {
+    background: #3A1B6E;
+    border-color: #7e2fd0;
+}
+/* The start screen picture is the Carcaz-whacked SVG instead of the pig logo. */
+.whack-a-mole-page .overlay-pig {
+    width: auto;
+    height: auto;
+}
+.whack-a-mole-page .overlay-whack-art {
+    display: block;
+    width: min(96px, 30vw);
+    height: auto;
+    aspect-ratio: 1 / 1;
+    margin: 0 auto;
+}
+/* Lets the [hidden] attribute hide the overlay even though it uses display:flex. */
+body.whack-a-mole-page .game-overlay[hidden] {
+    display: none !important;
+}
+/* Lets the "\n" line breaks in the final score text show up. */
+.whack-a-mole-page #overlayMessage {
+    white-space: pre-line;
+}
+/* ================= ARCADE CABINET ================= */
+.arcade-stage {
+    --board-h: clamp(260px, calc(105vh - 480px), 820px);
+    --board-w: max(320px, calc(100vw - 2in - 2in - 100px));
+    --gap: clamp(6px, 1.2vw, 16px);
+    padding: 84px 12px 16px;
+    display: flex;
+    justify-content: center;
+}
+.arcade-cabinet {
+    width: min(98vw, calc(var(--board-w) + 100px));
+    padding: 14px;
+    background: linear-gradient(180deg, #3A2A5E 0%, #241044 100%);
+    border: 6px solid #42385E;
+    border-radius: 22px 22px 10px 10px;
+    box-shadow: inset 0 0 0 3px #635477,
+        0 0 0 4px #170D1C,
+        0 0 50px rgba(241, 138, 177, 0.22);
+}
+.cabinet-marquee {
+    position: relative;
+    margin-bottom: 8px;
+    padding: 18px 10px;
+    text-align: center;
+    background: linear-gradient(180deg, #5B2BA0, #2B1650);
+    border: 4px solid #FFC857;
+    border-radius: 12px;
+}
+.cabinet-marquee::before,
+.cabinet-marquee::after {
+    content: "";
+    position: absolute;
+    left: 10px;
+    right: 10px;
+    height: 10px;
+    background: radial-gradient(circle, #FFF0A8 0 2px, transparent 3px) 0 0 / 22px 10px repeat-x;
+    animation: bulbBlink 1.2s steps(1) infinite;
+}
+.cabinet-marquee::before {
+    top: 4px;
+}
+.cabinet-marquee::after {
+    bottom: 4px;
+    background-position: 11px 0;
+    animation-delay: -0.6s;
+}
+.marquee-title {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    color: #FFE28A;
+    font-family: "Press Start 2P", monospace;
+    font-size: clamp(0.58rem, 2.4vw, 0.95rem);
+    line-height: 1.6;
+    text-shadow: 3px 3px 0 #170D1C;
+}
+.marquee-whack-art {
+    flex: none;
+    width: clamp(36px, 7vw, 60px);
+    height: auto;
+    aspect-ratio: 1 / 1;
+}
+@keyframes bulbBlink {
+    0%, 49% {
+        opacity: 1;
+    }
+    50%, 100% {
+        opacity: 0.3;
+    }
+}
+.cabinet-screen {
+    padding: 10px;
+    background: #0D0610;
+    border-radius: 12px;
+    box-shadow: inset 0 0 0 2px #635477,
+        inset 0 0 24px rgba(168, 85, 247, 0.25);
+}
+body.whack-a-mole-page .game-hud {
+    position: static !important;
+    top: auto !important;
+    right: auto !important;
+    bottom: auto !important;
+    left: auto !important;
+    transform: none !important;
+    width: 100% !important;
+    max-width: none !important;
+    margin: 0 0 8px !important;
+    gap: 8px;
+}
+body.whack-a-mole-page .hud-card {
+    flex: 1;
+    min-width: 0;
+    padding: 7px 8px;
+    gap: 4px;
+    background: #64337c;
+    border-color: #635477;
+    box-shadow: none;
+}
+.playfield {
+    padding: 16px;
+    background-color: #1D1022;
+    background-image: linear-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+    background-size: 16px 16px;
+    border: 4px solid #635477;
+    border-radius: 8px;
+    box-shadow: inset 0 0 30px rgba(0, 0, 0, 0.6);
+}
+.cabinet-panel {
+    margin-top: 8px;
+    padding: 10px 14px;
+    display: grid;
+    grid-template-columns: 1fr auto 1fr;
+    /* left | centre | right */
+    align-items: center;
+    gap: 12px;
+    background: linear-gradient(180deg, #42385E, #2B2145);
+    border-top: 3px solid #635477;
+    border-radius: 10px;
+}
+.coin-slot-box {
+    justify-self: start;
+    align-self: stretch;
+    padding: 6px 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background: #1a233c;
+    border: 3px solid #635477;
+    border-radius: 8px;
+}
+.insert-coin {
+    color: #FFC857;
+    font-family: "VT323", monospace;
+    font-size: 1.1rem;
+    letter-spacing: 1px;
+    line-height: 1;
+    animation: insertBlink 1.4s steps(1) infinite;
+}
+@keyframes insertBlink {
+    0%, 59% {
+        opacity: 1;
+    }
+    60%, 100% {
+        opacity: 0.25;
+    }
+}
+.coin-slot {
+    width: 44px;
+    height: 8px;
+    background: #000;
+    border-radius: 2px;
+    box-shadow: 0 0 0 3px #FFC857, 0 0 10px rgba(255, 200, 87, 0.6);
+}
+/* BEST score box: same look as the coin slot box, in the middle of the panel. */
+.best-box {
+    justify-self: center;
+    align-self: stretch;
+    min-width: 96px;
+    padding: 6px 12px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    background: #1a233c;
+    border: 3px solid #635477;
+    border-radius: 8px;
+}
+.best-label {
+    color: #FFC857;
+    font-family: "VT323", monospace;
+    font-size: 1.1rem;
+    letter-spacing: 1px;
+    line-height: 1;
+}
+.best-value {
+    color: #FFF0A8;
+    font-family: "Press Start 2P", monospace;
+    font-size: 0.8rem;
+    line-height: 1;
+    text-shadow: 2px 2px 0 #170D1C;
+}
+.panel-note {
+    justify-self: end;
+    color: #E0BED0;
+    font-family: "VT323", monospace;
+    font-size: 1.05rem;
+    letter-spacing: 1px;
+    line-height: 1.1;
+    text-align: center;
+}
+/* ================= BOARD ================= */
+.hole-board {
+    --columns: 4;
+    --rows: 4;
+    --hole-h: calc((var(--board-h) - (var(--rows) - 1) * var(--gap)) / var(--rows));
+    width: var(--board-w);
+    height: var(--board-h);
+    margin: 0 auto;
+    display: grid;
+    grid-template-columns: repeat(var(--columns), minmax(0, 1fr));
+    grid-template-rows: repeat(var(--rows), minmax(0, 1fr));
+    gap: var(--gap);
+    cursor: var(--board-cursor, pointer);
+}
+/* ================= HOLES ================= */
+.hole {
+    position: relative;
+    width: 100%;
+    height: 100%;
+    min-height: 0;
+    padding: 0;
+    overflow: visible;
+    background: transparent;
+    border: 0;
+    border-radius: 12px;
+    cursor: inherit;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: manipulation;
+    user-select: none;
+}
+.hole:focus-visible {
+    outline: 3px solid var(--game-gold);
+    outline-offset: 2px;
+}
+.hole-pit {
+    position: absolute;
+    left: 50%;
+    width: min(84%, calc(var(--hole-h) * 2.6));
+    transform: translateX(-50%);
+    bottom: 8%;
+    height: 30%;
+    background: #0D0610;
+    border-radius: 50%;
+    box-shadow: 0 6px 0 #635477, 0 0 0 5px #4524a1;
+}
+.hole-window {
+    position: absolute;
+    top: -30%;
+    left: 0;
+    right: 0;
+    bottom: 23%;
+    overflow: hidden;
+    pointer-events: none;
+}
+.pig {
+    position: absolute;
+    left: 50%;
+    bottom: 0;
+    width: calc(var(--hole-h) * 1.15);
+    transform: translate(-50%, 105%);
+    transition: transform 0.14s ease-out;
+    transform-origin: 50% 100%;
+}
+/* Carcaz's canvas is 15 pixels wide (13 + the outline) instead of 14,
+   so he is a little wider here to stay the same size as before. */
+.hole:not(.is-piggy) .pig {
+    width: calc(var(--hole-h) * 1.23);
+}
+.pig canvas {
+    width: 100%;
+    height: auto;
+    display: block;
+    image-rendering: pixelated;
+    /* Soft shadow for both Carcaz and Piggy (it follows the outline). */
+    filter: drop-shadow(3px 3px 0 rgba(0, 0, 0, 0.28));
+}
+.hole.up .pig {
+    transform: translate(-50%, 0);
+    animation: pigPop 0.4s ease-out;
+}
+@keyframes pigPop {
+    0% {
+        transform: translate(-50%, 105%) scale(0.9, 1.1);
+    }
+    50% {
+        transform: translate(-50%, -12%) scale(0.94, 1.08);
+    }
+    70% {
+        transform: translate(-50%, 4%) scale(1.08, 0.92);
+    }
+    85% {
+        transform: translate(-50%, -3%) scale(0.98, 1.03);
+    }
+    100% {
+        transform: translate(-50%, 0) scale(1, 1);
+    }
+}
+.hole.hit .pig {
+    transform: translate(-50%, 22%);
+    filter: brightness(1.1);
+    animation: pigHit 0.42s ease-out;
+}
+@keyframes pigHit {
+    0% {
+        transform: translate(-50%, 0) scale(1.2, 0.75);
+        filter: brightness(2);
+    }
+    35% {
+        transform: translate(-50%, -16%) scale(0.9, 1.15);
+        filter: brightness(1.5);
+    }
+    65% {
+        transform: translate(-50%, 6%) scale(1.1, 0.9);
+        filter: brightness(1.2);
+    }
+    100% {
+        transform: translate(-50%, 22%) scale(1, 1);
+        filter: brightness(1.1);
+    }
+}
+/* ================= SHINE BURST ================= */
+.hole-shine {
+    --spark-distance: calc(var(--hole-h) * 0.6);
+    position: absolute;
+    top: 38%;
+    left: 50%;
+    z-index: 2;
+    width: 0;
+    height: 0;
+    pointer-events: none;
+}
+.hole-shine::before {
+    content: "";
+    position: absolute;
+    left: calc(var(--hole-h) * -0.6);
+    top: calc(var(--hole-h) * -0.6);
+    width: calc(var(--hole-h) * 1.2);
+    height: calc(var(--hole-h) * 1.2);
+    background: radial-gradient(circle, rgba(255, 240, 168, 0.9) 0%, rgba(255, 200, 87, 0.45) 40%, rgba(255, 200, 87, 0) 70%);
+    border-radius: 50%;
+    animation: shineGlow 0.45s ease-out forwards;
+}
+.spark {
+    position: absolute;
+    left: -3px;
+    top: -3px;
+    width: 6px;
+    height: 6px;
+    background: #FFF0A8;
+    animation: sparkFly 0.5s ease-out forwards;
+}
+.spark-big {
+    left: -4px;
+    top: -4px;
+    width: 8px;
+    height: 8px;
+    background: #FFC857;
+}
+@keyframes shineGlow {
+    from {
+        opacity: 1;
+        transform: scale(0.4);
+    }
+    to {
+        opacity: 0;
+        transform: scale(1.4);
+    }
+}
+@keyframes sparkFly {
+    from {
+        opacity: 1;
+        transform: translate(0, 0) scale(1);
+    }
+    to {
+        opacity: 0;
+        transform: translate(calc(var(--spark-distance) * var(--mx)), calc(var(--spark-distance) * var(--my))) scale(0.3);
+    }
+}
+/* ================= SCORE POPUP ================= */
+.hole-float {
+    position: absolute;
+    top: 14%;
+    left: 50%;
+    z-index: 2;
+    color: var(--game-gold);
+    font-family: "Press Start 2P", monospace;
+    font-size: 0.8rem;
+    text-shadow: 2px 2px 0 #170D1C;
+    pointer-events: none;
+    animation: holeFloat 0.6s ease-out forwards;
+}
+@keyframes holeFloat {
+    from {
+        opacity: 1;
+        transform: translate(-50%, 0);
+    }
+    to {
+        opacity: 0;
+        transform: translate(-50%, -34px);
+    }
+}
+/* ================= SMALL SCREENS ================= */
+@media (max-width: 600px) {
+    .arcade-stage {
+        padding-top: 74px;
+        --board-w: calc(94vw - 112px);
+        --board-h: var(--board-w);
+    }
+    .cabinet-panel {
+        padding: 8px 10px;
+        gap: 8px;
+    }
+    .panel-note {
+        display: none;
+    }
+    .playfield {
+        padding: 10px;
+    }
+    .hole-float {
+        font-size: 0.65rem;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .pig {
+        transition: none;
+    }
+    .hole.up .pig,
+    .hole.hit .pig {
+        animation: none;
+    }
+    .hole-shine {
+        display: none;
+    }
+    .hole-float {
+        animation: none;
+        opacity: 0;
+    }
+}
+/* ================= BIG HAMMER ================= */
+.hammer {
+    --hammer-size: clamp(90px, 15vw, 124px);
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 4;
+    width: var(--hammer-size);
+    height: var(--hammer-size);
+    margin-left: calc(var(--hammer-size) / -2);
+    margin-top: calc(var(--hammer-size) * -0.3);
+    opacity: 0;
+    pointer-events: none;
+    will-change: transform;
+}
+.hammer.show {
+    opacity: 1;
+}
+.hammer-art {
+    width: 100%;
+    height: 100%;
+    transform-origin: 50% 30%;
+    transform: rotate(-30deg);
+}
+.hammer-art canvas {
+    width: 100%;
+    height: 100%;
+    display: block;
+    image-rendering: pixelated;
+    filter: drop-shadow(3px 3px 0 rgba(0, 0, 0, 0.3));
+}
+.hammer-art.swing {
+    animation: hammerSwing 0.2s ease-out;
+}
+@keyframes hammerSwing {
+    0% {
+        transform: rotate(-30deg);
+    }
+    40% {
+        transform: rotate(18deg) scale(0.92);
+    }
+    100% {
+        transform: rotate(-30deg);
+    }
+}
+.hammer-active .hole-board,
+.hammer-active .hole {
+    cursor: none;
+}
+@media (prefers-reduced-motion: reduce) {
+    .hammer-art.swing {
+        animation: none;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .cabinet-marquee::before,
+    .cabinet-marquee::after,
+    .insert-coin {
+        animation: none;
+    }
+}
+/* ================= PIGGY ================= */
+.hole.hit.is-piggy .pig {
+    transform: translate(-50%, 22%);
+    filter: brightness(1.1) drop-shadow(0 0 4px #FF3B5C);
+    animation: piggyHit 0.5s ease-out;
+}
+@keyframes piggyHit {
+    0% {
+        transform: translate(-50%, 0) scale(1.2, 0.75);
+        filter: brightness(1.6) drop-shadow(0 0 10px #FF3B5C);
+    }
+    15% {
+        transform: translate(calc(-50% - 9px), -6%) scale(0.95, 1.08);
+    }
+    30% {
+        transform: translate(calc(-50% + 9px), -6%) scale(1, 1);
+    }
+    45% {
+        transform: translate(calc(-50% - 7px), 0);
+        filter: brightness(1.4) drop-shadow(0 0 8px #FF3B5C);
+    }
+    60% {
+        transform: translate(calc(-50% + 7px), 6%);
+    }
+    80% {
+        transform: translate(-50%, 14%);
+    }
+    100% {
+        transform: translate(-50%, 22%) scale(1, 1);
+        filter: brightness(1.1) drop-shadow(0 0 4px #FF3B5C);
+    }
+}
+/* Red "-1" floating up. */
+.hole-float.lose {
+    color: #FF6B8A;
+}
+.hole-shine.ouch::before {
+    background: radial-gradient(circle, rgba(255, 143, 163, 0.9) 0%, rgba(224, 36, 94, 0.45) 40%, rgba(224, 36, 94, 0) 70%);
+}
+.hole-shine.ouch .spark {
+    background: #FF8FA3;
+}
+.hole-shine.ouch .spark-big {
+    background: #E0245E;
+}
+.hud-card.lose-flash {
+    animation: loseFlash 0.45s ease-out;
+}
+@keyframes loseFlash {
+    0% {
+        transform: translateX(0);
+        border-color: #FF3B5C;
+        background: #5C0A24;
+    }
+    20% {
+        transform: translateX(-5px);
+    }
+    40% {
+        transform: translateX(5px);
+    }
+    60% {
+        transform: translateX(-3px);
+    }
+    100% {
+        transform: translateX(0);
+        border-color: #635477;
+        background: #170D1C;
+    }
+}
+@media (prefers-reduced-motion: reduce) {
+    .hole.hit.is-piggy .pig,
+    .hud-card.lose-flash {
+        animation: none;
+    }
+}

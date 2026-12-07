@@ -1,0 +1,603 @@
+/* ================= GLOBAL STYLES ================= */
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&family=Poppins:wght@400;500;600;700&display=swap');
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+:root {
+    --bg-main: #160B2B;
+    --bg-card: #241044;
+    --accent-purple: #A855F7;
+    --accent-pink: #EC4899;
+    --accent-gold: #FFD447;
+    --text-main: #F8F4FF;
+    --text-muted: #C4B5D9;
+    --border-neon: #6D28D9;
+    --font-heading: "Press Start 2P", monospace;
+    --font-label: "VT323", monospace;
+    --font-body: "Poppins", Arial, sans-serif;
+}
+body {
+    font-family: var(--font-body);
+    color: var(--text-main);
+    background-color: var(--bg-main);
+}
+a {
+    text-decoration: none;
+    color: inherit;
+}
+/* ================= HEADER ================= */
+.site-header {
+    background-color: var(--bg-card);
+    border-bottom: 1px solid var(--border-neon);
+}
+.navbar {
+    width: min(1100px, 92%);
+    min-height: 75px;
+    margin: 0 auto;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+}
+.auth-brand {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+}
+.logo {
+    font-family: var(--font-heading);
+    font-size: 1.5rem;
+    font-weight: bold;
+    color: var(--text-main);
+    letter-spacing: 1px;
+}
+/* ================= BUTTONS ================= */
+.btn {
+    display: inline-block;
+    padding: 10px 18px;
+    border-radius: 8px;
+    font-weight: bold;
+    transition: 0.2s ease;
+}
+.btn-secondary {
+    background-color: var(--accent-pink);
+    color: var(--text-main);
+}
+.btn-secondary:hover {
+    background-color: var(--accent-purple);
+    color: var(--text-main);
+}
+/* ================= LOGIN / REGISTER LAYOUT ================= */
+.auth-layout {
+    width: min(1100px, 92%);
+    max-width: 900px;
+    margin: 32px auto 55px;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 24px;
+    align-items: stretch;
+    font-size: 0.85rem;
+    line-height: 1.6;
+}
+/* Wider registration layout */
+.auth-register {
+    max-width: 1100px;
+    /* Give the form more space than the welcome panel */
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    gap: 28px;
+}
+/* ================= LEFT WELCOME PANEL ================= */
+.welcome-panel {
+    background-color: var(--bg-card);
+    border-radius: 18px;
+    padding: 60px 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+.section-label {
+    color: var(--accent-gold);
+    font-family: var(--font-heading);
+    font-size: 1rem;
+    font-weight: bold;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+.welcome-panel h1 {
+    font-family: var(--font-heading);
+    font-size: clamp(1.6rem, 4vw, 2.5rem);
+    line-height: 1.3;
+    margin: 16px 0;
+    color: var(--accent-gold);
+}
+.welcome-copy {
+    color: var(--text-main);
+    line-height: 1.6;
+}
+.panel-footer {
+    margin-top: 28px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-family: var(--font-label);
+    font-size: 1.2rem;
+    color: var(--text-muted);
+}
+.footer-line {
+    width: 40px;
+    height: 2px;
+    background-color: var(--accent-pink);
+    flex-shrink: 0;
+}
+/* ================= RIGHT FORM PANEL ================= */
+.form-panel {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-neon);
+    border-radius: 16px;
+    padding: 36px;
+    min-width: 0;
+}
+/* Keep enough padding on the registration panel */
+.auth-register .form-panel {
+    padding: 36px;
+}
+.form-heading {
+    margin-bottom: 24px;
+}
+.form-heading h2 {
+    font-family: var(--font-heading);
+    font-size: 1.1rem;
+    line-height: 1.5;
+    margin: 10px 0 8px;
+}
+.form-heading p {
+    color: var(--text-muted);
+}
+/* ================= FORM FIELDS ================= */
+.field {
+    margin-bottom: 16px;
+    min-width: 0;
+}
+.field label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 500;
+    color: var(--text-muted);
+}
+.field input {
+    display: block;
+    width: 100%;
+    min-width: 0;
+    padding: 12px 14px;
+    font-family: var(--font-body);
+    font-size: 1rem;
+    color: var(--text-main);
+    background-color: var(--bg-main);
+    border: 1px solid var(--border-neon);
+    border-radius: 8px;
+}
+.field input:focus {
+    outline: none;
+    border-color: var(--accent-pink);
+}
+/* ================= PASSWORD TOGGLE ================= */
+.password-wrap {
+    position: relative;
+    width: 100%;
+}
+.password-wrap input {
+    padding-right: 65px;
+}
+.password-toggle {
+    position: absolute;
+    right: 12px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-family: var(--font-label);
+    font-size: 1.2rem;
+    color: var(--accent-gold);
+    z-index: 1;
+}
+/* ================= REGISTER FORM TWO-COLUMN LAYOUT ================= */
+/* Username and email: first row
+   Password and confirm password: second row */
+.auth-register #registerForm {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 18px;
+    row-gap: 2px;
+    width: 100%;
+}
+.auth-register #registerForm .field {
+    width: 100%;
+    min-width: 0;
+    margin-bottom: 12px;
+}
+/* Message and create account button use the full width */
+.auth-register #registerForm .form-message,
+.auth-register #registerForm .submit-button {
+    grid-column: 1 / -1;
+}
+/* ================= FORM MESSAGE ================= */
+.form-message {
+    margin-bottom: 14px;
+    color: #4ADE80;
+    font-weight: 500;
+}
+.form-message.error {
+    color: #FF6B8A;
+}
+.form-message[hidden] {
+    display: none;
+}
+/* ================= SUBMIT BUTTON ================= */
+.submit-button {
+    width: 100%;
+    border: none;
+    cursor: pointer;
+    font-family: var(--font-body);
+    font-size: 1rem;
+}
+/* ================= FORM FOOTER ================= */
+.form-note {
+    margin-top: 20px;
+    text-align: center;
+    color: var(--text-muted);
+}
+.form-note a {
+    color: var(--accent-pink);
+    font-weight: bold;
+}
+/* ================= FOOTER ================= */
+.site-footer {
+    background-color: var(--bg-card);
+    color: var(--text-main);
+    padding: 25px 4%;
+    text-align: center;
+}
+/* ================= RESPONSIVE DESIGN ================= */
+@media (max-width: 800px) {
+    .auth-layout {
+        grid-template-columns: 1fr;
+        max-width: 600px;
+    }
+    .auth-register {
+        max-width: 650px;
+    }
+    .welcome-panel {
+        padding: 40px 30px;
+    }
+    .form-panel {
+        padding: 30px;
+    }
+    .auth-register .form-panel {
+        padding: 30px;
+    }
+}
+@media (max-width: 600px) {
+    .auth-register #registerForm {
+        grid-template-columns: 1fr;
+    }
+    .auth-register #registerForm .form-message,
+    .auth-register #registerForm .submit-button {
+        grid-column: 1;
+    }
+    .auth-layout {
+        width: 92%;
+        margin-top: 24px;
+    }
+    .welcome-panel {
+        padding: 35px 24px;
+    }
+    .form-panel {
+        padding: 24px;
+    }
+    .auth-register .form-panel {
+        padding: 24px;
+    }
+    .form-heading h2 {
+        font-size: 0.95rem;
+    }
+    .navbar {
+        min-height: 65px;
+    }
+}
+/* ================= AUTH FOOTER POSITION FIX ================= */
+html,
+body {
+    min-height: 100%;
+}
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+.auth-layout {
+    flex: 1 0 auto;
+}
+.site-footer {
+    width: 100%;
+    margin-top: auto;
+    flex-shrink: 0;
+}
+/* ================= CARTCADE PIXEL AUTH REFINEMENT =================
+   Keep the footer at the bottom without stretching the two auth panels
+   to fill the full page height. */
+html,
+body {
+    min-height: 100%;
+    height: auto;
+}
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+.site-header {
+    flex: 0 0 auto;
+}
+.auth-layout {
+    flex: 1 0 auto;
+    width: min(1060px, 92%);
+    max-width: 1060px;
+    margin: clamp(22px, 4vh, 42px) auto;
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+    gap: 24px;
+    align-items: center;
+    align-content: center;
+}
+.auth-register {
+    max-width: 1100px;
+    grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+}
+.auth-layout > .welcome-panel,
+.auth-layout > .form-panel {
+    width: 100%;
+    align-self: center;
+    border: 3px solid var(--border-neon);
+    border-radius: 2px;
+    box-shadow: 6px 6px 0 rgba(12, 7, 24, 0.88);
+}
+.auth-layout > .welcome-panel {
+    min-height: 350px;
+    padding: 42px 36px;
+    justify-content: center;
+    gap: 10px;
+}
+.auth-register > .welcome-panel {
+    min-height: 430px;
+}
+.auth-layout .section-label {
+    font-size: 8px;
+    line-height: 1.9;
+    letter-spacing: 0.35px;
+}
+.auth-layout .welcome-panel h1 {
+    margin: 12px 0;
+    font-size: clamp(1.2rem, 2vw, 1.65rem);
+    line-height: 1.85;
+    letter-spacing: 0;
+}
+.auth-layout .welcome-copy {
+    max-width: 360px;
+    font-family: "Pixelify Sans", "Trebuchet MS", sans-serif;
+    font-size: 1.02rem;
+    line-height: 1.65;
+    color: var(--text-muted);
+}
+.auth-layout .panel-footer {
+    margin-top: 22px;
+    font-size: 1.05rem;
+    line-height: 1.4;
+}
+.auth-layout > .form-panel {
+    max-width: 520px;
+    justify-self: stretch;
+    padding: 32px;
+    background-color: var(--bg-card);
+}
+.auth-register > .form-panel {
+    max-width: none;
+    padding: 30px;
+}
+.auth-layout .form-heading {
+    margin-bottom: 22px;
+}
+.auth-layout .form-heading h2 {
+    margin: 0 0 8px;
+    font-family: "Press Start 2P", monospace;
+    font-size: clamp(0.72rem, 1.1vw, 0.88rem);
+    line-height: 1.9;
+    letter-spacing: 0;
+    color: var(--text-main);
+    text-transform: uppercase;
+}
+.auth-layout .form-heading p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+.auth-layout .field {
+    margin-bottom: 14px;
+}
+.auth-layout .field label {
+    margin-bottom: 7px;
+    color: var(--text-muted);
+    font-family: "Pixelify Sans", "Trebuchet MS", sans-serif;
+    font-size: 1rem;
+    font-weight: 600;
+}
+.auth-layout .field input {
+    min-height: 44px;
+    padding: 10px 12px;
+    border: 2px solid var(--border-neon);
+    border-radius: 2px;
+    background: var(--bg-main);
+    color: var(--text-main);
+    font-family: "Pixelify Sans", "Trebuchet MS", sans-serif;
+    font-size: 1rem;
+    line-height: 1.4;
+}
+.auth-layout .field input::placeholder {
+    color: #9D8AAF;
+    opacity: 1;
+}
+.auth-layout .field input:focus {
+    border-color: var(--accent-pink);
+    outline: 2px solid rgba(236, 72, 153, 0.22);
+    outline-offset: 1px;
+}
+.auth-layout .password-toggle {
+    min-height: auto;
+    padding: 4px 5px;
+    border: 0 !important;
+    border-radius: 0;
+    background: transparent;
+    box-shadow: none !important;
+    color: var(--accent-gold);
+    font-family: "Pixelify Sans", "Trebuchet MS", sans-serif;
+    font-size: 0.82rem;
+    transform: translateY(-50%) !important;
+}
+.auth-layout .password-toggle:hover {
+    color: var(--accent-pink);
+    background: transparent;
+    box-shadow: none !important;
+    transform: translateY(-50%) !important;
+}
+.auth-layout .submit-button {
+    min-height: 46px;
+    margin-top: 2px;
+    padding: 11px 16px;
+    border: 2px solid #D82E83;
+    border-radius: 2px;
+    background: var(--accent-pink);
+    color: var(--text-main);
+    box-shadow: 4px 4px 0 rgba(12, 7, 24, 0.88);
+    font-family: "Pixelify Sans", "Trebuchet MS", sans-serif;
+    font-size: 1.02rem;
+    font-weight: 700;
+    letter-spacing: 0.3px;
+}
+.auth-layout .submit-button:hover {
+    border-color: var(--accent-purple);
+    background: var(--accent-purple);
+    box-shadow: 2px 2px 0 rgba(12, 7, 24, 0.88);
+}
+.auth-layout .remember-option {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    width: fit-content;
+    margin-top: 16px;
+    color: var(--text-muted);
+    font-size: 0.92rem;
+    cursor: pointer;
+}
+.auth-layout .remember-option input {
+    width: 16px;
+    height: 16px;
+    margin: 0;
+    accent-color: var(--accent-pink);
+}
+.auth-layout .form-note {
+    margin-top: 20px;
+    color: var(--text-muted);
+    font-size: 0.92rem;
+    line-height: 1.55;
+}
+.auth-layout .form-note a {
+    color: var(--accent-gold);
+    text-decoration: underline;
+    text-underline-offset: 3px;
+}
+.auth-layout .form-note a:hover {
+    color: var(--accent-pink);
+}
+.auth-layout .form-message {
+    font-size: 0.92rem;
+    line-height: 1.5;
+}
+.site-footer {
+    flex: 0 0 auto;
+    margin-top: auto;
+    padding: 17px 4%;
+    border-top: 3px solid var(--border-neon);
+    color: var(--text-muted);
+    font-family: "Pixelify Sans", "Trebuchet MS", sans-serif;
+    font-size: 0.9rem;
+    line-height: 1.5;
+    text-align: center;
+}
+@media (max-width: 820px) {
+    .auth-layout,
+    .auth-register {
+        width: min(620px, 92%);
+        max-width: 620px;
+        grid-template-columns: 1fr;
+        gap: 18px;
+        margin: 24px auto;
+        align-content: start;
+    }
+    .auth-layout > .welcome-panel,
+    .auth-register > .welcome-panel {
+        min-height: 0;
+        padding: 30px;
+    }
+    .auth-layout > .form-panel,
+    .auth-register > .form-panel {
+        max-width: none;
+        padding: 30px;
+    }
+}
+@media (max-width: 600px) {
+    .auth-layout,
+    .auth-register {
+        width: 92%;
+        margin: 18px auto 24px;
+        gap: 16px;
+    }
+    .auth-layout > .welcome-panel,
+    .auth-register > .welcome-panel {
+        padding: 26px 22px;
+    }
+    .auth-layout > .form-panel,
+    .auth-register > .form-panel {
+        padding: 24px 20px;
+    }
+    .auth-register #registerForm {
+        grid-template-columns: 1fr;
+    }
+    .auth-register #registerForm .form-message,
+    .auth-register #registerForm .submit-button {
+        grid-column: 1;
+    }
+    .auth-layout .welcome-panel h1 {
+        font-size: 1.18rem;
+    }
+    .site-footer {
+        padding: 15px 4%;
+        font-size: 0.82rem;
+    }
+}
+
+
+/* Password recovery link */
+.forgot-password-note {
+    margin-top: 8px;
+    margin-bottom: 8px;
+    text-align: right;
+    font-family: "Pixelify Sans", "Trebuchet MS", sans-serif;
+    font-size: 0.95rem;
+}
+.forgot-password-note a {
+    color: var(--accent-gold);
+}
+.forgot-password-note a:hover {
+    color: var(--accent-pink);
+}
